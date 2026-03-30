@@ -511,10 +511,23 @@
       font-family: var(--font-titulo);
       font-size: 0.9rem;
     }
-    .rank-1 { background: #FFD700; color: #5a4200; }
+    /*.rank-1 { background: #FFD700; color: #5a4200; } /* aquiiiii
     .rank-2 { background: #C0C0C0; color: #333; }
     .rank-3 { background: #CD7F32; color: white; }
-    .rank-other { background: var(--rosa-claro); color: var(--roxo); }
+    .rank-prata  { background: #C0C0C0; color: #333; }
+    .rank-bronze { background: #CD7F32; color: white; }*/
+    .medal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .medal-ouro   { background: #FFF5CC; color: #7a5a00; }
+    .medal-prata  { background: #F0F0F0; color: #555; }
+    .medal-bronze { background: #F5E6D8; color: #7a4500; }
     .score-bar {
       background: var(--rosa-claro);
       border-radius: 4px;
@@ -629,9 +642,8 @@
   <nav>
     <div class="nav-logo">MF<span>P</span></div>
     <ul class="nav-links">
-      <li><a href="#" onclick="showSection('home')" data-i18n="nav_sobre">Sobre</a></li>
-      <li><a href="#" onclick="showSection('home'); scrollTo('como')" data-i18n="nav_como">Como Funciona</a></li>
-      <li><a href="#" onclick="showSection('home'); scrollTo('inscricao')" data-i18n="nav_inscricao">Inscrição</a></li>
+      <li><a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a></li>
+      <li><a href="#" onclick="showSection('home'); scrollToSection('inscricao')" data-i18n="nav_inscricao">Inscrição</a></li>
       <li><a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a></li>
     </ul>
   </nav>
@@ -655,7 +667,7 @@
         Um espaço para mulheres e meninas da América Latina resolverem desafios, aprenderem juntas e transformarem a tecnologia.
       </p>
       <div class="hero-cta">
-        <button class="btn-primary btn-roxo" onclick="showSection('home'); setTimeout(()=>document.getElementById('inscricao').scrollIntoView({behavior:'smooth'}),100)" data-i18n="hero_cta1">
+        <button class="btn-primary btn-roxo" onclick="scrollToSection('inscricao')" data-i18n="hero_cta1">
           ✦ Inscreva-se agora
         </button>
         <button class="btn-primary btn-outline-white" onclick="showSection('edicao')" data-i18n="hero_cta2">
@@ -796,11 +808,10 @@
             <thead>
               <tr>
                 <th data-i18n="th_pos">#</th>
+                <th data-i18n="th_medal">Medalha</th>
                 <th data-i18n="th_nome">Nome</th>
                 <th data-i18n="th_inst">Instituição</th>
                 <th data-i18n="th_pais">País</th>
-                <th data-i18n="th_pts">Pontuação</th>
-                <th data-i18n="th_bar">Desempenho</th>
               </tr>
             </thead>
             <tbody id="placar-body">
@@ -862,8 +873,8 @@
     <div class="footer-logo">MF<span>P</span></div>
     <p data-i18n="footer_desc">Maratona Feminina da Programação · Instituto de Computação — UNICAMP</p>
     <div class="footer-links">
-      <a href="#" onclick="showSection('home')" data-i18n="nav_sobre">Sobre</a>
-      <a href="#" onclick="showSection('home'); setTimeout(()=>document.getElementById('inscricao').scrollIntoView({behavior:'smooth'}),100)" data-i18n="nav_inscricao">Inscrição</a>
+      <a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a>
+      <a href="#" onclick="showSection('home'); scrollToSection('inscricao')" data-i18n="nav_inscricao">Inscrição</a>
       <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a>
     </div>
     <p style="margin-top:1rem;font-size:0.75rem;opacity:0.5;" data-i18n="footer_copy">© 2025 MFP — Todos os direitos reservados.</p>
@@ -872,34 +883,36 @@
   <script>
     /* ─── PLACAR DATA (substitua pelos dados reais) ─── */
     const placarData = [
-      { nome: "Thaís Say de Carvalho",   inst: "UTFPR",   pais: "🇧🇷"},
-      { nome: "Sarah Leitão Melo",     inst: "UFPE",       pais: "🇧🇷"},
-      { nome: "Ana Margarida Diniz Silva Borges",        inst: "UNICAMP",       pais: "🇧🇷"},
-      { nome: "Iasmim de Queiroz Freitas",   inst: "UNB",      pais: "🇧🇷"},
-      { nome: "Lívia Lelis",      inst: "USP",      pais: "🇧🇷"},
-      { nome: "Luana Amorim Lima",       inst: "UNICAMP", pais: "🇧🇷"},
-      { nome: "Javiera Ignacia León Salaberry",       inst: "PUC-Chile",      pais: "🇨🇱"},
-      { nome: "Isabela Souza Sisnando de Araujo",        inst: "UNB",      pais: "🇧🇷"},
-      { nome: "Paula Regina Nascimento Korber",     inst: "UNIOESTE",      pais: "🇧🇷"},
+      { nome: "Thaís Say de Carvalho",              inst: "UTFPR",      pais: "🇧🇷"},
+      { nome: "Sarah Leitão Melo",                  inst: "UFPE",       pais: "🇧🇷"},
+      { nome: "Ana Margarida Diniz Silva Borges",   inst: "UNICAMP",    pais: "🇧🇷"},
+      { nome: "Iasmim de Queiroz Freitas",          inst: "UNB",        pais: "🇧🇷"},
+      { nome: "Lívia Lelis",                        inst: "USP",        pais: "🇧🇷"},
+      { nome: "Luana Amorim Lima",                  inst: "UNICAMP",    pais: "🇧🇷"},
+      { nome: "Javiera Ignacia León Salaberry",     inst: "PUC-Chile",  pais: "🇨🇱"},
+      { nome: "Isabela Souza Sisnando de Araujo",   inst: "UNB",        pais: "🇧🇷"},
+      { nome: "Paula Regina Nascimento Korber",     inst: "UNIOESTE",   pais: "🇧🇷"},
     ];
+
+    function getMedal(rank) {
+      if (rank <= 3) return { emoji: '🥇', label: 'Ouro',   cls: 'medal-ouro'   };
+      if (rank <= 6) return { emoji: '🥈', label: 'Prata',  cls: 'medal-prata'  };
+      if (rank <= 9) return { emoji: '🥉', label: 'Bronze', cls: 'medal-bronze' };
+      return { emoji: '', label: '', cls: '' };
+    }
 
     function renderPlacar() {
       const tbody = document.getElementById('placar-body');
-      const max = placarData[0].pts;
       tbody.innerHTML = placarData.map((p, i) => {
         const rank = i + 1;
-        const cls = rank <= 3 ? `rank-${rank}` : 'rank-other';
-        const pct = Math.round((p.pts / max) * 100);
+        const medal = getMedal(rank);
         return `
           <tr>
-            <td><span class="rank-badge ${cls}">${rank}</span></td>
+            <td><span class="rank-badge ${rank <= 3 ? 'rank-' + rank : rank <= 6 ? 'rank-prata' : 'rank-bronze'}">${rank}</span></td>
+            <td><span class="medal-badge ${medal.cls}">${medal.emoji} ${medal.label}</span></td>
             <td><strong>${p.nome}</strong></td>
             <td>${p.inst}</td>
             <td>${p.pais}</td>
-            <td><strong>${p.pts}</strong></td>
-            <td style="min-width:120px;">
-              <div class="score-bar"><div class="score-fill" style="width:${pct}%"></div></div>
-            </td>
           </tr>`;
       }).join('');
     }
@@ -912,7 +925,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function scrollTo(id) {
+    function scrollToSection(id) {
       setTimeout(() => {
         const el = document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -924,7 +937,6 @@
       pt: {
         idioma: "Idioma:",
         nav_sobre: "Sobre",
-        nav_como: "Como Funciona",
         nav_inscricao: "Inscrição",
         nav_placar: "Edição Anterior",
         hero_badge: "✦ 4ª Edição · América Latina ✦",
@@ -935,11 +947,11 @@
         stat1: "Edição", stat2: "América Latina", stat3: "Categorias",
         sobre_titulo: "O que é a MFP?",
         sobre_p1: "A <strong>Maratona Feminina da Programação (MFP)</strong> é uma competição de programação voltada exclusivamente para mulheres e meninas de toda a América Latina — uma iniciativa para reduzir a desigualdade de gênero na tecnologia.",
-        sobre_p2: "Participantes formam equipes e resolvem problemas algorítmicos em um ambiente acolhedor, colaborativo e inspirador — seja como <strong>treineiras</strong> (ensino médio e técnico) ou <strong>competidoras</strong> (graduação e pós).",
-        sobre_p3: "Realizada pelo Instituto de Computação da UNICAMP, a MFP já impactou centenas de meninas e mulheres, criando redes de apoio que vão muito além da competição.",
+        sobre_p2: "Participantes resolvem problemas algorítmicos em um ambiente acolhedor, colaborativo e inspirador — seja como <strong>treineiras</strong> (ensino médio e técnico) ou <strong>competidoras</strong> (graduação e pós).",
+        sobre_p3: "A MFP já impactou centenas de meninas e mulheres, criando redes de apoio que vão muito além da competição.",
         pill1:"🇧🇷 Brasil", pill2:"🌎 América Latina", pill3:"Algoritmos", pill4:"Colaboração", pill5:"Comunidade",
         como_tag: "COMO FUNCIONA",
-        como_titulo: "Simples. Justo. Inspirador.",
+        como_titulo: "Acolhedor. Justo. Inspirador.",
         como_desc: "Veja o passo a passo para participar da maior maratona feminina de programação da América Latina.",
         step1_titulo:"Escolha sua categoria", step1_desc:"Treineira (ensino médio/técnico) ou Competidora (graduação/pós-graduação). Cada uma tem seu próprio espaço na competição.",
         step2_titulo:"Inscreva-se", step2_desc:"Preencha o formulário com seus dados. A inscrição é gratuita e aberta a participantes de toda a América Latina.",
@@ -950,7 +962,7 @@
         card_comp_titulo:"Competidora", card_comp_desc:"Para universitárias e pós-graduandas. Demonstre suas habilidades e compete com as melhores da América Latina!",
         card_comp_btn:"Inscrever como Competidora →",
         placar_tag:"3ª EDIÇÃO · RESULTADOS", placar_titulo:"Placar Individual", placar_desc:"Confira o desempenho das participantes na edição anterior da MFP.",
-        th_pos:"#", th_nome:"Nome", th_inst:"Instituição", th_pais:"País", th_pts:"Pontuação", th_bar:"Desempenho",
+        th_pos:"#", th_medal:"Medalha", th_nome:"Nome", th_inst:"Instituição", th_pais:"País",
         placar_note:"* Dados da 3ª edição. Substitua pelos dados reais.",
         gal_tag:"GALERIA", gal_titulo:"Memórias da 3ª Edição", gal_desc:"Momentos que ficaram gravados na história da Maratona Feminina da Programação.",
         img_placeholder:"Adicione uma imagem aqui", img_ph_destaque:"Foto destaque (maior)", img_ph_2:"Foto 2", img_ph_3:"Foto 3", img_ph_4:"Foto 4", img_ph_5:"Foto 5 (panorâmica)",
@@ -960,22 +972,21 @@
       es: {
         idioma: "Idioma:",
         nav_sobre: "Sobre",
-        nav_como: "Cómo Funciona",
         nav_inscricao: "Inscripción",
         nav_placar: "Edición Anterior",
         hero_badge: "✦ 4ª Edición · América Latina ✦",
-        hero_title_accent: "Femenina de",
+        hero_title_accent: "Maratón Femenina de Programación",
         hero_sub: "Un espacio para que mujeres y niñas de América Latina resuelvan desafíos, aprendan juntas y transformen la tecnología.",
         hero_cta1: "✦ Inscríbete ahora",
         hero_cta2: "Ver edición anterior →",
         stat1: "Edición", stat2: "América Latina", stat3: "Categorías",
         sobre_titulo: "¿Qué es la MFP?",
         sobre_p1: "La <strong>Maratón Femenina de Programación (MFP)</strong> es una competición de programación dirigida exclusivamente a mujeres y niñas de toda América Latina — una iniciativa para reducir la brecha de género en tecnología.",
-        sobre_p2: "Las participantes forman equipos y resuelven problemas algorítmicos en un ambiente acogedor, colaborativo e inspirador — ya sea como <strong>entrenadoras</strong> (secundaria/técnico) o <strong>competidoras</strong> (universitarias/posgrado).",
-        sobre_p3: "Organizada por el Instituto de Computación de la UNICAMP, la MFP ya ha impactado a cientos de chicas y mujeres, creando redes de apoyo que van mucho más allá de la competición.",
+        sobre_p2: "Las participantes resuelven problemas algorítmicos en un ambiente acogedor, colaborativo e inspirador — ya sea como <strong>entrenadoras</strong> (secundaria/técnico) o <strong>competidoras</strong> (universitarias/posgrado).",
+        sobre_p3: "La MFP ya ha impactado a cientos de chicas y mujeres, creando redes de apoyo que van mucho más allá de la competición.",
         pill1:"🇧🇷 Brasil", pill2:"🌎 América Latina", pill3:"Algoritmos", pill4:"Colaboración", pill5:"Comunidad",
         como_tag: "CÓMO FUNCIONA",
-        como_titulo: "Simple. Justo. Inspirador.",
+        como_titulo: "Acogedor. Justo. Inspirador.",
         como_desc: "Conoce el paso a paso para participar en la mayor maratón femenina de programación de América Latina.",
         step1_titulo:"Elige tu categoría", step1_desc:"Entrenadora (secundaria/técnico) o Competidora (universitaria/posgrado). Cada una tiene su propio espacio en la competición.",
         step2_titulo:"Inscríbete", step2_desc:"Completa el formulario con tus datos. La inscripción es gratuita y está abierta a participantes de toda América Latina.",
@@ -986,7 +997,7 @@
         card_comp_titulo:"Competidora", card_comp_desc:"Para universitarias y estudiantes de posgrado. ¡Demuestra tus habilidades y compite con las mejores de América Latina!",
         card_comp_btn:"Inscribirse como Competidora →",
         placar_tag:"3ª EDICIÓN · RESULTADOS", placar_titulo:"Tabla de Posiciones", placar_desc:"Consulta el desempeño de las participantes en la edición anterior de la MFP.",
-        th_pos:"#", th_nome:"Nombre", th_inst:"Institución", th_pais:"País", th_pts:"Puntuación", th_bar:"Desempeño",
+        th_pos:"#", th_medal:"Medalla", th_nome:"Nombre", th_inst:"Institución", th_pais:"País",
         placar_note:"* Datos de la 3ª edición. Reemplaza con los datos reales.",
         gal_tag:"GALERÍA", gal_titulo:"Memorias de la 3ª Edición", gal_desc:"Momentos que quedaron grabados en la historia de la Maratón Femenina de Programación.",
         img_placeholder:"Añade una imagen aquí", img_ph_destaque:"Foto destacada (grande)", img_ph_2:"Foto 2", img_ph_3:"Foto 3", img_ph_4:"Foto 4", img_ph_5:"Foto 5 (panorámica)",
