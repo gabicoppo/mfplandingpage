@@ -511,11 +511,11 @@
       font-family: var(--font-titulo);
       font-size: 0.9rem;
     }
-    .rank-1 { background: #FFD700; color: #5a4200; }
+    /*.rank-1 { background: #FFD700; color: #5a4200; } /* aquiiiii
     .rank-2 { background: #C0C0C0; color: #333; }
     .rank-3 { background: #CD7F32; color: white; }
     .rank-prata  { background: #C0C0C0; color: #333; }
-    .rank-bronze { background: #CD7F32; color: white; }
+    .rank-bronze { background: #CD7F32; color: white; }*/
     .medal-badge {
       display: inline-flex;
       align-items: center;
@@ -883,15 +883,15 @@
   <script>
     /* ─── PLACAR DATA (substitua pelos dados reais) ─── */
     const placarData = [
-      { nome: "Ana Beatriz Silva",   inst: "UNICAMP",   pais: "🇧🇷" },
-      { nome: "Valentina Gómez",     inst: "UBA",       pais: "🇦🇷" },
-      { nome: "Camila Rocha",        inst: "USP",       pais: "🇧🇷" },
-      { nome: "María José Torres",   inst: "UNAM",      pais: "🇲🇽" },
-      { nome: "Fernanda Alves",      inst: "UFMG",      pais: "🇧🇷" },
-      { nome: "Sofía Herrera",       inst: "PUC Chile", pais: "🇨🇱" },
-      { nome: "Juliana Costa",       inst: "UFPE",      pais: "🇧🇷" },
-      { nome: "Daniela Ríos",        inst: "UNAL",      pais: "🇨🇴" },
-      { nome: "Isabela Martins",     inst: "UFRJ",      pais: "🇧🇷" },
+      { nome: "Thaís Say de Carvalho",              inst: "UTFPR",      pais: "🇧🇷"},
+      { nome: "Sarah Leitão Melo",                  inst: "UFPE",       pais: "🇧🇷"},
+      { nome: "Ana Margarida Diniz Silva Borges",   inst: "UNICAMP",    pais: "🇧🇷"},
+      { nome: "Iasmim de Queiroz Freitas",          inst: "UNB",        pais: "🇧🇷"},
+      { nome: "Lívia Lelis",                        inst: "USP",        pais: "🇧🇷"},
+      { nome: "Luana Amorim Lima",                  inst: "UNICAMP",    pais: "🇧🇷"},
+      { nome: "Javiera Ignacia León Salaberry",     inst: "PUC-Chile",  pais: "🇨🇱"},
+      { nome: "Isabela Souza Sisnando de Araujo",   inst: "UNB",        pais: "🇧🇷"},
+      { nome: "Paula Regina Nascimento Korber",     inst: "UNIOESTE",   pais: "🇧🇷"},
     ];
 
     function getMedal(rank) {
@@ -947,11 +947,11 @@
         stat1: "Edição", stat2: "América Latina", stat3: "Categorias",
         sobre_titulo: "O que é a MFP?",
         sobre_p1: "A <strong>Maratona Feminina da Programação (MFP)</strong> é uma competição de programação voltada exclusivamente para mulheres e meninas de toda a América Latina — uma iniciativa para reduzir a desigualdade de gênero na tecnologia.",
-        sobre_p2: "Participantes formam equipes e resolvem problemas algorítmicos em um ambiente acolhedor, colaborativo e inspirador — seja como <strong>treineiras</strong> (ensino médio e técnico) ou <strong>competidoras</strong> (graduação e pós).",
-        sobre_p3: "Realizada pelo Instituto de Computação da UNICAMP, a MFP já impactou centenas de meninas e mulheres, criando redes de apoio que vão muito além da competição.",
+        sobre_p2: "Participantes resolvem problemas algorítmicos em um ambiente acolhedor, colaborativo e inspirador — seja como <strong>treineiras</strong> (ensino médio e técnico) ou <strong>competidoras</strong> (graduação e pós).",
+        sobre_p3: "A MFP já impactou centenas de meninas e mulheres, criando redes de apoio que vão muito além da competição.",
         pill1:"🇧🇷 Brasil", pill2:"🌎 América Latina", pill3:"Algoritmos", pill4:"Colaboração", pill5:"Comunidade",
         como_tag: "COMO FUNCIONA",
-        como_titulo: "Simples. Justo. Inspirador.",
+        como_titulo: "Acolhedor. Justo. Inspirador.",
         como_desc: "Veja o passo a passo para participar da maior maratona feminina de programação da América Latina.",
         step1_titulo:"Escolha sua categoria", step1_desc:"Treineira (ensino médio/técnico) ou Competidora (graduação/pós-graduação). Cada uma tem seu próprio espaço na competição.",
         step2_titulo:"Inscreva-se", step2_desc:"Preencha o formulário com seus dados. A inscrição é gratuita e aberta a participantes de toda a América Latina.",
@@ -975,18 +975,18 @@
         nav_inscricao: "Inscripción",
         nav_placar: "Edición Anterior",
         hero_badge: "✦ 4ª Edición · América Latina ✦",
-        hero_title_accent: "Femenina de",
+        hero_title_accent: "Maratón Femenina de Programación",
         hero_sub: "Un espacio para que mujeres y niñas de América Latina resuelvan desafíos, aprendan juntas y transformen la tecnología.",
         hero_cta1: "✦ Inscríbete ahora",
         hero_cta2: "Ver edición anterior →",
         stat1: "Edición", stat2: "América Latina", stat3: "Categorías",
         sobre_titulo: "¿Qué es la MFP?",
         sobre_p1: "La <strong>Maratón Femenina de Programación (MFP)</strong> es una competición de programación dirigida exclusivamente a mujeres y niñas de toda América Latina — una iniciativa para reducir la brecha de género en tecnología.",
-        sobre_p2: "Las participantes forman equipos y resuelven problemas algorítmicos en un ambiente acogedor, colaborativo e inspirador — ya sea como <strong>entrenadoras</strong> (secundaria/técnico) o <strong>competidoras</strong> (universitarias/posgrado).",
-        sobre_p3: "Organizada por el Instituto de Computación de la UNICAMP, la MFP ya ha impactado a cientos de chicas y mujeres, creando redes de apoyo que van mucho más allá de la competición.",
+        sobre_p2: "Las participantes resuelven problemas algorítmicos en un ambiente acogedor, colaborativo e inspirador — ya sea como <strong>entrenadoras</strong> (secundaria/técnico) o <strong>competidoras</strong> (universitarias/posgrado).",
+        sobre_p3: "La MFP ya ha impactado a cientos de chicas y mujeres, creando redes de apoyo que van mucho más allá de la competición.",
         pill1:"🇧🇷 Brasil", pill2:"🌎 América Latina", pill3:"Algoritmos", pill4:"Colaboración", pill5:"Comunidad",
         como_tag: "CÓMO FUNCIONA",
-        como_titulo: "Simple. Justo. Inspirador.",
+        como_titulo: "Acogedor. Justo. Inspirador.",
         como_desc: "Conoce el paso a paso para participar en la mayor maratón femenina de programación de América Latina.",
         step1_titulo:"Elige tu categoría", step1_desc:"Entrenadora (secundaria/técnico) o Competidora (universitaria/posgrado). Cada una tiene su propio espacio en la competición.",
         step2_titulo:"Inscríbete", step2_desc:"Completa el formulario con tus datos. La inscripción es gratuita y está abierta a participantes de toda América Latina.",
