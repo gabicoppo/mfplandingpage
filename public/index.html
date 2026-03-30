@@ -45,14 +45,55 @@
       top: 0; left: 0; right: 0;
       z-index: 1000;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
       padding: 0 2rem;
-      height: 48px;
-      background: rgba(255,255,255,0.92);
+      height: 52px;
+      background: rgba(255,255,255,0.97);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--rosa-claro);
+      border-bottom: 2px solid var(--rosa-claro);
       gap: 0.5rem;
+    }
+    .lang-bar-logo {
+      font-family: var(--font-titulo);
+      font-size: 1.3rem;
+      color: var(--roxo);
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .lang-bar-logo span { color: var(--rosa); }
+    .lang-bar-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex: 1;
+      justify-content: center;
+    }
+    .lang-bar-nav a {
+      font-family: var(--font-corpo);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cinza-medio);
+      transition: var(--transition);
+      position: relative;
+      padding-bottom: 3px;
+      text-decoration: none;
+    }
+    .lang-bar-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--rosa);
+      transition: var(--transition);
+    }
+    .lang-bar-nav a:hover { color: var(--roxo); }
+    .lang-bar-nav a:hover::after { width: 100%; }
+    .lang-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
     }
     .lang-btn {
       font-family: var(--font-titulo);
@@ -79,55 +120,12 @@
     }
 
     /* ─── NAV ─── */
-    nav {
-      position: fixed;
-      top: 48px; left: 0; right: 0;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2.5rem;
-      height: 64px;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(16px);
-      border-bottom: 2px solid var(--rosa-claro);
-    }
-    .nav-logo {
-      font-family: var(--font-titulo);
-      font-size: 1.5rem;
-      color: var(--roxo);
-      letter-spacing: 0.04em;
-    }
-    .nav-logo span { color: var(--rosa); }
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-    .nav-links a {
-      font-family: var(--font-corpo);
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--cinza-medio);
-      transition: var(--transition);
-      position: relative;
-      padding-bottom: 4px;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 0; height: 2px;
-      background: var(--rosa);
-      transition: var(--transition);
-    }
-    .nav-links a:hover { color: var(--roxo); }
-    .nav-links a:hover::after { width: 100%; }
+    nav { display: none; }
 
     /* ─── SECTION WRAPPERS ─── */
     .page-section {
       display: none;
-      padding-top: 112px; /* nav height */
+      padding-top: 52px; /* lang-bar height only */
     }
     .page-section.active { display: block; }
 
@@ -613,8 +611,7 @@
 
     /* ─── RESPONSIVO ─── */
     @media (max-width: 768px) {
-      nav { padding: 0 1rem; }
-      .nav-links { display: none; }
+      .lang-bar-nav { display: none; }
       .sobre-grid { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: 1fr 1fr; }
@@ -631,14 +628,22 @@
 </head>
 <body>
 
-  <!-- LANGUAGE BAR -->
+  <!-- LANGUAGE BAR (com logo + nav + idioma) -->
   <div id="lang-bar">
-    <span style="font-size:0.8rem;color:var(--cinza-medio);margin-right:0.5rem;" data-i18n="idioma">Idioma:</span>
-    <button class="lang-btn active" onclick="setLang('pt')">PT</button>
-    <button class="lang-btn" onclick="setLang('es')">ES</button>
+    <div class="lang-bar-logo">MF<span>P</span></div>
+    <nav class="lang-bar-nav">
+      <a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a>
+      <a href="#" onclick="showSection('home'); scrollToSection('inscricao')" data-i18n="nav_inscricao">Inscrição</a>
+      <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a>
+    </nav>
+    <div class="lang-bar-right">
+      <span style="font-size:0.75rem;color:var(--cinza-medio);" data-i18n="idioma">Idioma:</span>
+      <button class="lang-btn active" onclick="setLang('pt')">PT</button>
+      <button class="lang-btn" onclick="setLang('es')">ES</button>
+    </div>
   </div>
 
-  <!-- NAV -->
+  <!-- NAV (mantido no HTML mas oculto via CSS) -->
   <nav>
     <div class="nav-logo">MF<span>P</span></div>
     <ul class="nav-links">
@@ -835,16 +840,16 @@
             <img src="img_ph_destaque.jpg" alt="Foto destaque" style="width:100%;height:420px;object-fit:cover;" />
           </div>
           <div class="gallery-item">
-            <img src="img_ph_2.jpg" alt="Foto destaque" style="width:100%;height:420px;object-fit:cover;" />
+            <img src="img_ph_2.jpg" alt="Foto 2" style="width:100%;height:420px;object-fit:cover;" />
           </div>
-          <div class="gallery-item">
-            <img src="img_ph_3.jpg" alt="Foto destaque" style="width:100%;height:420px;object-fit:cover;" />
-          </div>
+          <!--<div class="gallery-item">
+            <img src="img_ph_3.jpg" alt="Foto 3" style="width:100%;height:420px;object-fit:cover;" />
+          </div>-->
           <div class="gallery-item" style="grid-column: 1 / 2;">
-            <img src="img_ph_4.jpg" alt="Foto destaque" style="width:100%;height:420px;object-fit:cover;" />
+            <img src="img_ph_4.jpg" alt="Foto 4" style="width:100%;height:420px;object-fit:cover;" />
           </div>
           <div class="gallery-item" style="grid-column: 2 / 4;">
-            <img src="img_ph_5.jpg" alt="Foto destaque" style="width:100%;height:420px;object-fit:cover;" />
+            <img src="img_ph_5.jpg" alt="Foto 5" style="width:100%;height:420px;object-fit:cover;" />
           </div>
         </div>
       </div>
