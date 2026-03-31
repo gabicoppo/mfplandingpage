@@ -119,6 +119,34 @@
       background: var(--rosa-claro);
     }
 
+    /* FOTO DA ADA AO LADO DE MFP*/
+    .lang-bar-logo {
+      display: flex;       /* Alinha imagem e texto lado a lado */
+      align-items: center; /* Centraliza verticalmente */
+      gap: 4px;           /* Espaço entre a logo e o texto MFP */
+    }
+
+    .empresa-logo {
+      height: 30px;        /* Ajuste a altura para combinar com o tamanho do texto */
+      width: auto;         /* Mantém a proporção da imagem */
+      display: block;
+    }
+
+
+    .lang-bar-logo a {
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .lang-bar-logo a:hover {
+      opacity: 0.8; /* Dá um leve efeito visual ao passar o mouse */
+    }
+
+    .empresa-logo {
+      height: 30px; /* Ou o tamanho que preferir */
+      width: auto;
+    }
+
     /* ─── NAV ─── */
     nav { display: none; }
 
@@ -130,6 +158,7 @@
     .page-section.active { display: block; }
 
     /* ─── HERO ─── */
+
     #hero {
       min-height: 100vh;
       background: linear-gradient(135deg, var(--roxo) 0%, #6b00a8 40%, var(--rosa) 100%);
@@ -630,7 +659,12 @@
 
   <!-- LANGUAGE BAR (com logo + nav + idioma) -->
   <div id="lang-bar">
-    <div class="lang-bar-logo">MF<span>P</span></div>
+    <div class="lang-bar-logo">
+      <a href="#" onclick="showSection('home'); window.scrollTo({top: 0, behavior: 'smooth'});" style="display: flex; align-items: center; text-decoration: none; color: inherit; gap: 10px;">
+        <img src="alogomfp.png" alt="Logo Empresa" class="empresa-logo">
+        MFP
+      </a>
+    </div>
     <nav class="lang-bar-nav">
       <a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a>
       <a href="#" onclick="showSection('home'); scrollToSection('inscricao')" data-i18n="nav_inscricao">Inscrição</a>
@@ -663,6 +697,11 @@
       <div class="shape shape-1"></div>
       <div class="shape shape-2"></div>
       <div class="shape shape-3"></div>
+
+       <!-- ═════════════ FOTO ADA ═════════════════════ -->
+
+
+        <!-- ══════════════════════════════════════ -->
 
       <div class="hero-badge" data-i18n="hero_badge">✦ 4ª Edição · América Latina ✦</div>
       <h1 class="hero-title">
@@ -710,10 +749,10 @@
               A <strong>Maratona Feminina da Programação (MFP)</strong> é uma competição de programação voltada exclusivamente para mulheres e meninas de toda a América Latina — uma iniciativa para reduzir a desigualdade de gênero na tecnologia.
             </p>
             <p data-i18n="sobre_p2">
-              Participantes formam equipes e resolvem problemas algorítmicos em um ambiente acolhedor, colaborativo e inspirador — seja como <strong>treineiras</strong> (ensino médio e técnico) ou <strong>competidoras</strong> (graduação e pós).
+              Participantes resolvem problemas algorítmicos em um ambiente acolhedor, colaborativo e inspirador — seja como <strong>treineiras</strong> (ensino médio e técnico) ou <strong>competidoras</strong> (graduação e pós).
             </p>
             <p data-i18n="sobre_p3">
-              Realizada pelo Instituto de Computação da UNICAMP, a MFP já impactou centenas de meninas e mulheres, criando redes de apoio que vão muito além da competição.
+              A MFP já impactou centenas de meninas e mulheres, criando redes de apoio que vão muito além da competição.
             </p>
             <div class="sobre-pills">
               <span class="pill" data-i18n="pill1">🇧🇷 Brasil</span>
@@ -775,7 +814,7 @@
             Para meninas que ainda não ingressaram na graduação. Ensino médio, técnico ou equivalente. Venha aprender e se inspirar!
           </p>
           <a href="SEU_GOOGLE_FORM_TREINEIRA_AQUI" target="_blank" class="btn-inscricao" data-i18n="card_treineira_btn">
-            Inscrever como Treineira →
+            Inscrever como Treineira
           </a>
         </div>
         <!-- COMPETIDORAS -->
@@ -786,7 +825,17 @@
             Para universitárias e pós-graduandas. Demonstre suas habilidades e compete com as melhores da América Latina!
           </p>
           <a href="SEU_GOOGLE_FORM_COMPETIDORA_AQUI" target="_blank" class="btn-inscricao" data-i18n="card_comp_btn">
-            Inscrever como Competidora →
+            Inscrever como Competidora
+          </a>
+        </div>
+        <div class="inscricao-card">
+          <div class="ic-icon">📍</div>
+          <h3 data-i18n="card_sedes_titulo">Sedes Locais</h3>
+          <p data-i18n="card_sedes_desc">
+            Que tal realizar a primeira etapa presencialmente no seu campus? Torne sua faculdade uma sede oficial inscrevendo-se agora!
+          </p>
+          <a href="SEU_GOOGLE_FORM_SEDES_AQUI" target="_blank" class="btn-inscricao" data-i18n="card_comp_btn">
+            Inscrever Sede Local
           </a>
         </div>
       </div>
@@ -823,7 +872,6 @@
             </tbody>
           </table>
         </div>
-        <p class="mt-1 text-center" style="font-size:0.8rem;color:var(--cinza-medio);" data-i18n="placar_note">* Dados da 3ª edição. Substitua pelos dados reais.</p>
       </div>
     </section>
 
@@ -949,9 +997,11 @@
         step3_titulo:"Programe e vença", step3_desc:"No dia da competição, resolva o maior número de problemas no menor tempo possível. Boa sorte!",
         insc_tag:"INSCRIÇÕES ABERTAS", insc_titulo:"Faça parte da 4ª edição!", insc_desc:"Escolha sua categoria e preencha o formulário de inscrição. As vagas são limitadas!",
         card_treineira_titulo:"Treineira", card_treineira_desc:"Para meninas que ainda não ingressaram na graduação. Ensino médio, técnico ou equivalente. Venha aprender e se inspirar!",
-        card_treineira_btn:"Inscrever como Treineira →",
+        card_treineira_btn:"Inscrever como Treineira",
         card_comp_titulo:"Competidora", card_comp_desc:"Para universitárias e pós-graduandas. Demonstre suas habilidades e compete com as melhores da América Latina!",
-        card_comp_btn:"Inscrever como Competidora →",
+        card_comp_btn:"Inscrever como Competidora",
+        card_sedes_titulo: "Sedes Locais", card_sedes_desc:"Que tal realizar a primeira etapa presencialmente no seu campus? Torne sua faculdade uma sede oficial inscrevendo-se agora.",
+        card_sedes_btn: "Inscrever Sede Local",
         placar_tag:"3ª EDIÇÃO · RESULTADOS", placar_titulo:"Placar Individual", placar_desc:"Confira o desempenho das participantes na edição anterior da MFP.",
         th_pos:"#", th_medal:"Medalha", th_nome:"Nome", th_inst:"Instituição", th_pais:"País",
         placar_note:"* Dados da 3ª edição. Substitua pelos dados reais.",
@@ -986,9 +1036,11 @@
         step3_titulo:"Programa y gana", step3_desc:"El día de la competición, resuelve el mayor número de problemas en el menor tiempo posible. ¡Buena suerte!",
         insc_tag:"INSCRIPCIONES ABIERTAS", insc_titulo:"¡Sé parte de la 4ª edición!", insc_desc:"Elige tu categoría y completa el formulario de inscripción. ¡Los cupos son limitados!",
         card_treineira_titulo:"Entrenadora", card_treineira_desc:"Para chicas que aún no han ingresado a la universidad. Secundaria, técnico o equivalente. ¡Ven a aprender e inspirarte!",
-        card_treineira_btn:"Inscribirse como Entrenadora →",
+        card_treineira_btn:"Inscribirse como Entrenadora",
         card_comp_titulo:"Competidora", card_comp_desc:"Para universitarias y estudiantes de posgrado. ¡Demuestra tus habilidades y compite con las mejores de América Latina!",
-        card_comp_btn:"Inscribirse como Competidora →",
+        card_comp_btn:"Inscribirse como Competidora",
+        card_sedes_titulo: "Sedes Locales", card_sedes_desc:"¿Le interessaría realizar la primera fase de forma presencial en su universidad? Inscriba su sede local aquí.",
+        card_sedes_btn: "Inscreba su Sede Locale",
         placar_tag:"3ª EDICIÓN · RESULTADOS", placar_titulo:"Tabla de Posiciones", placar_desc:"Consulta el desempeño de las participantes en la edición anterior de la MFP.",
         th_pos:"#", th_medal:"Medalla", th_nome:"Nombre", th_inst:"Institución", th_pais:"País",
         placar_note:"* Datos de la 3ª edición. Reemplaza con los datos reales.",
