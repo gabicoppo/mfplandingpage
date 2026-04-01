@@ -201,7 +201,7 @@
       margin-bottom: 1rem;
       animation: fadeSlideUp 0.7s 0.1s ease both;
     }
-    .hero-title .accent { color: var(--lilas); }
+    .hero-title .accent { color: var(--white); }
     .hero-subtitle {
       font-size: clamp(1rem, 2.5vw, 1.3rem);
       color: rgba(255,255,255,0.85);
@@ -649,6 +649,33 @@
       .hero-stats { gap: 1.5rem; }
     }
 
+    /* ========================================= */
+    /* AJUSTE DA FOTO ADA NA HOME (ABSOLUTA)     */
+    /* ========================================= */
+
+    .hero-ada-container {
+      position: absolute;      /* Tira a imagem do fluxo, não empurra o resto do site */
+      top: 2%;                /* Ajuste essa porcentagem para subir ou descer a Ada no espaço vazio */
+      left: 50%;               /* Move para o centro */
+      transform: translateX(-50%); /* Crava exatamente no meio da tela */
+      z-index: 10;             /* Mantém na frente do fundo */
+    }
+
+    .hero-ada-img {
+      height: 170px;            /* Tamanho da Ada */
+      width: auto;
+    }
+
+    /* Ajuste para telas menores (celular) */
+    @media (max-width: 768px) {
+      .hero-ada-container {
+        top: 15%;              /* No celular, o espaço costuma ser diferente, ajuste se precisar */
+      }
+      .hero-ada-img {
+        height: 70px;
+      }
+    }
+
         /* ───────────────── CELULAR ───────────────── */
 
     /* Faz o wrapper da tabela ter rolagem horizontal no celular */
@@ -684,6 +711,18 @@
         height: 250px !important; 
       }
     }
+    /* ─── FASES ───── */
+    @media (max-width: 768px) {
+    #fases .sobre-grid {
+      grid-template-columns: 1fr !important; /* Força uma única coluna no celular */
+      display: flex;
+      flex-direction: column;
+    }
+    
+    #fases .sobre-img-box {
+      order: -1; /* No celular, a imagem sobe para cima do texto para ficar mais bonito */
+    }
+  }
 
           /* ───────────────── ACABA CELULAR ───────────────── */
 
@@ -738,6 +777,10 @@
 
        <!-- ═════════════ FOTO ADA ═════════════════════ -->
 
+       <div class="hero-ada-container">
+        <img src="adabalao.png" alt="Mascote Ada" class="hero-ada-img">
+      </div>
+
 
         <!-- ══════════════════════════════════════ -->
 
@@ -748,7 +791,7 @@
         <span data-i18n="hero_title_pos">Programação</span>
       </h1>
       <p class="hero-subtitle" data-i18n="hero_sub">
-        Um espaço para mulheres e meninas da América Latina resolverem desafios, aprenderem juntas e transformarem a tecnologia.
+        Um espaço para mulheres e meninas da América Latina resolverem desafios e aprenderem juntas.
       </p>
       <div class="hero-cta">
         <button class="btn-primary btn-roxo" onclick="scrollToSection('inscricao')" data-i18n="hero_cta1">
@@ -800,6 +843,37 @@
               <span class="pill" data-i18n="pill5">Comunidade</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- AS FASES -->
+    <section id="fases" style="padding: 5rem 0; background-color: #f3e8ff;"> <div class="container">
+        <div class="sobre-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+          
+          <div class="sobre-content">
+            <h2 data-i18n="fases_titulo" style="color: var(--roxo); margin-bottom: 1.5rem;">As Fases da MFP 2026</h2>
+            
+            <p data-i18n="fases_p1">
+              A <strong>Maratona Feminina de Programação</strong> é dividida em duas etapas estratégicas. A primeira fase ocorrerá no dia <strong>09/04/2026</strong> de forma online, mas com um diferencial importante: diversas universidades em todo o país atuarão como <strong>sedes locais</strong>. Isso permite que as competidoras vivam a experiência presencial na instituição mais próxima, fortalecendo a comunidade regional antes mesmo da final. Em breve, divulgaremos a lista completa de sedes confirmadas.
+            </p>
+            
+            <p data-i18n="fases_p2">
+              A grande final será realizada nos dias <strong>1 e 2 de agosto</strong>, presencialmente, no <strong>Instituto de Computação da Unicamp</strong>. As 130 competidoras classificadas terão a oportunidade de mergulhar em uma imersão tecnológica com dinâmicas exclusivas, networking e palestras de empresas patrocinadoras. 
+            </p>
+
+            <div style="background: rgba(255,255,255,0.5); padding: 15px; border-left: 4px solid #a855f7; border-radius: 8px; margin-top: 20px;">
+              <p data-i18n="fases_p3" style="margin-bottom: 0; font-size: 0.95rem;">
+                <strong>Atenção:</strong> Como forma de incentivo à integração regional, <strong>metade das vagas da final</strong> será destinada especificamente às participantes que realizarem a primeira fase de forma presencial em uma sede local.
+              </p>
+            </div>
+          </div>
+
+          <div class="sobre-img-box">
+            <img src="img_ph_8.jpg" alt="Final na Unicamp" style="width:100%; height:420px; object-fit:cover; border-radius: 15px; shadow: 0 10px 15px rgba(0,0,0,0.1);" />
+          </div>
+
         </div>
       </div>
     </section>
@@ -1031,15 +1105,25 @@
         hero_title_pre: "Maratona",
         hero_title_accent: "Feminina da",
         hero_title_pos: "Programação",
-        hero_sub: "Um espaço para mulheres e meninas da América Latina resolverem desafios, aprenderem juntas e transformarem a tecnologia.",
+        hero_sub: "Um espaço para mulheres e meninas da América Latina resolverem desafios e aprenderem juntas.",
         hero_cta1: "✦ Inscreva-se agora",
         hero_cta2: "Ver edição anterior",
         stat1: "Edição", stat2: "América Latina", stat3: "Categorias",
+
+        // O que é?
         sobre_titulo: "O que é a MFP?",
         sobre_p1: "A <strong>Maratona Feminina da Programação (MFP)</strong> é uma competição de programação voltada exclusivamente para mulheres e meninas de toda a América Latina — uma iniciativa para reduzir a desigualdade de gênero na tecnologia.",
         sobre_p2: "Participantes resolvem problemas algorítmicos em um ambiente acolhedor, colaborativo e inspirador — seja como <strong>treineiras</strong> (ensino médio e técnico) ou <strong>competidoras</strong> (graduação e pós).",
         sobre_p3: "A MFP já impactou centenas de meninas e mulheres, criando redes de apoio que vão muito além da competição.",
         pill1:"🇧🇷 Brasil", pill2:"🌎 América Latina", pill3:"Algoritmos", pill4:"Colaboração", pill5:"Comunidade",
+
+        // Novas adições: Fases da MFP
+        fases_titulo: "As fases da MFP 2026",
+        fases_p1: "A Maratona Feminina de Programação é dividida em duas etapas estratégicas. A <strong>primeira fase ocorrerá no dia 09/04/2026 de forma online</strong>, mas com um diferencial importante: diversas universidades em todo o país atuarão como sedes locais. Isso permite que as competidoras vivam a experiência presencial na instituição mais próxima, fortalecendo a comunidade regional antes mesmo da final. Em breve, divulgaremos a lista completa de sedes confirmadas.",
+        fases_p2: "A <strong>grande final<strong> será realizada nos dias 1 e 2 de agosto, presencialmente, no Instituto de Computação da Unicamp</strong>. As 130 competidoras classificadas terão a oportunidade de mergulhar em uma imersão tecnológica com dinâmicas exclusivas, networking e palestras de empresas patrocinadoras.",
+        fases_p3: "<strong>Atenção:</strong> Como forma de incentivo à integração regional, metade das vagas da final será destinada especificamente às participantes que realizarem a primeira fase de forma presencial em uma sede local.",
+
+
         como_tag: "COMO FUNCIONA",
         como_titulo: "Acolhedor. Justo. Inspirador.",
         como_desc: "Veja o passo a passo para participar da maior maratona feminina de programação da América Latina.",
@@ -1070,15 +1154,25 @@
         hero_title_pre: "Maratón",
         hero_title_accent: "Femenina de",
         hero_title_pos: "Programación",
-        hero_sub: "Un espacio para que mujeres y niñas de América Latina resuelvan desafíos, aprendan juntas y transformen la tecnología.",
+        hero_sub: "Un espacio para que mujeres y niñas de América Latina resuelvan desafíos y aprendan juntas.",
         hero_cta1: "✦ Inscríbete ahora",
         hero_cta2: "Ver edición anterior",
         stat1: "Edición", stat2: "América Latina", stat3: "Categorías",
+
+        // O que é?
         sobre_titulo: "¿Qué es la MFP?",
         sobre_p1: "La <strong>Maratón Femenina de Programación (MFP)</strong> es una competición de programación dirigida exclusivamente a mujeres y niñas de toda América Latina — una iniciativa para reducir la brecha de género en tecnología.",
         sobre_p2: "Las participantes resuelven problemas algorítmicos en un ambiente acogedor, colaborativo e inspirador — ya sea como <strong>entrenadoras</strong> (secundaria/técnico) o <strong>competidoras</strong> (universitarias/posgrado).",
         sobre_p3: "La MFP ya ha impactado a cientos de chicas y mujeres, creando redes de apoyo que van mucho más allá de la competición.",
         pill1:"🇧🇷 Brasil", pill2:"🌎 América Latina", pill3:"Algoritmos", pill4:"Colaboración", pill5:"Comunidad",
+
+        // Nuevas adiciones: Fases de la MFP
+        fases_titulo: "Las fases de la MFP 2026",
+        fases_p1: "La Maratón Femenina de Programación se divide en dos etapas estratégicas. La primera fase se llevará a cabo <strong>el 09/04/2026 de forma online/</strong>, pero con un diferencial importante: diversas universidades de todo el país actuarán como sedes locales. Esto permite que las competidoras vivan la experiencia presencial en la institución más cercana, fortaleciendo la comunidad regional incluso antes de la final. Pronto publicaremos la lista completa de sedes confirmadas.",
+        fases_p2: "La gran <strong>final se realizará los días 1 y 2 de agosto, de forma presencial, en el Instituto de Computación de la Unicamp</strong>. Las 130 competidoras clasificadas tendrán la oportunidad de sumergirse en una inmersión tecnológica con dinámicas exclusivas, networking y charlas de empresas patrocinadoras.",
+        fases_p3: "<strong>Atención:</strong> Como forma de incentivo a la integración regional, la mitad de los cupos de la final se destinará específicamente a las participantes que realicen la primera fase de forma presencial en una sede local.",
+
+
         como_tag: "CÓMO FUNCIONA",
         como_titulo: "Acogedor. Justo. Inspirador.",
         como_desc: "Conoce el paso a paso para participar en la mayor maratón femenina de programación de América Latina.",
