@@ -724,6 +724,35 @@
     }
   }
 
+  /* Dentro do seu @media (max-width: 768px) */
+
+  /* ─── SEÇÃO FASES ───── */
+    #fases .sobre-grid {
+        display: flex !important; /* Sobrescreve o grid do HTML */
+        flex-direction: column !important; 
+        gap: 20px !important;
+        padding: 0 15px; /* Margem interna para o texto não colar na borda da tela */
+    }
+
+  #fases .sobre-img-box {
+      order: -1; /* Joga a imagem para cima do texto no celular */
+      width: 100%;
+  }
+
+  #fases .sobre-img-box img {
+      height: 300px !important; /* Altura ajustada para telas pequenas */
+      border-radius: 12px;
+  }
+
+  #fases .sobre-content {
+      text-align: left; /* Mantém o texto alinhado à esquerda ou use center se preferir */
+  }
+
+  #fases h2 {
+      font-size: 1.5rem; /* Diminui um pouco o título no celular para não quebrar linhas estranhas */
+      margin-top: 10px;
+  }
+
           /* ───────────────── ACABA CELULAR ───────────────── */
 
     /* ─── UTILITIES ─── */
@@ -860,7 +889,7 @@
             </p>
             
             <p data-i18n="fases_p2">
-              A grande final será realizada nos dias <strong>1 e 2 de agosto</strong>, presencialmente, no <strong>Instituto de Computação da Unicamp</strong>. As 130 competidoras classificadas terão a oportunidade de mergulhar em uma imersão tecnológica com dinâmicas exclusivas, networking e palestras de empresas patrocinadoras. 
+              A grande final será realizada nos dias 1 e 2 de agosto, presencialmente, no Instituto de Computação da Unicamp. As 130 competidoras classificadas terão a oportunidade de mergulhar em uma imersão tecnológica com dinâmicas exclusivas, networking e palestras de empresas patrocinadoras. 
             </p>
 
             <div style="background: rgba(255,255,255,0.5); padding: 15px; border-left: 4px solid #a855f7; border-radius: 8px; margin-top: 20px;">
@@ -1120,7 +1149,7 @@
         // Novas adições: Fases da MFP
         fases_titulo: "As fases da MFP 2026",
         fases_p1: "A Maratona Feminina de Programação é dividida em duas etapas estratégicas. A <strong>primeira fase ocorrerá no dia 09/04/2026 de forma online</strong>, mas com um diferencial importante: diversas universidades em todo o país atuarão como sedes locais. Isso permite que as competidoras vivam a experiência presencial na instituição mais próxima, fortalecendo a comunidade regional antes mesmo da final. Em breve, divulgaremos a lista completa de sedes confirmadas.",
-        fases_p2: "A <strong>grande final<strong> será realizada nos dias 1 e 2 de agosto, presencialmente, no Instituto de Computação da Unicamp</strong>. As 130 competidoras classificadas terão a oportunidade de mergulhar em uma imersão tecnológica com dinâmicas exclusivas, networking e palestras de empresas patrocinadoras.",
+        fases_p2: "A <strong>grande final será realizada nos dias 1 e 2 de agosto, presencialmente, no Instituto de Computação da Unicamp</strong>. As 130 competidoras classificadas terão a oportunidade de mergulhar em uma imersão tecnológica com dinâmicas exclusivas, networking e palestras de empresas patrocinadoras.",
         fases_p3: "<strong>Atenção:</strong> Como forma de incentivo à integração regional, metade das vagas da final será destinada especificamente às participantes que realizarem a primeira fase de forma presencial em uma sede local.",
 
 
