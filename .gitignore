@@ -67,3 +67,9 @@ node_modules/
 
 # dataconnect generated files
 .dataconnect
+
+
+# MacOS files
+.DS_Store
+node_modules/
+.firebase/
