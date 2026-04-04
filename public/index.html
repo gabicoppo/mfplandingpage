@@ -667,12 +667,26 @@
     }
 
     /* Ajuste para telas menores (celular) */
+/* Ajuste específico para a Ada em telas menores (celular) */
     @media (max-width: 768px) {
       .hero-ada-container {
-        top: 15%;              /* No celular, o espaço costuma ser diferente, ajuste se precisar */
+        position: absolute;  /* Mantém a posição absoluta */
+        left: 50%;
+        transform: translateX(-50%); /* Centraliza horizontalmente */
+        top: 80px;           /* Distância fixa do topo (em pixels) - AJUSTE AQUI SE PRECISAR */
+        z-index: 10;
+        margin: 0;           /* Remove margens que podem interferir */
       }
+
       .hero-ada-img {
-        height: 70px;
+        height: 100px;        /* Tamanho da Ada no celular - AJUSTE AQUI SE PRECISAR */
+        width: auto;
+        display: block;      /* Ajuda na centralização */
+      }
+
+      /* Garante que o título e a badge tenham um padding-top para não ficarem embaixo da Ada */
+      #hero .hero-badge {
+        padding-top: 190px !important; /* Espaço para a Ada (80px top + 100px height + respiro) */
       }
     }
 
@@ -813,7 +827,7 @@
 
         <!-- ══════════════════════════════════════ -->
 
-      <div class="hero-badge" data-i18n="hero_badge">4ª Edição · América Latina</div>
+      <!-- <div class="hero-badge" data-i18n="hero_badge">4ª Edição · América Latina</div> -->
       <h1 class="hero-title">
         <span data-i18n="hero_title_pre">Maratona</span><br>
         <span class="accent" data-i18n="hero_title_accent">Feminina de</span><br>
@@ -1135,7 +1149,7 @@
         hero_title_accent: "Feminina da",
         hero_title_pos: "Programação",
         hero_sub: "Um espaço para mulheres e meninas da América Latina resolverem desafios e aprenderem juntas.",
-        hero_cta1: "✦ Inscreva-se agora",
+        hero_cta1: "Inscreva-se agora",
         hero_cta2: "Ver edição anterior",
         stat1: "Edição", stat2: "América Latina", stat3: "Categorias",
 
