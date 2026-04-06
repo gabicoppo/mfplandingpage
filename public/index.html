@@ -983,13 +983,19 @@
             Inscrever como Competidora
           </a>
         </div>
+
+
+        <!-- Sedes Locais -->
         <div class="inscricao-card">
           <div class="ic-icon">📍</div>
           <h3 data-i18n="card_sedes_titulo">Sedes Locais</h3>
           <p data-i18n="card_sedes_desc">
             Que tal realizar a primeira etapa presencialmente no seu campus? Torne sua faculdade uma sede oficial inscrevendo-se agora!
           </p>
-          <a href="SEU_GOOGLE_FORM_SEDES_AQUI" target="_blank" class="btn-inscricao" data-i18n="card_comp_btn">
+
+        <!-- add link corretamente -->
+          <a href="#" id="link-sedes" target="_blank" class="btn-inscricao" 
+            data-i18n="card_sedes_btn" data-i18n-link="url_form_sedes">
             Inscrever Sede Local
           </a>
         </div>
@@ -1179,7 +1185,12 @@
         card_comp_titulo:"Competidora", card_comp_desc:"Para universitárias e pós-graduandas. Demonstre suas habilidades e compete com as melhores da América Latina!",
         card_comp_btn:"Inscrever como Competidora",
         card_sedes_titulo: "Sedes Locais", card_sedes_desc:"Que tal realizar a primeira etapa presencialmente no seu campus? Torne sua faculdade uma sede oficial inscrevendo-se agora.",
+        
+        
         card_sedes_btn: "Inscrever Sede Local",
+        url_form_sedes: "https://forms.gle/yqBhrRMnohgGLihx9", // link p forms
+
+
         placar_tag:"3ª EDIÇÃO · RESULTADOS", placar_titulo:"Placar Individual", placar_desc:"Confira o desempenho das participantes na edição anterior da MFP.",
         th_pos:"#", th_medal:"Medalha", th_nome:"Nome", th_inst:"Instituição", th_pais:"País",
         placar_note:"* Dados da 3ª edição. Substitua pelos dados reais.",
@@ -1228,7 +1239,10 @@
         card_comp_titulo:"Competidora", card_comp_desc:"Para universitarias y estudiantes de posgrado. ¡Demuestra tus habilidades y compite con las mejores de América Latina!",
         card_comp_btn:"Inscribirse como Competidora",
         card_sedes_titulo: "Sedes Locales", card_sedes_desc:"¿Le interessaría realizar la primera fase de forma presencial en su universidad? Inscriba su sede local aquí.",
+        
         card_sedes_btn: "Inscreba su Sede Locale",
+        url_form_sedes: "https://forms.gle/f4Ba4udcntEp7Dav8", // link p forms
+
         placar_tag:"3ª EDICIÓN · RESULTADOS", placar_titulo:"Tabla de Posiciones", placar_desc:"Consulta el desempeño de las participantes en la edición anterior de la MFP.",
         th_pos:"#", th_medal:"Medalla", th_nome:"Nombre", th_inst:"Institución", th_pais:"País",
         placar_note:"* Datos de la 3ª edición. Reemplaza con los datos reales.",
@@ -1251,6 +1265,21 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (t[key] !== undefined) el.innerHTML = t[key];
+
+      // 2. Adicione isso para traduzir os LINKS:
+      const linksParaTraduzir = document.querySelectorAll('[data-i18n-link]');
+      
+      linksParaTraduzir.forEach(el => {
+        const chaveLink = el.getAttribute('data-i18n-link');
+        const urlTraduzida = translations[lang][chaveLink];
+        
+        if (urlTraduzida) {
+          el.href = urlTraduzida;
+        }
+      });
+      
+      // (Opcional) Salvar no localStorage se você já faz isso
+      localStorage.setItem('preferredLang', lang);
       });
 
       // Re-render placar headers
