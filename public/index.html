@@ -1302,6 +1302,15 @@
       el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
       observer.observe(el);
     });
+
+    // Garante que os links e textos sejam carregados assim que abrir o site
+    window.addEventListener('DOMContentLoaded', () => {
+      // Tenta pegar o idioma salvo, se não tiver, usa 'pt' como padrão
+      const savedLang = localStorage.getItem('preferredLang') || 'pt';
+      
+      // Chama a função que você criou para aplicar a tradução e os links
+      setLang(savedLang);
+    });
   </script>
 </body>
 </html>
