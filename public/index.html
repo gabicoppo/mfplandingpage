@@ -650,44 +650,35 @@
       .hero-stats { gap: 1.5rem; }
     }
 
+
+
     /* ========================================= */
-    /* AJUSTE DA FOTO ADA NA HOME (ABSOLUTA)     */
+    /* AJUSTE DA FOTO ADA NA HOME (FLEXBOX)      */
     /* ========================================= */
 
     .hero-ada-container {
-      position: absolute;      /* Tira a imagem do fluxo, não empurra o resto do site */
-      top: 2%;                /* Ajuste essa porcentagem para subir ou descer a Ada no espaço vazio */
-      left: 50%;               /* Move para o centro */
-      transform: translateX(-50%); /* Crava exatamente no meio da tela */
-      z-index: 10;             /* Mantém na frente do fundo */
+      /* Sem position: absolute! Deixamos o Flexbox do #hero alinhar */
+      display: flex;
+      justify-content: center;
+      /* 1. DIMINUIR ESPAÇO PARA BAIXO (entre Ada e o Texto) */
+      margin-bottom: -1rem; /* Era 1.5rem, diminuí para 0.5rem */
+
+      /* 2. DIMINUIR ESPAÇO PARA CIMA (entre Barra Branca e Ada) */
+      /* Como o #hero tem um padding-top de 8rem, vamos compensar aqui */
+      margin-top: -7rem; 
+
+      z-index: 10;
     }
 
     .hero-ada-img {
-      height: 150px;            /* Tamanho da Ada */
+      height: 150px;
       width: auto;
     }
 
-    /* Ajuste para telas menores (celular) */
-/* Ajuste específico para a Ada em telas menores (celular) */
+    /* Ajuste apenas do tamanho da imagem no celular */
     @media (max-width: 768px) {
-      .hero-ada-container {
-        position: absolute;  /* Mantém a posição absoluta */
-        left: 50%;
-        transform: translateX(-50%); /* Centraliza horizontalmente */
-        top: 10%;           /* Distância fixa do topo (em pixels) - AJUSTE AQUI SE PRECISAR */
-        z-index: 10;
-        margin: 0;           /* Remove margens que podem interferir */
-      }
-
       .hero-ada-img {
-        height: 120px;        /* Tamanho da Ada no celular - AJUSTE AQUI SE PRECISAR */
-        width: auto;
-        display: block;      /* Ajuda na centralização */
-      }
-
-      /* Garante que o título e a badge tenham um padding-top para não ficarem embaixo da Ada */
-      #hero .hero-badge {
-        padding-top: 190px !important; /* Espaço para a Ada (80px top + 100px height + respiro) */
+        height: 120px; 
       }
     }
 
@@ -815,15 +806,15 @@
 
     <!-- HERO -->
     <section id="hero">
+             <!-- ═════════════ FOTO ADA ═════════════════════ -->
+      <div class="hero-ada-container">
+        <img src="adabalao.png" alt="Mascote Ada" class="hero-ada-img">
+      </div>
+
+
       <div class="shape shape-1"></div>
       <div class="shape shape-2"></div>
       <div class="shape shape-3"></div>
-
-       <!-- ═════════════ FOTO ADA ═════════════════════ -->
-
-       <div class="hero-ada-container">
-        <img src="adabalao.png" alt="Mascote Ada" class="hero-ada-img">
-      </div>
 
 
         <!-- ══════════════════════════════════════ -->
