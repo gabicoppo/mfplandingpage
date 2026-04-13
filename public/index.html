@@ -677,6 +677,13 @@
 
     /* Ajuste apenas do tamanho da imagem no celular */
     @media (max-width: 768px) {
+    .hero-ada-container {
+      /* Se no celular ela ainda estiver longe do topo, aumente o negativo */
+      margin-top: -12rem; 
+      
+      /* Se quiser ela mais grudada no título no celular: */
+      margin-bottom: 0.1rem; 
+    }
       .hero-ada-img {
         height: 120px; 
       }
