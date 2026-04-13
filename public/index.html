@@ -727,9 +727,11 @@
     /* ─── FASES ───── */
     @media (max-width: 768px) {
     #fases .sobre-grid {
-      grid-template-columns: 1fr !important; /* Força uma única coluna no celular */
-      display: flex;
-      flex-direction: column;
+      display: flex !important;
+      flex-direction: column !important; 
+      gap: 20px !important;
+      /* MUDANÇA AQUI: de 15px para 2rem */
+      padding: 0 2rem;
     }
     
     #fases .sobre-img-box {
@@ -744,7 +746,7 @@
         display: flex !important; /* Sobrescreve o grid do HTML */
         flex-direction: column !important; 
         gap: 20px !important;
-        padding: 0 15px; /* Margem interna para o texto não colar na borda da tela */
+        padding: 0 2rem; /* Margem interna para o texto não colar na borda da tela */
     }
 
   #fases .sobre-img-box {
