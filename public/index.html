@@ -494,6 +494,43 @@
       transform: scale(1.04);
     }
 
+    /* Container que envolve o botão */
+    .como-actions {
+        display: flex;      /* Transforma o container em flexbox */
+        justify-content: center; /* Centraliza o conteúdo (o botão) horizontalmente */
+        width: 100%;        /* Garante que o container ocupe a largura toda da tela */
+        margin-top: 3rem;   /* Espaço entre os cards e o botão */
+        clear: both;        /* Garante que ele saia de qualquer interferência de floats anteriores */
+    }
+
+    /* Estilo exclusivo para o botão do edital */
+    .btn-edital-vazado {
+        background: var(--roxo);
+        color: white;
+        font-family: var(--font-titulo);
+        font-size: 1.0rem;
+        padding: 12px 28px;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        transition: var(--transition);
+        text-decoration: none;
+        
+        /* Largura fixa ou baseada no conteúdo */
+        min-width: 300px; 
+        display: inline-block; /* Importante para aceitar margens e padding corretamente */
+        text-align: center;
+    }
+
+    /* Efeito ao passar o mouse */
+    .btn-edital-vazado:hover {
+        background: white;
+        color: var(--roxo);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+
     /* ─── PLACAR ─── */
     #placar {
       padding: 5rem 2rem;
@@ -942,7 +979,7 @@
       <div class="como-wrapper">
         <div class="section-header">
           <div class="section-tag" data-i18n="como_tag">COMO FUNCIONA</div>
-          <h2 class="section-title" data-i18n="como_titulo">Acolhedor. Justo. Inspirador.</h2>
+          <h2 class="section-title" data-i18n="como_titulo">Acolhedor e Inspirador.</h2>
           <p class="section-desc" data-i18n="como_desc">
             Veja o passo a passo para participar da maior maratona feminina de programação da América Latina.
           </p>
@@ -963,6 +1000,14 @@
             <h3 data-i18n="step3_titulo">Programe e vença</h3>
             <p data-i18n="step3_desc">No dia da competição, resolva o maior número de problemas no menor tempo possível. Boa sorte!</p>
           </div>
+
+        </div>
+        <div class="como-actions">
+          <a href="#" id="link-edital" target="_blank" class="btn-edital-vazado" 
+            data-i18n="btn_edital" 
+            data-i18n-link="url_edital">
+            Ver Edital Completo
+          </a>
         </div>
       </div>
     </section>
@@ -982,16 +1027,17 @@
 
 
         <!-- TREINEIRAS -->
+        <!-- TREINEIRAS -->
         <div class="inscricao-card">
-          <div class="ic-icon">🌱</div>
-          <h3 data-i18n="card_treineira_titulo">Treineira</h3>
-          <p data-i18n="card_treineira_desc">
-            Para meninas que ainda não ingressaram na graduação. Ensino médio, técnico ou equivalente. Venha aprender e se inspirar!
-          </p>
-          <a href="#" id="link-treineira" target="_blank" class="btn-inscricao" 
-            data-i18n="card_treineira_btn" data-i18n-link="url_form_treineira">
-            Inscrever como Treineira
-          </a>
+        <div class="ic-icon">🌱</div>
+        <h3 data-i18n="card_treineira_titulo">Treineira</h3>
+        <p data-i18n="card_treineira_desc">
+        Para meninas que ainda não ingressaram na graduação. Ensino médio, técnico ou equivalente. Venha aprender e se inspirar!
+        </p>
+        <a href="#" id="link-treineira" target="_blank" class="btn-inscricao"
+        data-i18n="card_treineira_btn" data-i18n-link="url_form_treineira">
+        Inscrever como Treineira
+        </a>
         </div>
         <!-- COMPETIDORAS -->
         <div class="inscricao-card">
@@ -1202,7 +1248,7 @@ function scrollToSection(sectionId) {
 
 
         como_tag: "COMO FUNCIONA",
-        como_titulo: "Acolhedor. Justo. Inspirador.",
+        como_titulo: "Acolhedor e Inspirador.",
         como_desc: "Veja o passo a passo para participar da maior maratona feminina de programação da América Latina.",
         step1_titulo:"Escolha sua categoria", step1_desc:"Treineira (ensino médio/técnico) ou Competidora (graduação/pós-graduação). Cada uma tem seu próprio espaço na competição.",
         step2_titulo:"Inscreva-se", step2_desc:"Preencha o formulário com seus dados. A inscrição é gratuita e aberta a participantes de toda a América Latina.",
@@ -1212,6 +1258,9 @@ function scrollToSection(sectionId) {
         card_treineira_titulo:"Treineira", card_treineira_desc:"Para meninas que ainda não ingressaram na graduação. Ensino médio, técnico ou equivalente. Venha aprender e se inspirar!",
         card_treineira_btn:"Inscrever como Treineira",
         url_form_treineira: "https://forms.gle/Z8Pqm4fiYLVbmHAq7",
+
+        btn_edital: "Ver Edital Completo",
+        url_edital: "[pt]edital.pdf", // O nome real do arquivo no servidor
 
         card_comp_titulo:"Competidora", card_comp_desc:"Para universitárias e pós-graduandas. Demonstre suas habilidades e compete com as melhores da América Latina!",
         card_comp_btn:"Inscrever como Competidora",
@@ -1259,7 +1308,7 @@ function scrollToSection(sectionId) {
 
 
         como_tag: "CÓMO FUNCIONA",
-        como_titulo: "Acogedor. Justo. Inspirador.",
+        como_titulo: "Acogedor y Inspirador.",
         como_desc: "Conoce el paso a paso para participar en la mayor maratón femenina de programación de América Latina.",
         step1_titulo:"Elige tu categoría", step1_desc:"Entrenadora (secundaria/técnico) o Competidora (universitaria/posgrado). Cada una tiene su propio espacio en la competición.",
         step2_titulo:"Inscríbete", step2_desc:"Completa el formulario con tus datos. La inscripción es gratuita y está abierta a participantes de toda América Latina.",
@@ -1269,6 +1318,9 @@ function scrollToSection(sectionId) {
         card_treineira_titulo:"Entrenadora", card_treineira_desc:"Para chicas que aún no han ingresado a la universidad. Secundaria, técnico o equivalente. ¡Ven a aprender e inspirarte!",
         card_treineira_btn:"Inscribirse como Entrenadora",
         url_form_treineira: "https://forms.gle/YPfAt5tRoWhhdEiv8",
+
+        btn_edital: "Ver Convocatoria Completa",
+        url_edital: "[es]edital.pdf", // O nome real do arquivo no servidor
 
         card_comp_titulo:"Competidora", card_comp_desc:"Para universitarias y estudiantes de posgrado. ¡Demuestra tus habilidades y compite con las mejores de América Latina!",
         card_comp_btn:"Inscribirse como Competidora",
