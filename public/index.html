@@ -682,6 +682,9 @@
     .hero-ada-container {
       /* Se no celular ela ainda estiver longe do topo, aumente o negativo */
       margin-top: -12rem; 
+
+      /* ADICIONE ESTA LINHA AQUI: */
+      pointer-events: none;
       
       /* Se quiser ela mais grudada no título no celular: */
       margin-bottom: 0.1rem; 
@@ -690,6 +693,13 @@
         height: 120px; 
       }
     }
+
+    .hero-cta {
+      position: relative; /* Necessário para o z-index funcionar */
+      z-index: 20;        /* Maior que o da Ada */
+      pointer-events: auto; /* Garante que ele seja clicável */
+    }
+
 
         /* ───────────────── CELULAR ───────────────── */
 
@@ -779,6 +789,7 @@
   </style>
 </head>
 <body>
+  
 
   <!-- LANGUAGE BAR (com logo + nav + idioma) -->
   <div id="lang-bar">
@@ -843,9 +854,11 @@
         <button class="btn-primary btn-roxo" onclick="scrollToSection('inscricao')" data-i18n="hero_cta1">
           Inscreva-se agora
         </button>
-        <button class="btn-primary btn-outline-white" onclick="showSection('edicao')" data-i18n="hero_cta2">
-          Ver edição anterior
-        </button>
+      <button class="btn-primary btn-outline-white" 
+              onclick="showSection('edicao')" 
+              data-i18n="hero_cta2">
+        Ver edição anterior
+      </button>
       </div>
       <div class="hero-stats">
         <div class="hero-stat">
@@ -902,7 +915,7 @@
             <h2 data-i18n="fases_titulo" style="color: var(--roxo); margin-bottom: 1.5rem;">As Fases da MFP 2026</h2>
             
             <p data-i18n="fases_p1">
-              A <strong>Maratona Feminina de Programação</strong> é dividida em duas etapas estratégicas. A primeira fase ocorrerá no dia <strong>23/04/2026</strong> de forma online, mas com um diferencial importante: diversas universidades em todo o país atuarão como <strong>sedes locais</strong>. Isso permite que as competidoras vivam a experiência presencial na instituição mais próxima, fortalecendo a comunidade regional antes mesmo da final. Em breve, divulgaremos a lista completa de sedes confirmadas.
+              A <strong>Maratona Feminina de Programação</strong> é dividida em duas etapas estratégicas. A primeira fase ocorrerá no dia <strong>23/05/2026</strong> de forma online, mas com um diferencial importante: diversas universidades em todo o país atuarão como <strong>sedes locais</strong>. Isso permite que as competidoras vivam a experiência presencial na instituição mais próxima, fortalecendo a comunidade regional antes mesmo da final. Em breve, divulgaremos a lista completa de sedes confirmadas.
             </p>
             
             <p data-i18n="fases_p2">
@@ -965,11 +978,11 @@
       </div>
       <div class="inscricao-cards">
 
-        <!-- MUDEI AQUI PRA TIRAR COMPETIDORAS E TREINEIRAS ENQUANTO POST N SAI 14/04 -->
+        <!-- MUDEI AQUI PRA TIRAR COMPETIDORAS E TREINEIRAS ENQUANTO POST N SAI 14/05 -->
 
 
         <!-- TREINEIRAS -->
-        <!--<div class="inscricao-card">
+        <div class="inscricao-card">
           <div class="ic-icon">🌱</div>
           <h3 data-i18n="card_treineira_titulo">Treineira</h3>
           <p data-i18n="card_treineira_desc">
@@ -979,20 +992,20 @@
             data-i18n="card_treineira_btn" data-i18n-link="url_form_treineira">
             Inscrever como Treineira
           </a>
-        </div>-->
+        </div>
         <!-- COMPETIDORAS -->
-        <!--<div class="inscricao-card">
+        <div class="inscricao-card">
           <div class="ic-icon">🏆</div>
           <h3 data-i18n="card_comp_titulo">Competidora</h3>
           <p data-i18n="card_comp_desc">
             Para universitárias e pós-graduandas. Demonstre suas habilidades e compete com as melhores da América Latina!
-          </p>-->
+          </p>
           <!-- add link corretamente -->
-          <!--<a href="#" id="link-comp" target="_blank" class="btn-inscricao" 
+          <a href="#" id="link-comp" target="_blank" class="btn-inscricao" 
             data-i18n="card_comp_btn" data-i18n-link="url_form_competidoras">
             Inscrever como Competidora
           </a>
-        </div>-->
+        </div>
 
 
         <!-- Sedes Locais -->
@@ -1146,12 +1159,17 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function scrollToSection(id) {
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 120);
+function scrollToSection(sectionId) {
+  setTimeout(() => {
+  const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({
+        behavior: 'smooth', // Isso cria o deslize suave
+        block: 'start'      // Alinha o topo da seção com o topo da tela
+      });
     }
+  }, 120);
+}
 
     /* ─── INTERNACIONALIZAÇÃO ─── */
     const translations = {
@@ -1178,7 +1196,7 @@
 
         // Novas adições: Fases da MFP
         fases_titulo: "As fases da MFP 2026",
-        fases_p1: "A Maratona Feminina de Programação é dividida em duas etapas estratégicas. A <strong>primeira fase ocorrerá no dia 23/04/2026 de forma online</strong>, mas com um diferencial importante: diversas universidades em todo o país atuarão como sedes locais. Isso permite que as competidoras vivam a experiência presencial na instituição mais próxima, fortalecendo a comunidade regional antes mesmo da final. Em breve, divulgaremos a lista completa de sedes confirmadas.",
+        fases_p1: "A Maratona Feminina de Programação é dividida em duas etapas estratégicas. A <strong>primeira fase ocorrerá no dia 23/05/2026 de forma online</strong>, mas com um diferencial importante: diversas universidades em todo o país atuarão como sedes locais. Isso permite que as competidoras vivam a experiência presencial na instituição mais próxima, fortalecendo a comunidade regional antes mesmo da final. Em breve, divulgaremos a lista completa de sedes confirmadas.",
         fases_p2: "A <strong>grande final será realizada nos dias 1 e 2 de agosto, presencialmente, no Instituto de Computação da Unicamp</strong>. As 130 competidoras classificadas terão a oportunidade de mergulhar em uma imersão tecnológica com dinâmicas exclusivas, networking e palestras de empresas patrocinadoras.",
         fases_p3: "<strong>Atenção:</strong> Como forma de incentivo à integração regional, metade das vagas da final será destinada especificamente às participantes que realizarem a primeira fase de forma presencial em uma sede local.",
 
@@ -1235,7 +1253,7 @@
 
         // Nuevas adiciones: Fases de la MFP
         fases_titulo: "Las fases de la MFP 2026",
-        fases_p1: "La Maratón Femenina de Programación se divide en dos etapas estratégicas. La <strong>primera fase se llevará a cabo el 23/04/2026 de forma online</strong>, pero con un diferencial importante: diversas universidades de todo el país actuarán como sedes locales. Esto permite que las competidoras vivan la experiencia presencial en la institución más cercana, fortaleciendo la comunidad regional incluso antes de la final. Pronto publicaremos la lista completa de sedes confirmadas.",
+        fases_p1: "La Maratón Femenina de Programación se divide en dos etapas estratégicas. La <strong>primera fase se llevará a cabo el 23/05/2026 de forma online</strong>, pero con un diferencial importante: diversas universidades de todo el país actuarán como sedes locales. Esto permite que las competidoras vivan la experiencia presencial en la institución más cercana, fortaleciendo la comunidad regional incluso antes de la final. Pronto publicaremos la lista completa de sedes confirmadas.",
         fases_p2: "La gran <strong>final se realizará los días 1 y 2 de agosto, de forma presencial, en el Instituto de Computación de la Unicamp</strong>. Las 130 competidoras clasificadas tendrán la oportunidad de sumergirse en una inmersión tecnológica con dinámicas exclusivas, networking y charlas de empresas patrocinadoras.",
         fases_p3: "<strong>Atención:</strong> Como forma de incentivo a la integración regional, la mitad de los cupos de la final se destinará específicamente a las participantes que realicen la primera fase de forma presencial en una sede local.",
 
