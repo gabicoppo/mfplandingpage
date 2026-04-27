@@ -1375,7 +1375,7 @@
         {
           logo: "",           // ex: "logos/unicamp.png" — deixe vazio para usar emoji
           emoji: "🎓",
-          nome: "UNICAMP",
+          nome: "Unicamp",
           nomeCompleto: "Universidade Estadual de Campinas",
           cidade: "Campinas", estado: "SP",
           embaixadorNome: "Gabriela Coppo",
@@ -1394,24 +1394,35 @@
         {
           logo: "", emoji: "🎓",
           nome: "Unioeste",
-          nomeCompleto: "Universidade Federal de Pernambuco",
+          nomeCompleto: "Universidade Estadual do Oeste do Paraná",
           cidade: "Foz do Iguaçu", estado: "PR",
           embaixadorNome: "Dyogo Romagna Bendo",
           embaixadorContato: "dyogoromagnabendo@gmail.com",
-          linkInscricao: "https://forms.gle/cq2BmEo5zb3aiYKr6"
+          linkInscricao: "https://forms.gle/b5pVx4N5PEp2afzD7"
         },
+        {
+          logo: "", emoji: "🎓",
+          nome: "IFAM - Campus Parintins",
+          nomeCompleto: "Instituto Federal de Educação, Ciência e Tecnologia do Amazonas - Campus Parintins",
+          cidade: "Parintins", estado: "AM",
+          embaixadorNome: "Matheus Henrique Vieira Ramos Nobre",
+          embaixadorContato: "2023009163@ifam.edu.br",
+          linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSctNqBXLAlREOysDyvt74DmsaNL_qjsZHTEqEUQoR9p7If4kg/viewform"
+        },
+        {
+          logo: "", emoji: "🎓",
+          nome: "UFFS - Campus Chapecó/SC",
+          nomeCompleto: "Universidade Federal da Fronteira Sul (UFFS) - Campus Chapecó/SC",
+          cidade: "Chapecó", estado: "SC",
+          embaixadorNome: "Andrei de Almeida Sampaio Braga",
+          embaixadorContato: "andrei.braga@uffs.edu.br",
+          linkInscricao: "https://forms.gle/omQa7cDy3mnWCo746"
+        },
+        
         // Adicione mais sedes aqui...
       ],
       exterior: [
-        {
-          logo: "", emoji: "🎓",
-          nome: "PUC Chile",
-          nomeCompleto: "Pontificia Universidad Católica de Chile",
-          cidade: "Santiago", estado: "Chile",
-          embaixadorNome: "María González",
-          embaixadorContato: "maria@uc.cl",
-          linkInscricao: "https://forms.gle/exemplo4"
-        },
+
         // Adicione mais sedes internacionais aqui...
       ]
     };
@@ -1452,7 +1463,7 @@
       if (sedesData.exterior.length > 0) {
         gridEX.innerHTML = sedesData.exterior.map(s => renderSedeCard(s, lang)).join('');
       } else {
-        gridEX.innerHTML = `<p class="sedes-empty" data-i18n="sedes_em_breve">Em breve!</p>`;
+        gridEX.innerHTML = `<p class="sedes-empty" data-i18n="sedes_em_breve">En breve</p>`;
       }
 
       // Animação de entrada
