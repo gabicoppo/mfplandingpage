@@ -649,6 +649,160 @@
     .gallery-placeholder:hover { filter: brightness(0.95); }
     .gallery-placeholder svg { opacity: 0.45; }
 
+        /* ───------------------- SEDES LOCAIS ─-----─--------------─ */
+    #sedes-section {
+      padding: 5rem 2rem;
+      background: linear-gradient(180deg, #fdf4ff 0%, var(--branco) 100%);
+    }
+    .sedes-wrapper { max-width: 1100px; margin: 0 auto; }
+
+    .sedes-subtitulo {
+      font-family: var(--font-titulo);
+      font-size: 1.3rem;
+      color: var(--roxo);
+      margin: 3rem 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .sedes-subtitulo::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--lilas), transparent);
+      border-radius: 2px;
+    }
+
+    .sedes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .sede-card {
+      background: white;
+      border-radius: var(--radius);
+      border: 2px solid var(--rosa-claro);
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.75rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .sede-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--roxo), var(--rosa));
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .sede-card:hover {
+      border-color: var(--lilas);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(148,5,173,0.10);
+    }
+    .sede-card:hover::before { opacity: 1; }
+
+    .sede-logo-wrap {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--rosa-claro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 3px solid var(--lilas);
+      flex-shrink: 0;
+    }
+    .sede-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 8px;
+    }
+    .sede-logo-placeholder {
+      font-size: 2rem;
+    }
+
+    .sede-nome {
+      font-family: var(--font-titulo);
+      color: var(--roxo);
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+    .sede-local {
+      font-size: 0.85rem;
+      color: var(--cinza-medio);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .sede-embaixador {
+      font-size: 0.82rem;
+      color: var(--cinza-medio);
+      line-height: 1.6;
+      border-top: 1px solid var(--rosa-claro);
+      padding-top: 0.75rem;
+      width: 100%;
+    }
+    .sede-embaixador strong {
+      color: var(--cinza-escuro);
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+    }
+    .sede-embaixador a {
+      color: var(--roxo);
+      word-break: break-all;
+      transition: var(--transition);
+    }
+    .sede-embaixador a:hover { color: var(--rosa); }
+
+    .btn-sede {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--roxo), var(--rosa));
+      color: white;
+      font-family: var(--font-titulo);
+      font-size: 0.85rem;
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      margin-top: auto;
+      letter-spacing: 0.03em;
+    }
+    .btn-sede:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(148,5,173,0.3);
+      color: white;
+    }
+
+    .sedes-empty {
+      text-align: center;
+      color: var(--cinza-medio);
+      font-size: 0.95rem;
+      padding: 2rem;
+      background: var(--rosa-claro);
+      border-radius: var(--radius);
+      opacity: 0.7;
+    }
+
+    @media (max-width: 768px) {
+      .sedes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* ─── FOOTER ─── */
     footer {
       background: var(--cinza-escuro);
@@ -840,6 +994,7 @@
       <a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a>
       <a href="#" onclick="showSection('home'); scrollToSection('inscricao')" data-i18n="nav_inscricao">Inscrição</a>
       <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a>
+      <a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a>
     </nav>
     <div class="lang-bar-right">
       <span style="font-size:0.75rem;color:var(--cinza-medio);" data-i18n="idioma">Idioma:</span>
@@ -855,6 +1010,7 @@
       <li><a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a></li>
       <li><a href="#" onclick="showSection('home'); scrollToSection('inscricao')" data-i18n="nav_inscricao">Inscrição</a></li>
       <li><a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a></li>
+      <li><a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a></li>
     </ul>
   </nav>
 
@@ -1148,6 +1304,37 @@
 
   </div><!-- /section-edicao -->
 
+  <!-- ══════════════════════════════════════ -->
+  <!-- SEÇÃO: SEDES LOCAIS 2026             -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="section-sedes" class="page-section">
+    <section id="sedes-section" style="padding-top: 5rem;">
+      <div class="sedes-wrapper">
+        <div class="section-header">
+          <div class="section-tag" data-i18n="sedes_tag">SEDES LOCAIS 2026</div>
+          <h2 class="section-title" data-i18n="sedes_titulo">Realize a 1ª fase perto de você!</h2>
+          <p class="section-desc" data-i18n="sedes_desc">
+            Diversas universidades em toda a América Latina serão sedes oficiais da primeira fase da MFP 2026. Encontre a mais próxima de você!
+          </p>
+        </div>
+
+        <!-- BRASIL -->
+        <h3 class="sedes-subtitulo" data-i18n="sedes_brasil">🇧🇷 Sedes no Brasil</h3>
+        <div class="sedes-grid" id="grid-brasil">
+          <!-- preenchido via JS -->
+        </div>
+
+        <!-- FORA DO BRASIL -->
+        <h3 class="sedes-subtitulo" data-i18n="sedes_exterior">🌎 Sedes fora do Brasil</h3>
+        <div class="sedes-grid" id="grid-exterior">
+          <!-- preenchido via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER duplicado opcional, ou pode deixar o footer global cobrir -->
+  </div><!-- /section-sedes -->
+
   <!-- FOOTER -->
   <footer>
     <div class="footer-logo">MF<span>P</span></div>
@@ -1156,6 +1343,7 @@
       <a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a>
       <a href="#" onclick="showSection('home'); scrollToSection('inscricao')" data-i18n="nav_inscricao">Inscrição</a>
       <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a>
+      <a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a>
     </div>
     <p style="margin-top:1rem;font-size:0.75rem;opacity:0.5;" data-i18n="footer_copy">© 2026 MFP — Todos os direitos reservados.</p>
   </footer>
@@ -1181,6 +1369,104 @@
       return { emoji: '', label: '', cls: '' };
     }
 
+        /* ─── DADOS DAS SEDES ─── */
+    const sedesData = {
+      brasil: [
+        {
+          logo: "",           // ex: "logos/unicamp.png" — deixe vazio para usar emoji
+          emoji: "🎓",
+          nome: "UNICAMP",
+          nomeCompleto: "Universidade Estadual de Campinas",
+          cidade: "Campinas", estado: "SP",
+          embaixadorNome: "Gabriela Coppo",
+          embaixadorContato: "g167163@dac.unicamp.br",
+          linkInscricao: "https://forms.gle/whzCpBMApkG7Cbah7"
+        },
+        {
+          logo: "", emoji: "🎓",
+          nome: "IFCE - Campus Crato",
+          nomeCompleto: "Instituto Federal de Educação, Ciência e Tecnologia do Ceará",
+          cidade: "Crato", estado: "CE",
+          embaixadorNome: "João Vilian",
+          embaixadorContato: "joao.vilian@ifce.edu.br",
+          linkInscricao: "https://forms.gle/cq2BmEo5zb3aiYKr6"
+        },
+        {
+          logo: "", emoji: "🎓",
+          nome: "Unioeste",
+          nomeCompleto: "Universidade Federal de Pernambuco",
+          cidade: "Foz do Iguaçu", estado: "PR",
+          embaixadorNome: "Dyogo Romagna Bendo",
+          embaixadorContato: "dyogoromagnabendo@gmail.com",
+          linkInscricao: "https://forms.gle/cq2BmEo5zb3aiYKr6"
+        },
+        // Adicione mais sedes aqui...
+      ],
+      exterior: [
+        {
+          logo: "", emoji: "🎓",
+          nome: "PUC Chile",
+          nomeCompleto: "Pontificia Universidad Católica de Chile",
+          cidade: "Santiago", estado: "Chile",
+          embaixadorNome: "María González",
+          embaixadorContato: "maria@uc.cl",
+          linkInscricao: "https://forms.gle/exemplo4"
+        },
+        // Adicione mais sedes internacionais aqui...
+      ]
+    };
+
+    function renderSedeCard(sede, lang) {
+      const t = translations[lang];
+      const localLabel = lang === 'es' ? 'Embajadora(o)' : 'Embaixadora(o)';
+      const btnLabel = lang === 'es' ? 'Inscribirse en esta sede' : 'Inscrever nesta sede';
+      const logoHtml = sede.logo
+        ? `<img src="${sede.logo}" alt="Logo ${sede.nome}">`
+        : `<span class="sede-logo-placeholder">${sede.emoji}</span>`;
+
+      return `
+        <div class="sede-card">
+          <div class="sede-logo-wrap">${logoHtml}</div>
+          <div class="sede-nome">${sede.nome}</div>
+          <div style="font-size:0.8rem;color:var(--cinza-medio);margin-top:-6px;">${sede.nomeCompleto}</div>
+          <div class="sede-local">📍 ${sede.cidade}, ${sede.estado}</div>
+          <div class="sede-embaixador">
+            <strong>${localLabel}: ${sede.embaixadorNome}</strong>
+            <a href="mailto:${sede.embaixadorContato}">${sede.embaixadorContato}</a>
+          </div>
+          <a href="${sede.linkInscricao}" target="_blank" class="btn-sede">${btnLabel}</a>
+        </div>`;
+    }
+
+    function renderSedes() {
+      const lang = currentLang;
+      const gridBR = document.getElementById('grid-brasil');
+      const gridEX = document.getElementById('grid-exterior');
+
+      if (sedesData.brasil.length > 0) {
+        gridBR.innerHTML = sedesData.brasil.map(s => renderSedeCard(s, lang)).join('');
+      } else {
+        gridBR.innerHTML = `<p class="sedes-empty" data-i18n="sedes_em_breve">Em breve!</p>`;
+      }
+
+      if (sedesData.exterior.length > 0) {
+        gridEX.innerHTML = sedesData.exterior.map(s => renderSedeCard(s, lang)).join('');
+      } else {
+        gridEX.innerHTML = `<p class="sedes-empty" data-i18n="sedes_em_breve">Em breve!</p>`;
+      }
+
+      // Animação de entrada
+      document.querySelectorAll('.sede-card').forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = `opacity 0.4s ${i * 0.06}s ease, transform 0.4s ${i * 0.06}s ease`;
+        setTimeout(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }, 50);
+      });
+    }
+
     function renderPlacar() {
       const tbody = document.getElementById('placar-body');
       tbody.innerHTML = placarData.map((p, i) => {
@@ -1203,6 +1489,7 @@
       document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
       document.getElementById('section-' + id).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (id === 'sedes') renderSedes(); // ← adicione esta linha
     }
 
 function scrollToSection(sectionId) {
@@ -1278,6 +1565,14 @@ function scrollToSection(sectionId) {
         img_placeholder:"Adicione uma imagem aqui", img_ph_destaque:"Foto destaque (maior)", img_ph_2:"Foto 2", img_ph_3:"Foto 3", img_ph_4:"Foto 4", img_ph_5:"Foto 5 (panorâmica)",
         footer_desc:"Maratona Feminina da Programação · Instituto de Computação — UNICAMP",
         footer_copy:"© 2026 MFP — Todos os direitos reservados.",
+
+        sedes_tag: "SEDES LOCAIS 2026",
+        sedes_titulo: "Realize a 1ª fase perto de você!",
+        sedes_desc: "Diversas universidades em toda a América Latina serão sedes oficiais da primeira fase da MFP 2026. Encontre a mais próxima de você!",
+        sedes_brasil: "🇧🇷 Sedes no Brasil",
+        sedes_exterior: "🌎 Sedes fora do Brasil",
+        sedes_em_breve: "Em breve! Novas sedes serão anunciadas.",
+        nav_sedes: "Sedes Locais",
       },
       es: {
         idioma: "Idioma:",
@@ -1337,6 +1632,14 @@ function scrollToSection(sectionId) {
         img_placeholder:"Añade una imagen aquí", img_ph_destaque:"Foto destacada (grande)", img_ph_2:"Foto 2", img_ph_3:"Foto 3", img_ph_4:"Foto 4", img_ph_5:"Foto 5 (panorámica)",
         footer_desc:"Maratón Femenina de Programación · Instituto de Computación — UNICAMP",
         footer_copy:"© 2026 MFP — Todos los derechos reservados.",
+
+        sedes_tag: "SEDES LOCALES 2026",
+        sedes_titulo: "¡Realiza la 1ª fase cerca de ti!",
+        sedes_desc: "Diversas universidades de toda América Latina serán sedes oficiales de la primera fase de la MFP 2026. ¡Encuentra la más cercana a ti!",
+        sedes_brasil: "🇧🇷 Sedes en Brasil",
+        sedes_exterior: "🌎 Sedes fuera de Brasil",
+        sedes_em_breve: "¡Próximamente! Se anunciarán más sedes.",
+        nav_sedes: "Sedes Locales",
       }
     };
 
@@ -1362,6 +1665,10 @@ function scrollToSection(sectionId) {
         
         if (urlTraduzida) {
           el.href = urlTraduzida;
+        }
+
+        if (document.getElementById('section-sedes').classList.contains('active')) {
+          renderSedes();
         }
       });
       
