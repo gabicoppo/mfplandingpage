@@ -8,1027 +8,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Arial:wght@400;700&display=swap" rel="stylesheet" />
-  <style>
-    /* ─── CSS VARIABLES ─── */
-    :root {
-      --roxo:       #9405AD;
-      --lilas:      #DBAAEA;
-      --rosa:       #F2668B;
-      --rosa-claro: #FFDAE4;
-      --branco:     #FFFFFF;
-      --cinza-escuro: #1a1a1a;
-      --cinza-medio: #4a4a4a;
-      --cinza-claro: #f5f5f5;
-
-      --font-titulo: 'Righteous', sans-serif;
-      --font-corpo:  'Arial', sans-serif;
-
-      --radius: 16px;
-      --radius-sm: 8px;
-      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* ─── RESET ─── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font-corpo);
-      color: var(--cinza-escuro);
-      background: var(--branco);
-      overflow-x: hidden;
-    }
-    img { display: block; width: 100%; }
-    a { text-decoration: none; color: inherit; }
-
-    /* ─── LANGUAGE SWITCHER ─── */
-    #lang-bar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 2rem;
-      height: 52px;
-      background: rgba(255,255,255,0.97);
-      backdrop-filter: blur(12px);
-      border-bottom: 2px solid var(--rosa-claro);
-      gap: 0.5rem;
-    }
-    .lang-bar-logo {
-      font-family: var(--font-titulo);
-      font-size: 1.3rem;
-      color: var(--roxo);
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-    }
-    .lang-bar-logo span { color: var(--rosa); }
-    .lang-bar-nav {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      flex: 1;
-      justify-content: center;
-    }
-    .lang-bar-nav a {
-      font-family: var(--font-corpo);
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--cinza-medio);
-      transition: var(--transition);
-      position: relative;
-      padding-bottom: 3px;
-      text-decoration: none;
-    }
-    .lang-bar-nav a::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 0; height: 2px;
-      background: var(--rosa);
-      transition: var(--transition);
-    }
-    .lang-bar-nav a:hover { color: var(--roxo); }
-    .lang-bar-nav a:hover::after { width: 100%; }
-    .lang-bar-right {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      flex-shrink: 0;
-    }
-    .lang-btn {
-      font-family: var(--font-titulo);
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      padding: 4px 14px;
-      border-radius: 20px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: var(--transition);
-      background: transparent;
-    }
-    .lang-btn.active {
-      background: var(--roxo);
-      color: white;
-      border-color: var(--roxo);
-    }
-    .lang-btn:not(.active) {
-      color: var(--roxo);
-      border-color: var(--lilas);
-    }
-    .lang-btn:not(.active):hover {
-      background: var(--rosa-claro);
-    }
-
-    /* FOTO DA ADA AO LADO DE MFP*/
-    .lang-bar-logo {
-      display: flex;       /* Alinha imagem e texto lado a lado */
-      align-items: center; /* Centraliza verticalmente */
-      gap: 4px;           /* Espaço entre a logo e o texto MFP */
-    }
-
-    .empresa-logo {
-      height: 30px;        /* Ajuste a altura para combinar com o tamanho do texto */
-      width: auto;         /* Mantém a proporção da imagem */
-      display: block;
-    }
-
-
-    .lang-bar-logo a {
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
-    .lang-bar-logo a:hover {
-      opacity: 0.8; /* Dá um leve efeito visual ao passar o mouse */
-    }
-
-    .empresa-logo {
-      height: 30px; /* Ou o tamanho que preferir */
-      width: auto;
-    }
-
-    /* ─── NAV ─── */
-    nav { display: none; }
-
-    /* ─── SECTION WRAPPERS ─── */
-    .page-section {
-      display: none;
-      padding-top: 52px; /* lang-bar height only */
-    }
-    .page-section.active { display: block; }
-
-    /* ─── HERO ─── */
-
-    #hero {
-      min-height: 100vh;
-      background: linear-gradient(135deg, var(--roxo) 0%, #6b00a8 40%, var(--rosa) 100%);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 8rem 2rem 4rem;
-      overflow: hidden;
-    }
-    #hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 20% 30%, rgba(219,170,234,0.25) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 40% at 80% 70%, rgba(255,218,228,0.2) 0%, transparent 70%);
-    }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.4);
-      color: white;
-      font-family: var(--font-titulo);
-      font-size: 0.85rem;
-      letter-spacing: 0.15em;
-      padding: 6px 20px;
-      border-radius: 30px;
-      margin-bottom: 1.5rem;
-      backdrop-filter: blur(4px);
-      animation: fadeSlideUp 0.6s ease both;
-    }
-    .hero-title {
-      font-family: var(--font-titulo);
-      font-size: clamp(2.8rem, 8vw, 6rem);
-      color: white;
-      line-height: 1.05;
-      margin-bottom: 1rem;
-      animation: fadeSlideUp 0.7s 0.1s ease both;
-    }
-    .hero-title .accent { color: var(--white); }
-    .hero-subtitle {
-      font-size: clamp(1rem, 2.5vw, 1.3rem);
-      color: rgba(255,255,255,0.85);
-      max-width: 600px;
-      line-height: 1.7;
-      margin-bottom: 3rem;
-      animation: fadeSlideUp 0.7s 0.2s ease both;
-    }
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      animation: fadeSlideUp 0.7s 0.3s ease both;
-    }
-    .btn-primary {
-      font-family: var(--font-titulo);
-      font-size: 1rem;
-      letter-spacing: 0.05em;
-      padding: 14px 32px;
-      border-radius: 50px;
-      border: none;
-      cursor: pointer;
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn-roxo {
-      background: white;
-      color: var(--roxo);
-    }
-    .btn-roxo:hover {
-      background: var(--rosa-claro);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-    }
-    .btn-outline-white {
-      background: transparent;
-      color: white;
-      border: 2px solid rgba(255,255,255,0.6);
-    }
-    .btn-outline-white:hover {
-      background: rgba(255,255,255,0.1);
-      border-color: white;
-      transform: translateY(-2px);
-    }
-    .hero-stats {
-      display: flex;
-      gap: 3rem;
-      margin-top: 4rem;
-      animation: fadeSlideUp 0.7s 0.4s ease both;
-    }
-    .hero-stat {
-      text-align: center;
-      color: white;
-    }
-    .hero-stat-num {
-      font-family: var(--font-titulo);
-      font-size: 2.2rem;
-      color: var(--lilas);
-    }
-    .hero-stat-label {
-      font-size: 0.8rem;
-      opacity: 0.8;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    /* ─── FLOATING SHAPES ─── */
-    /*.shape {
-      position: absolute;
-      border-radius: 50%;
-      opacity: 0.15;
-      pointer-events: none;
-    }
-    .shape-1 { width: 300px; height: 300px; background: var(--lilas); top: -80px; right: -60px; }
-    .shape-2 { width: 180px; height: 180px; background: white; bottom: 10%; left: 5%; animation: float 6s ease-in-out infinite; }
-    .shape-3 { width: 80px; height: 80px; background: var(--rosa-claro); top: 40%; right: 10%; animation: float 8s 2s ease-in-out infinite; }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-20px); }
-    }
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ─── SOBRE / ABOUT ─── */
-    .section-header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-    .section-tag {
-      display: inline-block;
-      background: var(--rosa-claro);
-      color: var(--roxo);
-      font-family: var(--font-titulo);
-      font-size: 0.78rem;
-      letter-spacing: 0.15em;
-      padding: 5px 16px;
-      border-radius: 20px;
-      margin-bottom: 1rem;
-    }
-    .section-title {
-      font-family: var(--font-titulo);
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      color: var(--roxo);
-      line-height: 1.1;
-    }
-    .section-desc {
-      font-size: 1.05rem;
-      color: var(--cinza-medio);
-      max-width: 650px;
-      margin: 1rem auto 0;
-      line-height: 1.8;
-    }
-
-    #sobre {
-      padding: 5rem 2rem;
-      background: var(--branco);
-    }
-    .sobre-grid {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-    }
-    .sobre-img-box {
-      border-radius: var(--radius);
-      overflow: hidden;
-      position: relative;
-    }
-    .img-placeholder {
-      background: linear-gradient(135deg, var(--rosa-claro), var(--lilas));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--roxo);
-      font-family: var(--font-titulo);
-      gap: 0.5rem;
-    }
-    .img-placeholder svg { opacity: 0.5; }
-    .img-placeholder span { font-size: 0.85rem; opacity: 0.7; }
-    .sobre-content h2 {
-      font-family: var(--font-titulo);
-      font-size: 2rem;
-      color: var(--roxo);
-      margin-bottom: 1.2rem;
-    }
-    .sobre-content p {
-      font-size: 1rem;
-      color: var(--cinza-medio);
-      line-height: 1.85;
-      margin-bottom: 1rem;
-    }
-    .sobre-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.5rem;
-    }
-    .pill {
-      background: var(--rosa-claro);
-      color: var(--roxo);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 6px 14px;
-      border-radius: 20px;
-    }
-
-    /* ─── COMO FUNCIONA ─── */
-    #como {
-      padding: 5rem 2rem;
-      background: linear-gradient(180deg, var(--cinza-claro) 0%, white 100%);
-    }
-    .como-wrapper { max-width: 1000px; margin: 0 auto; }
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-    .step-card {
-      background: white;
-      border-radius: var(--radius);
-      padding: 2rem;
-      text-align: center;
-      border: 2px solid var(--rosa-claro);
-      transition: var(--transition);
-      position: relative;
-    }
-    .step-card:hover {
-      border-color: var(--rosa);
-      transform: translateY(-6px);
-      box-shadow: 0 16px 40px rgba(148,5,173,0.08);
-    }
-    .step-num {
-      width: 52px; height: 52px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--roxo), var(--rosa));
-      color: white;
-      font-family: var(--font-titulo);
-      font-size: 1.3rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1rem;
-    }
-    .step-card h3 {
-      font-family: var(--font-titulo);
-      color: var(--roxo);
-      font-size: 1.1rem;
-      margin-bottom: 0.6rem;
-    }
-    .step-card p {
-      font-size: 0.9rem;
-      color: var(--cinza-medio);
-      line-height: 1.7;
-    }
-
-    /* ─── INSCRIÇÃO ─── */
-    #inscricao {
-      padding: 5rem 2rem;
-      background: linear-gradient(135deg, var(--roxo) 0%, #6b00a8 50%, var(--rosa) 100%);
-      text-align: center;
-    }
-
-
-    #inscricao .section-title { color: white; }
-    #inscricao .section-desc { color: rgba(255,255,255,0.8); }
-    #inscricao .section-tag { background: rgba(255,255,255,0.2); color: white; }
-    .inscricao-cards {
-      display: flex;
-      gap: 2rem;
-      justify-content: center;
-      margin-top: 3rem;
-      flex-wrap: wrap;
-    }
-    .inscricao-card {
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(12px);
-      border: 2px solid rgba(255,255,255,0.3);
-      border-radius: var(--radius);
-      padding: 2.5rem 2rem;
-      width: 300px;
-      transition: var(--transition);
-    }
-    .inscricao-card:hover {
-      background: rgba(255,255,255,0.18);
-      border-color: white;
-      transform: translateY(-6px);
-    }
-    .inscricao-card .ic-icon {
-      font-size: 2.5rem;
-      margin-bottom: 1rem;
-    }
-    .inscricao-card h3 {
-      font-family: var(--font-titulo);
-      color: white;
-      font-size: 1.3rem;
-      margin-bottom: 0.6rem;
-    }
-    .inscricao-card p {
-      font-size: 0.88rem;
-      color: rgba(255,255,255,0.75);
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-    }
-    .btn-inscricao {
-      display: inline-block;
-      background: white;
-      color: var(--roxo);
-      font-family: var(--font-titulo);
-      font-size: 0.95rem;
-      padding: 12px 28px;
-      border-radius: 50px;
-      border: none;
-      cursor: pointer;
-      transition: var(--transition);
-      text-decoration: none;
-    }
-    .btn-inscricao:hover {
-      background: var(--rosa-claro);
-      transform: scale(1.04);
-    }
-
-    /* Container que envolve o botão */
-    .como-actions {
-        display: flex;      /* Transforma o container em flexbox */
-        justify-content: center; /* Centraliza o conteúdo (o botão) horizontalmente */
-        width: 100%;        /* Garante que o container ocupe a largura toda da tela */
-        margin-top: 3rem;   /* Espaço entre os cards e o botão */
-        clear: both;        /* Garante que ele saia de qualquer interferência de floats anteriores */
-    }
-
-    /* Estilo exclusivo para o botão do edital */
-    .btn-edital-vazado {
-        background: var(--roxo);
-        color: white;
-        font-family: var(--font-titulo);
-        font-size: 1.0rem;
-        padding: 12px 28px;
-        border-radius: 50px;
-        border: none;
-        cursor: pointer;
-        transition: var(--transition);
-        text-decoration: none;
-        
-        /* Largura fixa ou baseada no conteúdo */
-        min-width: 300px; 
-        display: inline-block; /* Importante para aceitar margens e padding corretamente */
-        text-align: center;
-    }
-
-    /* Efeito ao passar o mouse */
-    .btn-edital-vazado:hover {
-        background: white;
-        color: var(--roxo);
-        transform: translateY(-3px);
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    }
-
-
-    /* ─── PLACAR ─── */
-    #placar {
-      padding: 5rem 2rem;
-      background: var(--branco);
-    }
-    .placar-wrapper { max-width: 900px; margin: 0 auto; }
-    .placar-table-wrap {
-      background: white;
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 2px solid var(--rosa-claro);
-      margin-top: 2.5rem;
-    }
-    .placar-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    .placar-table thead {
-      background: linear-gradient(90deg, var(--roxo), var(--rosa));
-    }
-    .placar-table thead th {
-      font-family: var(--font-titulo);
-      color: white;
-      padding: 1rem 1.2rem;
-      text-align: left;
-      font-size: 0.9rem;
-      letter-spacing: 0.05em;
-    }
-    .placar-table tbody tr {
-      border-bottom: 1px solid var(--rosa-claro);
-      transition: var(--transition);
-    }
-    .placar-table tbody tr:hover { background: var(--rosa-claro); }
-    .placar-table tbody td {
-      padding: 0.85rem 1.2rem;
-      font-size: 0.95rem;
-      color: var(--cinza-escuro);
-    }
-    .rank-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      font-family: var(--font-titulo);
-      font-size: 0.9rem;
-    }
-    /*.rank-1 { background: #FFD700; color: #5a4200; } /* aquiiiii
-    .rank-2 { background: #C0C0C0; color: #333; }
-    .rank-3 { background: #CD7F32; color: white; }
-    .rank-prata  { background: #C0C0C0; color: #333; }
-    .rank-bronze { background: #CD7F32; color: white; }*/
-    .medal-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 20px;
-    }
-    .medal-ouro   { background: #FFF5CC; color: #7a5a00; }
-    .medal-prata  { background: #F0F0F0; color: #555; }
-    .medal-bronze { background: #F5E6D8; color: #7a4500; }
-    .score-bar {
-      background: var(--rosa-claro);
-      border-radius: 4px;
-      height: 8px;
-      overflow: hidden;
-    }
-    .score-fill {
-      height: 100%;
-      border-radius: 4px;
-      background: linear-gradient(90deg, var(--roxo), var(--rosa));
-    }
-
-    /* ─── GALERIA ─── */
-    #galeria {
-      padding: 5rem 2rem;
-      background: var(--cinza-claro);
-    }
-    .galeria-wrapper { max-width: 1100px; margin: 0 auto; }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: auto auto;
-      gap: 1rem;
-      margin-top: 2.5rem;
-    }
-    .gallery-item {
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      position: relative;
-    }
-    .gallery-item:first-child {
-      grid-column: 1 / 3;
-      grid-row: 1 / 3;
-    }
-    .gallery-placeholder {
-      width: 100%;
-      height: 100%;
-      min-height: 200px;
-      background: linear-gradient(135deg, var(--lilas), var(--rosa-claro));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--roxo);
-      font-family: var(--font-titulo);
-      font-size: 0.85rem;
-      gap: 0.5rem;
-      transition: var(--transition);
-      cursor: pointer;
-    }
-    .gallery-item:first-child .gallery-placeholder { min-height: 420px; }
-    .gallery-placeholder:hover { filter: brightness(0.95); }
-    .gallery-placeholder svg { opacity: 0.45; }
-
-        /* ───------------------- SEDES LOCAIS ─-----─--------------─ */
-    #sedes-section {
-      padding: 5rem 2rem;
-      background: linear-gradient(180deg, #fdf4ff 0%, var(--branco) 100%);
-    }
-    .sedes-wrapper { max-width: 1100px; margin: 0 auto; }
-
-    .sedes-subtitulo {
-      font-family: var(--font-titulo);
-      font-size: 1.3rem;
-      color: var(--roxo);
-      margin: 3rem 0 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .sedes-subtitulo::after {
-      content: '';
-      flex: 1;
-      height: 2px;
-      background: linear-gradient(90deg, var(--lilas), transparent);
-      border-radius: 2px;
-    }
-
-    .sedes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .sede-card {
-      background: white;
-      border-radius: var(--radius);
-      border: 2px solid var(--rosa-claro);
-      padding: 1.75rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 0.75rem;
-      transition: var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-    .sede-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--roxo), var(--rosa));
-      opacity: 0;
-      transition: var(--transition);
-    }
-    .sede-card:hover {
-      border-color: var(--lilas);
-      transform: translateY(-6px);
-      box-shadow: 0 16px 40px rgba(148,5,173,0.10);
-    }
-    .sede-card:hover::before { opacity: 1; }
-
-    .sede-logo-wrap {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      background: var(--rosa-claro);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border: 3px solid var(--lilas);
-      flex-shrink: 0;
-    }
-    .sede-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 8px;
-    }
-    .sede-logo-placeholder {
-      font-size: 2rem;
-    }
-
-    .sede-nome {
-      font-family: var(--font-titulo);
-      color: var(--roxo);
-      font-size: 1.05rem;
-      line-height: 1.3;
-    }
-    .sede-local {
-      font-size: 0.85rem;
-      color: var(--cinza-medio);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-    .sede-embaixador {
-      font-size: 0.82rem;
-      color: var(--cinza-medio);
-      line-height: 1.6;
-      border-top: 1px solid var(--rosa-claro);
-      padding-top: 0.75rem;
-      width: 100%;
-    }
-    .sede-embaixador strong {
-      color: var(--cinza-escuro);
-      display: block;
-      font-size: 0.88rem;
-      margin-bottom: 2px;
-    }
-    .sede-embaixador a {
-      color: var(--roxo);
-      word-break: break-all;
-      transition: var(--transition);
-    }
-    .sede-embaixador a:hover { color: var(--rosa); }
-
-    .btn-sede {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--roxo), var(--rosa));
-      color: white;
-      font-family: var(--font-titulo);
-      font-size: 0.85rem;
-      padding: 10px 22px;
-      border-radius: 50px;
-      border: none;
-      cursor: pointer;
-      transition: var(--transition);
-      text-decoration: none;
-      margin-top: auto;
-      letter-spacing: 0.03em;
-    }
-    .btn-sede:hover {
-      transform: scale(1.05);
-      box-shadow: 0 6px 20px rgba(148,5,173,0.3);
-      color: white;
-    }
-
-    .sedes-empty {
-      text-align: center;
-      color: var(--cinza-medio);
-      font-size: 0.95rem;
-      padding: 2rem;
-      background: var(--rosa-claro);
-      border-radius: var(--radius);
-      opacity: 0.7;
-    }
-
-    @media (max-width: 768px) {
-      .sedes-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ─── FOOTER ─── */
-    footer {
-      background: var(--cinza-escuro);
-      color: rgba(255,255,255,0.7);
-      padding: 3rem 2rem;
-      text-align: center;
-    }
-    .footer-logo {
-      font-family: var(--font-titulo);
-      font-size: 1.8rem;
-      color: white;
-      margin-bottom: 0.5rem;
-    }
-    .footer-logo span { color: var(--lilas); }
-    footer p { font-size: 0.85rem; line-height: 1.8; }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      margin: 1.2rem 0;
-      flex-wrap: wrap;
-    }
-    .footer-links a {
-      color: rgba(255,255,255,0.6);
-      font-size: 0.85rem;
-      transition: var(--transition);
-    }
-    .footer-links a:hover { color: var(--lilas); }
-
-    /* ─── RESPONSIVO ─── */
-            /* ─── HAMBURGER ─── */
-      .hamburger {
-        display: none;
-        flex-direction: column;
-        gap: 5px;
-        cursor: pointer;
-        padding: 4px;
-        background: none;
-        border: none;
-      }
-      .hamburger span {
-        display: block;
-        width: 22px;
-        height: 2px;
-        background: var(--roxo);
-        border-radius: 2px;
-        transition: var(--transition);
-      }
-      .mobile-menu {
-        display: none;
-        position: fixed;
-        top: 52px;
-        left: 0; right: 0;
-        background: rgba(255,255,255,0.98);
-        backdrop-filter: blur(12px);
-        border-bottom: 2px solid var(--rosa-claro);
-        flex-direction: column;
-        padding: 1rem 2rem;
-        gap: 0;
-        z-index: 999;
-      }
-      .mobile-menu.open { display: flex; }
-      .mobile-menu a {
-        font-family: var(--font-corpo);
-        font-size: 1rem;
-        font-weight: 700;
-        color: var(--cinza-medio);
-        padding: 0.85rem 0;
-        border-bottom: 1px solid var(--rosa-claro);
-        text-decoration: none;
-        transition: var(--transition);
-      }
-      .mobile-menu a:last-child { border-bottom: none; }
-      .mobile-menu a:hover { color: var(--roxo); }
-
-      @media (max-width: 768px) {
-        .lang-bar-nav { display: none; }  /* esconde nav do topo */
-        .hamburger { display: flex; }     /* mostra ícone ≡ */
-
-        .sobre-grid { grid-template-columns: 1fr; }
-        .steps { grid-template-columns: 1fr; }
-      
-      .gallery-grid { grid-template-columns: 1fr 1fr; }
-      .gallery-item:first-child { grid-column: 1 / 3; grid-row: auto; }
-      .gallery-item:first-child .gallery-placeholder { min-height: 250px; }
-      }
-      .hero-stats { gap: 1.5rem; }
-
-
-
-
-    /* ========================================= */
-    /* AJUSTE DA FOTO ADA NA HOME (FLEXBOX)      */
-    /* ========================================= */
-
-    .hero-ada-container {
-      /* Sem position: absolute! Deixamos o Flexbox do #hero alinhar */
-      display: flex;
-      justify-content: center;
-      /* 1. DIMINUIR ESPAÇO PARA BAIXO (entre Ada e o Texto) */
-      margin-bottom: -1rem; /* Era 1.5rem, diminuí para 0.5rem */
-
-      /* 2. DIMINUIR ESPAÇO PARA CIMA (entre Barra Branca e Ada) */
-      /* Como o #hero tem um padding-top de 8rem, vamos compensar aqui */
-      margin-top: -7rem; 
-
-      z-index: 10;
-    }
-
-    .hero-ada-img {
-      height: 150px;
-      width: auto;
-    }
-
-    /* Ajuste apenas do tamanho da imagem no celular */
-    @media (max-width: 768px) {
-    .hero-ada-container {
-      /* Se no celular ela ainda estiver longe do topo, aumente o negativo */
-      margin-top: -12rem; 
-
-      /* ADICIONE ESTA LINHA AQUI: */
-      pointer-events: none;
-      
-      /* Se quiser ela mais grudada no título no celular: */
-      margin-bottom: 0.1rem; 
-    }
-      .hero-ada-img {
-        height: 120px; 
-      }
-    }
-
-    .hero-cta {
-      position: relative; /* Necessário para o z-index funcionar */
-      z-index: 20;        /* Maior que o da Ada */
-      pointer-events: auto; /* Garante que ele seja clicável */
-    }
-
-
-        /* ───────────────── CELULAR ───────────────── */
-
-    /* Faz o wrapper da tabela ter rolagem horizontal no celular */
-    .placar-table-wrap {
-      width: 100%;
-      overflow-x: auto; /* Cria a barra de rolagem */
-      -webkit-overflow-scrolling: touch; /* Deixa a rolagem "macia" no iPhone/iOS */
-    }
-
-    /* Garante que a tabela não fique espremida antes de rolar */
-    .placar-table {
-      min-width: 600px; /* Ajuste esse valor se achar que as colunas estão muito finas */
-      width: 100%;
-    }
-
-    /* Regras apenas para telas de celular (menores que 768px) */
-    @media (max-width: 768px) {
-      
-      .gallery-grid {
-        display: flex !important;
-        flex-direction: column !important; /* Empilha as fotos uma embaixo da outra */
-        gap: 15px; /* Espaço entre as fotos */
-      }
-
-      .gallery-item {
-        /* Ignora os "grid-column" que estão direto no HTML */
-        grid-column: unset !important; 
-        width: 100%;
-      }
-
-      .gallery-item img {
-        /* Reduz a altura no celular para não ficar uma tripa gigante ocupando toda a tela */
-        height: 250px !important; 
-      }
-    }
-    /* ─── FASES ───── */
-    @media (max-width: 768px) {
-    #fases .sobre-grid {
-      display: flex !important;
-      flex-direction: column !important; 
-      gap: 20px !important;
-      /* MUDANÇA AQUI: de 15px para 2rem */
-      padding: 0 2rem;
-    }
-    
-    #fases .sobre-img-box {
-      order: -1; /* No celular, a imagem sobe para cima do texto para ficar mais bonito */
-    }
-  }
-
-  /* Dentro do seu @media (max-width: 768px) */
-
-  /* ─── SEÇÃO FASES ───── */
-    #fases .sobre-grid {
-        display: flex !important; /* Sobrescreve o grid do HTML */
-        flex-direction: column !important; 
-        gap: 20px !important;
-        padding: 0 2rem; /* Margem interna para o texto não colar na borda da tela */
-    }
-
-  #fases .sobre-img-box {
-      order: -1; /* Joga a imagem para cima do texto no celular */
-      width: 100%;
-  }
-
-  #fases .sobre-img-box img {
-      height: 300px !important; /* Altura ajustada para telas pequenas */
-      border-radius: 12px;
-  }
-
-  #fases .sobre-content {
-      text-align: left; /* Mantém o texto alinhado à esquerda ou use center se preferir */
-  }
-
-  #fases h2 {
-      font-size: 1.5rem; /* Diminui um pouco o título no celular para não quebrar linhas estranhas */
-      margin-top: 10px;
-  }
-
-          /* ───────────────── ACABA CELULAR ───────────────── */
-
-    /* ─── UTILITIES ─── */
-    .container { max-width: 1100px; margin: 0 auto; }
-    .mt-1 { margin-top: 1rem; }
-    .text-center { text-align: center; }
-  </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;">
+    <defs>
+      <filter id="gooey-lava">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 24 -9"
+          result="gooey" />
+        <feBlend in="SourceGraphic" in2="gooey" />
+      </filter>
+    </defs>
+  </svg>
   
 
   <!-- LANGUAGE BAR (com logo + nav + idioma) -->
@@ -1052,6 +49,7 @@
       <span style="font-size:0.75rem;color:var(--cinza-medio);" data-i18n="idioma">Idioma:</span>
       <button class="lang-btn active" onclick="setLang('pt')">PT</button>
       <button class="lang-btn" onclick="setLang('es')">ES</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
     </div>
   </div>
 
@@ -1078,9 +76,28 @@
   <!-- SEÇÃO: HOME                           -->
   <!-- ══════════════════════════════════════ -->
   <div id="section-home" class="page-section active">
+    <div class="sedes-inscricao-banner home-sedes-banner">
+      <div>
+        <h3 data-i18n="sedes_banner_titulo">🚨 As inscrições nas sedes locais já estão abertas!</h3>
+        <p class="sedes-banner-copy" data-i18n="sedes_banner_desc">
+          <span class="banner-line">Quer participar presencialmente da 1ª fase? Então escolha a sede mais próxima de você e faça sua inscrição diretamente pelo link da instituição.</span>
+          <span class="banner-line banner-warning">⚠️ Atenção: essa inscrição não substitui a da prova da MFP — você precisa garantir as duas!</span>
+          <span class="banner-line banner-closing">Não deixe para depois e garanta sua participação agora mesmo!</span>
+        </p>
+      </div>
+      <button type="button" class="btn-sedes-banner" onclick="showSection('sedes')" data-i18n="sedes_banner_btn">
+        Ver sedes e links
+      </button>
+    </div>
 
     <!-- HERO -->
-    <section id="hero">
+    <section id="hero" class="gooey-section">
+      <div class="gooey-layer" aria-hidden="true">
+        <span class="gooey-blob" style="--blob-size: 220px; --blob-left: 12%; --blob-top: 18%; --blob-x: 180px; --blob-y: 70px; --blob-duration: 7s; --blob-delay: -1s;"></span>
+        <span class="gooey-blob" style="--blob-size: 180px; --blob-left: 56%; --blob-top: 12%; --blob-x: -150px; --blob-y: 110px; --blob-duration: 8.5s; --blob-delay: -2s;"></span>
+        <span class="gooey-blob" style="--blob-size: 260px; --blob-left: 66%; --blob-top: 58%; --blob-x: -220px; --blob-y: -90px; --blob-duration: 9s; --blob-delay: -3s;"></span>
+        <span class="gooey-blob" style="--blob-size: 150px; --blob-left: 28%; --blob-top: 62%; --blob-x: 130px; --blob-y: -120px; --blob-duration: 7.8s; --blob-delay: -4s;"></span>
+      </div>
              <!-- ═════════════ FOTO ADA ═════════════════════ -->
       <div class="hero-ada-container">
         <img src="adabalao.png" alt="Mascote Ada" class="hero-ada-img">
@@ -1129,6 +146,60 @@
       </div>
     </section>
 
+    <!-- PARCEIROS E PATROCINADORES -->
+    <section id="parceiros">
+      <div class="parceiros-wrapper">
+        <div class="section-header" style="margin-bottom: 0;">
+          <div class="section-tag" data-i18n="partners_tag">PARCEIROS E PATROCINADORES</div>
+          <h2 class="section-title" data-i18n="partners_title">Uma maratona construída em comunidade</h2>
+          <p class="section-desc" data-i18n="partners_desc">
+            A MFP é realizada pela Sociedade Brasileira de Computação e apoiada pelo Instituto de Computação da Unicamp, com empresas que já fortaleceram essa história.
+          </p>
+        </div>
+
+        <div class="institutional-highlight">
+          <a class="institution-card" href="https://ic.unicamp.br/" target="_blank" rel="noopener">
+            <div class="institution-mark">
+              <img src="logos/ic-unicamp.png" alt="Logo do Instituto de Computação da Unicamp" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <h3 data-i18n="partners_ic_title">Instituto de Computação da Unicamp</h3>
+              <p data-i18n="partners_ic_desc">Casa da fase final e apoio acadêmico essencial para a MFP.</p>
+            </div>
+          </a>
+          <a class="institution-card" href="https://www.sbc.org.br/" target="_blank" rel="noopener">
+            <div class="institution-mark">
+              <img src="logos/sbc.png" alt="Logo da Sociedade Brasileira de Computação" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <h3 data-i18n="partners_sbc_title">Sociedade Brasileira de Computação</h3>
+              <p data-i18n="partners_sbc_desc">Realização nacional e conexão com a comunidade de programação competitiva.</p>
+            </div>
+          </a>
+        </div>
+
+        <h3 class="sponsors-title" data-i18n="sponsors_title">Empresas que já patrocinaram a MFP</h3>
+        <div class="sponsor-marquee" aria-label="Patrocinadores da MFP">
+          <div class="sponsor-track">
+            <a class="sponsor-logo-card" href="https://www.morganstanley.com/" target="_blank" rel="noopener" aria-label="Morgan Stanley"><span class="sponsor-wordmark morgan">Morgan Stanley</span></a>
+            <a class="sponsor-logo-card" href="https://www.xpinc.com/" target="_blank" rel="noopener" aria-label="XP Inc."><span class="sponsor-wordmark xp">XP Inc.</span></a>
+            <a class="sponsor-logo-card" href="https://www.bosch.com.br/" target="_blank" rel="noopener" aria-label="Bosch"><span class="sponsor-wordmark bosch">BOSCH</span></a>
+            <a class="sponsor-logo-card" href="https://tractian.com/" target="_blank" rel="noopener" aria-label="TRACTIAN"><span class="sponsor-wordmark tractian">TRACTIAN</span></a>
+            <a class="sponsor-logo-card" href="https://www.griaule.com/" target="_blank" rel="noopener" aria-label="Griaule"><span class="sponsor-wordmark griaule">Griaule</span></a>
+            <a class="sponsor-logo-card" href="https://www.google.com/" target="_blank" rel="noopener" aria-label="Google"><span class="sponsor-wordmark google"><span class="g1">G</span><span class="o1">o</span><span class="o2">o</span><span class="g2">g</span><span class="l">l</span><span class="e">e</span></span></a>
+            <a class="sponsor-logo-card" href="https://www.incognia.com/" target="_blank" rel="noopener" aria-label="Incognia"><span class="sponsor-wordmark incognia">Incognia</span></a>
+            <a class="sponsor-logo-card" href="https://www.morganstanley.com/" target="_blank" rel="noopener" aria-label="Morgan Stanley"><span class="sponsor-wordmark morgan">Morgan Stanley</span></a>
+            <a class="sponsor-logo-card" href="https://www.xpinc.com/" target="_blank" rel="noopener" aria-label="XP Inc."><span class="sponsor-wordmark xp">XP Inc.</span></a>
+            <a class="sponsor-logo-card" href="https://www.bosch.com.br/" target="_blank" rel="noopener" aria-label="Bosch"><span class="sponsor-wordmark bosch">BOSCH</span></a>
+            <a class="sponsor-logo-card" href="https://tractian.com/" target="_blank" rel="noopener" aria-label="TRACTIAN"><span class="sponsor-wordmark tractian">TRACTIAN</span></a>
+            <a class="sponsor-logo-card" href="https://www.griaule.com/" target="_blank" rel="noopener" aria-label="Griaule"><span class="sponsor-wordmark griaule">Griaule</span></a>
+            <a class="sponsor-logo-card" href="https://www.google.com/" target="_blank" rel="noopener" aria-label="Google"><span class="sponsor-wordmark google"><span class="g1">G</span><span class="o1">o</span><span class="o2">o</span><span class="g2">g</span><span class="l">l</span><span class="e">e</span></span></a>
+            <a class="sponsor-logo-card" href="https://www.incognia.com/" target="_blank" rel="noopener" aria-label="Incognia"><span class="sponsor-wordmark incognia">Incognia</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SOBRE -->
     <section id="sobre" style="padding-top: 5rem;">
       <div class="container">
@@ -1139,7 +210,7 @@
           <div class="sobre-content">
             <h2 data-i18n="sobre_titulo">O que é a MFP?</h2>
             <p data-i18n="sobre_p1">
-              A <strong>Maratona Feminina da Programação (MFP)</strong> é uma competição de programação voltada exclusivamente para mulheres e meninas de toda a América Latina — uma iniciativa para reduzir a desigualdade de gênero na tecnologia.
+              A <strong>Maratona Feminina de Programação (MFP)</strong> é uma competição de programação voltada exclusivamente para mulheres e meninas de toda a América Latina — uma iniciativa para reduzir a desigualdade de gênero na tecnologia.
             </p>
             <p data-i18n="sobre_p2">
               Participantes resolvem problemas algorítmicos em um ambiente acolhedor, colaborativo e inspirador — seja como <strong>treineiras</strong> (ensino médio e técnico) ou <strong>competidoras</strong> (graduação e pós).
@@ -1229,7 +300,13 @@
     </section>
 
     <!-- INSCRIÇÃO -->
-    <section id="inscricao">
+    <section id="inscricao" class="gooey-section">
+      <div class="gooey-layer" aria-hidden="true">
+        <span class="gooey-blob" style="--blob-size: 210px; --blob-left: 8%; --blob-top: 12%; --blob-x: 210px; --blob-y: 120px; --blob-duration: 7.5s; --blob-delay: -2s;"></span>
+        <span class="gooey-blob" style="--blob-size: 170px; --blob-left: 46%; --blob-top: 18%; --blob-x: -180px; --blob-y: 90px; --blob-duration: 8.2s; --blob-delay: -4s;"></span>
+        <span class="gooey-blob" style="--blob-size: 240px; --blob-left: 72%; --blob-top: 50%; --blob-x: -190px; --blob-y: -90px; --blob-duration: 9.2s; --blob-delay: -1s;"></span>
+        <span class="gooey-blob" style="--blob-size: 140px; --blob-left: 22%; --blob-top: 66%; --blob-x: 120px; --blob-y: -100px; --blob-duration: 6.8s; --blob-delay: -3s;"></span>
+      </div>
       <div class="section-header">
         <div class="section-tag" data-i18n="insc_tag">INSCRIÇÕES ABERTAS</div>
         <h2 class="section-title" data-i18n="insc_titulo">Faça parte da 4ª edição!</h2>
@@ -1284,6 +361,18 @@
             Inscrever Sede Local
           </a>
         </div>
+
+        <!-- Competidoras nas Sedes -->
+        <div class="inscricao-card">
+          <div class="ic-icon">🏫</div>
+          <h3 data-i18n="card_comp_sedes_titulo">Competidoras nas Sedes</h3>
+          <p data-i18n="card_comp_sedes_desc">
+            Vai fazer a 1ª fase presencialmente? Escolha a sede local mais próxima e garanta sua inscrição também na instituição.
+          </p>
+          <button type="button" class="btn-inscricao" onclick="showSection('sedes')" data-i18n="card_comp_sedes_btn">
+            Inscrever em uma Sede
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1327,7 +416,7 @@
         <div class="section-header">
           <div class="section-tag" data-i18n="gal_tag">GALERIA</div>
           <h2 class="section-title" data-i18n="gal_titulo">Memórias da 3ª Edição</h2>
-          <p class="section-desc" data-i18n="gal_desc">Momentos que ficaram gravados na história da Maratona Feminina da Programação.</p>
+          <p class="section-desc" data-i18n="gal_desc">Momentos que ficaram gravados na história da Maratona Feminina de Programação.</p>
         </div>
         <div class="gallery-grid">
           <div class="gallery-item">
@@ -1377,8 +466,38 @@
             Diversas universidades em toda a América Latina serão sedes oficiais da primeira fase da MFP 2026. Encontre a mais próxima de você! 
           </p>
           <p class="section-desc" data-i18n="sedes_atencao">
-            Atenção, competidoras! É obrigatório realizar a inscrição em dois lugares: na prova da MFP (na aba 'Inscrições') e na sede local escolhida. 
+            Atenção, competidoras! É obrigatório realizar a inscrição em dois lugares: <a href="#" class="inline-link" onclick="showSection('home'); scrollToSection('inscricao')">na prova da MFP</a> e na sede local escolhida. 
           </p>
+        </div>
+
+        <div class="sedes-filters" aria-label="Filtros de sedes locais">
+          <div class="sedes-filter-field">
+            <label for="filter-busca" data-i18n="sedes_filtro_busca">Buscar sede</label>
+            <input id="filter-busca" type="search" oninput="applySedeFilters()" data-i18n-placeholder="sedes_filtro_busca_placeholder" placeholder="Nome, cidade, instituição ou embaixadora(o)">
+          </div>
+          <div class="sedes-filter-field">
+            <label for="filter-pais" data-i18n="sedes_filtro_pais">País</label>
+            <select id="filter-pais" onchange="applySedeFilters()"></select>
+          </div>
+          <div class="sedes-filter-field">
+            <label for="filter-regiao" data-i18n="sedes_filtro_regiao">Região</label>
+            <select id="filter-regiao" onchange="applySedeFilters()"></select>
+          </div>
+          <button type="button" class="btn-filter-reset" onclick="resetSedeFilters()" data-i18n="sedes_filtro_limpar">
+            Limpar filtros
+          </button>
+        </div>
+        <p class="sedes-filter-count" id="sedes-filter-count"></p>
+
+        <div class="sedes-map-layout" aria-label="Mapa de sedes locais da MFP 2026">
+          <div id="sedes-map"></div>
+          <aside class="sedes-map-details" id="sede-map-details">
+            <div class="sedes-map-eyebrow" data-i18n="sedes_mapa_tag">Mapa interativo</div>
+            <h3 class="sedes-map-title" data-i18n="sedes_mapa_titulo">Escolha uma sede no mapa</h3>
+            <p class="sedes-map-text" data-i18n="sedes_mapa_desc">
+              Clique em um pin para ver a instituição, contato da embaixadora ou embaixador e link de inscrição.
+            </p>
+          </aside>
         </div>
 
         <!-- BRASIL -->
@@ -1398,606 +517,36 @@
     <!-- FOOTER duplicado opcional, ou pode deixar o footer global cobrir -->
   </div><!-- /section-sedes -->
 
+  <div class="sede-form-modal" id="sede-form-modal" role="dialog" aria-modal="true" aria-labelledby="sede-form-modal-title">
+    <div class="sede-form-modal-card">
+      <div class="sede-form-modal-icon">!</div>
+      <h3 id="sede-form-modal-title" data-i18n="sede_modal_titulo">Essa sede ainda não tem formulário de inscrição!</h3>
+      <p id="sede-form-modal-text" data-i18n="sede_modal_desc">
+        Em breve o link será divulgado. Enquanto isso, acompanhe as atualizações da MFP.
+      </p>
+      <button type="button" class="btn-modal-close" onclick="closeSedeFormModal()" data-i18n="sede_modal_btn">Entendi</button>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer>
     <div class="footer-logo">MF<span>P</span></div>
-    <p data-i18n="footer_desc">Maratona Feminina da Programação · Instituto de Computação — UNICAMP</p>
+    <p data-i18n="footer_desc">Maratona Feminina de Programação · Instituto de Computação — UNICAMP</p>
     <div class="footer-links">
       <a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a>
       <a href="#" onclick="showSection('home'); scrollToSection('inscricao')" data-i18n="nav_inscricao">Inscrição</a>
       <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a>
       <a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a>
     </div>
+    <div class="footer-links footer-social-links" aria-label="Redes sociais da MFP">
+      <a href="https://www.instagram.com/mfp.sbc/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://br.linkedin.com/company/mfp-sbc" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/@MaratonaSBC" target="_blank" rel="noopener">YouTube</a>
+    </div>
     <p style="margin-top:1rem;font-size:0.75rem;opacity:0.5;" data-i18n="footer_copy">© 2026 MFP — Todos os direitos reservados.</p>
   </footer>
 
-  <script>
-    /* ─── PLACAR DATA (substitua pelos dados reais) ─── */
-    const placarData = [
-      { nome: "Thaís Say de Carvalho",              inst: "UTFPR",      pais: "🇧🇷"},
-      { nome: "Sarah Leitão Melo",                  inst: "UFPE",       pais: "🇧🇷"},
-      { nome: "Ana Margarida Diniz Silva Borges",   inst: "UNICAMP",    pais: "🇧🇷"},
-      { nome: "Iasmim de Queiroz Freitas",          inst: "UNB",        pais: "🇧🇷"},
-      { nome: "Lívia Lelis",                        inst: "USP",        pais: "🇧🇷"},
-      { nome: "Luana Amorim Lima",                  inst: "UNICAMP",    pais: "🇧🇷"},
-      { nome: "Javiera Ignacia León Salaberry",     inst: "PUC-Chile",  pais: "🇨🇱"},
-      { nome: "Isabela Souza Sisnando de Araujo",   inst: "UNB",        pais: "🇧🇷"},
-      { nome: "Paula Regina Nascimento Korber",     inst: "UNIOESTE",   pais: "🇧🇷"},
-    ];
-
-    function getMedal(rank) {
-      if (rank <= 3) return { emoji: '🥇', label: 'Ouro',   cls: 'medal-ouro'   };
-      if (rank <= 6) return { emoji: '🥈', label: 'Prata',  cls: 'medal-prata'  };
-      if (rank <= 9) return { emoji: '🥉', label: 'Bronze', cls: 'medal-bronze' };
-      return { emoji: '', label: '', cls: '' };
-    }
-
-    function toggleMenu() {
-      document.getElementById('mobile-menu').classList.toggle('open');
-    }
-
-    function navMobile(section, scroll) {
-      document.getElementById('mobile-menu').classList.remove('open');
-      showSection(section);
-      if (scroll) scrollToSection(scroll);
-    }
-
-        /* ─── DADOS DAS SEDES ─── */
-    const sedesData = {
-      brasil: [
-        {
-          logo: "",           // ex: "logos/unicamp.png" — deixe vazio para usar emoji
-          emoji: "🎓",
-          nome: "Unicamp - Campus Barão Geraldo",
-          nomeCompleto: "Universidade Estadual de Campinas",
-          cidade: "Campinas", estado: "SP",
-          embaixadorNome: "Gabriela Coppo",
-          embaixadorContato: "g167163@dac.unicamp.br",
-          linkInscricao: "https://forms.gle/whzCpBMApkG7Cbah7"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "IFCE - Campus Crato",
-          nomeCompleto: "Instituto Federal de Educação, Ciência e Tecnologia do Ceará",
-          cidade: "Crato", estado: "CE",
-          embaixadorNome: "João Vilian",
-          embaixadorContato: "joao.vilian@ifce.edu.br",
-          linkInscricao: "https://forms.gle/cq2BmEo5zb3aiYKr6"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "Unioeste",
-          nomeCompleto: "Universidade Estadual do Oeste do Paraná",
-          cidade: "Foz do Iguaçu", estado: "PR",
-          embaixadorNome: "Dyogo Romagna Bendo",
-          embaixadorContato: "dyogoromagnabendo@gmail.com",
-          linkInscricao: "https://forms.gle/b5pVx4N5PEp2afzD7"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "IFAM - Campus Parintins",
-          nomeCompleto: "Instituto Federal de Educação, Ciência e Tecnologia do Amazonas - Campus Parintins",
-          cidade: "Parintins", estado: "AM",
-          embaixadorNome: "Matheus Henrique Vieira Ramos Nobre",
-          embaixadorContato: "2023009163@ifam.edu.br",
-          linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSctNqBXLAlREOysDyvt74DmsaNL_qjsZHTEqEUQoR9p7If4kg/viewform"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UFFS - Campus Chapecó/SC",
-          nomeCompleto: "Universidade Federal da Fronteira Sul (UFFS) - Campus Chapecó/SC",
-          cidade: "Chapecó", estado: "SC",
-          embaixadorNome: "Andrei de Almeida Sampaio Braga",
-          embaixadorContato: "andrei.braga@uffs.edu.br",
-          linkInscricao: "https://forms.gle/omQa7cDy3mnWCo746"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UFSM - Campus Camobi",
-          nomeCompleto: "Universidade Federal de Santa Maria - Campus Camobi",
-          cidade: "Santa Maria", estado: "RS",
-          embaixadorNome: "Nathália de Almeida Zófoli ",
-          embaixadorContato: "nzofoli@inf.ufsm.br",
-          linkInscricao: "https://forms.gle/tosFHUTbxUyYTXQt8"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UFCG",
-          nomeCompleto: "Universidade Federal de Campina Grande",
-          cidade: "Campina Grande", estado: "PB",
-          embaixadorNome: "Thais Denise Espinola Rocine de Almeida",
-          embaixadorContato: "thais.almeidacc@gmail.com",
-          linkInscricao: "https://forms.gle/rDw1QNUbai3dXchw6"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "IFRN - Campus Natal Central",
-          nomeCompleto: "Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte",
-          cidade: "Natal", estado: "RN",
-          embaixadorNome: "Luana Souza",
-          embaixadorContato: "luana.t@escolar.ifrn.edu.br",
-          linkInscricao: "https://forms.gle/fBruqxtgYCARtw3g8"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UFPR - Campus Politécnico, Departamento de Informática",
-          nomeCompleto: "Universidade Federal do Paraná - Campus Politécnico, Departamento de Informática",
-          cidade: "Curitiba", estado: "PR",
-          embaixadorNome: "Antonio da Ressurreição Filho",
-          embaixadorContato: "arf24@inf.ufpr.br",
-          linkInscricao: "https://docs.google.com/forms/d/1-EGn3ZK6mmD_kzmn3qRYK88zbExZltUbF0BHD_PpSRI/viewform?edit_requested=true"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "IMPA Tech",
-          nomeCompleto: "Instituto de Matemática Pura e Aplicada e Tecnologia",
-          cidade: "Rio de Janeiro", estado: "RJ",
-          embaixadorNome: "Nara Bobko",
-          embaixadorContato: "nara.bobko@impatech.edu.br",
-          linkInscricao: "https://forms.gle/nF8EVBp6nNfNzasB9"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UEPB - Campus Patos",
-          nomeCompleto: "Universidade Estadual da Paraíba - Campus Patos",
-          cidade: "Patos", estado: "PB",
-          embaixadorNome: "Rebeca Barbosa Lourenço",
-          embaixadorContato: "rebeca.barbosa@servidor.uepb.edu.br",
-          linkInscricao: "https://forms.gle/Lh6Vktyt9srM2ccg9"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UFC - Campus Quixadá",
-          nomeCompleto: "Universidade Federal do Ceará - Campus Quixadá",
-          cidade: "Quixadá", estado: "CE",
-          embaixadorNome: "Maria Viviane de Menezes",
-          embaixadorContato: "vivianemenezes@ufc.br",
-          linkInscricao: "https://forms.gle/aevE4iTc2rUKYzJk6"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "Inteli",
-          nomeCompleto: "Instituto de Tecnologia e Liderança",
-          cidade: "São Paulo", estado: "SP",
-          embaixadorNome: "Crishna Irion",
-          embaixadorContato: "crishna.irion@prof.inteli.edu.br",
-          linkInscricao: "https://forms.gle/H2oHMWAfq5N1FNQ29"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UFSC - Campus Trindade/CTC/INE",
-          nomeCompleto: "Universidade Federal de Santa Catarina - Campus Trindade/Centro Tecnológico (CTC)/Departamento de Informática e Estatística (INE)",
-          cidade: "Florianópolis", estado: "SC",
-          embaixadorNome: "Maicon Rafael Zatelli",
-          embaixadorContato: "maicon.zatelli@ufsc.br",
-          linkInscricao: "https://forms.gle/rK9SyxeocK3mP1cGA"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "INF - UFG",
-          nomeCompleto: "Instituto de Informática",
-          cidade: "Goiânia", estado: "GO",
-          embaixadorNome: "Gustavo Machado Leal",
-          embaixadorContato: "gustavoleal@ufg.br",
-          linkInscricao: "https://forms.gle/4J23i2AYMkGsohLh7"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "IFS - Campus Propriá",
-          nomeCompleto: "Instituto Federal de Sergipe",
-          cidade: "Propriá ", estado: "SE",
-          embaixadorNome: "Paola Muniz",
-          embaixadorContato: "paolamarllet@gmail.com",
-          linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSdGinp-JkOllG8QK-juk76RA0stLAt_pniYyaTvOnITGoGzlw/viewform"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "Senai Cimatec",
-          nomeCompleto: "Universidade Senai Cimatec",
-          cidade: "Salvador", estado: "BA",
-          embaixadorNome: "Sanval Ebert de Freitas Santos",
-          embaixadorContato: "sanval.santos@fieb.org.br",
-          linkInscricao: "https://forms.gle/E5ZFKj5CpyFd2xP38"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UFAL - Campus A C Simões/IC",
-          nomeCompleto: "Universidade Federal de Alagoas - Campus A C Simões/Instituto da Computação",
-          cidade: "Maceió", estado: "AL",
-          embaixadorNome: "Beatriz Rodrigues Cavalcante",
-          embaixadorContato: "brc@ic.ufal.br",
-          linkInscricao: "https://forms.gle/MgYi1aa2h3FGyK4h9"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UFAC",
-          nomeCompleto: "Universidade Federal do Acre",
-          cidade: "Rio Branco", estado: "AC",
-          embaixadorNome: "Manoel Limeira de Lima Júnior",
-          embaixadorContato: "manoel.limeira@ufac.br",
-          linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSeASBQolJ7ksQGZPEi8Z90Xo5N62SsmCgBwkRA4LVJeWPlIvg/viewform"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "Unicamp - Campus Limeira",
-          nomeCompleto: "Universidade Estadual de Campinas - Campus Limeira",
-          cidade: "Limeira", estado: "SP",
-          embaixadorNome: "Jordana Santos",
-          embaixadorContato: "j249265@dac.unicamp.br",
-          linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSd0im_A3dspm8vO9RUBdWJoh4lrvgFmo01xNoLvERMcgRQ7Rg/viewform"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UFMG - Campus Pampulha",
-          nomeCompleto: "Universidade Federal de Minas Gerais",
-          cidade: "João Pessoa", estado: "MG",
-          embaixadorNome: "Guilherme de Castro Mendes Gomes",
-          embaixadorContato: "gcm.gomes@dcc.ufmg.br",
-          linkInscricao: "https://forms.gle/xYV4PmEi9krU239G8"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UNB - Sede FCTE",
-          nomeCompleto: "Universidade de Brasília",
-          cidade: "Brasília", estado: "DF",
-          embaixadorNome: "Laryssa de Oliveira Ferreira",
-          embaixadorContato: "contato.laryssaf@gmail.com",
-          linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSesFWJLcf84v68KQ4VESrnY0brZOhrnjxE6yXWkWgS6Ra0NKA/viewform?usp=dialog"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UFPE - CIn",
-          nomeCompleto: "Universidade Federal do Pernambuco - Centro de Informática",
-          cidade: "Recife", estado: "PE",
-          embaixadorNome: "Alany Vitória Borba de Siqueira",
-          embaixadorContato: "avbs2@cin.ufpe.br",
-          linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLScIHvztrSSpZLBWtPT1vyu-D3q-Clr37W6emjJ-XEJgTD-5gA/viewform"
-        },
-        
-        // Adicione mais sedes aqui...
-      ],
-      exterior: [
-        {
-          logo: "", emoji: "🎓",
-          nome: "UCN - Sede Coquimbo",
-          nomeCompleto: "Universidad Católica del Norte - Sede Coquimbo",
-          cidade: "Coquimbo", estado: "Chile",
-          embaixadorNome: "Eric Ross",
-          embaixadorContato: "eross@ucn.cl",
-          linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLScctZM-jJx9EWOe2P7BNI6YNlRAjfhV--8t8VPCkUFztiH1lg/viewform"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "Instituto Balseiro",
-          nomeCompleto: "",
-          cidade: "Bariloche", estado: "Argentina",
-          embaixadorNome: "Michel Romero",
-          embaixadorContato: "michel.romero@ib.edu.ar",
-          linkInscricao: "https://forms.gle/ktfHSqnqHthvVzzF7"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UNAM",
-          nomeCompleto: "Facultad de Ingeniería UNAM - Campus Ciudad Universitaria",
-          cidade: "Ciudad de México", estado: "México",
-          embaixadorNome: "Jorge Alberto Solano Gálvez",
-          embaixadorContato: "jorge.solano@ingenieria.unam.edu",
-          linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSedHepsFrScpk2R8xATHbMIzGBAPchK1KeitOsP8jEaONDjWQ/viewform"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UPC",
-          nomeCompleto: "Universidad Peruana de Ciencias Aplicadas - Campus Monterrico",
-          cidade: "Lima", estado: "Perú",
-          embaixadorNome: "Rodolfo Mercado Gonzales",
-          embaixadorContato: "tcsirome@upc.edu.pe",
-          linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSda84-QGM4TtCf1ZJHvotKm2PYVKiCdVuiFLMkY-LE23-vBFQ/viewform"
-        },
-        {
-          logo: "", emoji: "🎓",
-          nome: "UTEC",
-          nomeCompleto: "Universidad de Ingeniería y Tecnología",
-          cidade: "Lima", estado: "Perú",
-          embaixadorNome: "Víctor Racsó Galván Oyola",
-          embaixadorContato: "vgalvan@utec.edu.pe",
-          linkInscricao: "https://opi.utec.edu.pe/inscripciones/MFP2026"
-        },
-
-        // Adicione mais sedes internacionais aqui...
-      ]
-    };
-
-    function renderSedeCard(sede, lang) {
-      const t = translations[lang];
-      const localLabel = lang === 'es' ? 'Embajadora(o)' : 'Embaixadora(o)';
-      const btnLabel = lang === 'es' ? 'Inscribirse en esta sede' : 'Inscrever nesta sede';
-      const logoHtml = sede.logo
-        ? `<img src="${sede.logo}" alt="Logo ${sede.nome}">`
-        : `<span class="sede-logo-placeholder">${sede.emoji}</span>`;
-
-      return `
-        <div class="sede-card">
-          <div class="sede-logo-wrap">${logoHtml}</div>
-          <div class="sede-nome">${sede.nome}</div>
-          <div style="font-size:0.8rem;color:var(--cinza-medio);margin-top:-6px;">${sede.nomeCompleto}</div>
-          <div class="sede-local">📍 ${sede.cidade}, ${sede.estado}</div>
-          <div class="sede-embaixador">
-            <strong>${localLabel}: ${sede.embaixadorNome}</strong>
-            <a href="mailto:${sede.embaixadorContato}">${sede.embaixadorContato}</a>
-          </div>
-          <a href="${sede.linkInscricao}" target="_blank" class="btn-sede">${btnLabel}</a>
-        </div>`;
-    }
-
-    function renderSedes() {
-      const lang = currentLang;
-      const gridBR = document.getElementById('grid-brasil');
-      const gridEX = document.getElementById('grid-exterior');
-
-      if (sedesData.brasil.length > 0) {
-        gridBR.innerHTML = sedesData.brasil.map(s => renderSedeCard(s, lang)).join('');
-      } else {
-        gridBR.innerHTML = `<p class="sedes-empty" data-i18n="sedes_em_breve">Em breve!</p>`;
-      }
-
-      if (sedesData.exterior.length > 0) {
-        gridEX.innerHTML = sedesData.exterior.map(s => renderSedeCard(s, lang)).join('');
-      } else {
-        gridEX.innerHTML = `<p class="sedes-empty" data-i18n="sedes_em_breve">En breve</p>`;
-      }
-
-      // Animação de entrada
-      document.querySelectorAll('.sede-card').forEach((el, i) => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = `opacity 0.4s ${i * 0.06}s ease, transform 0.4s ${i * 0.06}s ease`;
-        setTimeout(() => {
-          el.style.opacity = '1';
-          el.style.transform = 'translateY(0)';
-        }, 50);
-      });
-    }
-
-    function renderPlacar() {
-      const tbody = document.getElementById('placar-body');
-      tbody.innerHTML = placarData.map((p, i) => {
-        const rank = i + 1;
-        const medal = getMedal(rank);
-        return `
-          <tr>
-            <td><span class="rank-badge ${rank <= 3 ? 'rank-' + rank : rank <= 6 ? 'rank-prata' : 'rank-bronze'}">${rank}</span></td>
-            <td><span class="medal-badge ${medal.cls}">${medal.emoji} ${medal.label}</span></td>
-            <td><strong>${p.nome}</strong></td>
-            <td>${p.inst}</td>
-            <td>${p.pais}</td>
-          </tr>`;
-      }).join('');
-    }
-    renderPlacar();
-
-    /* ─── SECTION NAVIGATION ─── */
-    function showSection(id) {
-      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-      document.getElementById('section-' + id).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (id === 'sedes') renderSedes(); // ← adicione esta linha
-    }
-
-function scrollToSection(sectionId) {
-  setTimeout(() => {
-  const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({
-        behavior: 'smooth', // Isso cria o deslize suave
-        block: 'start'      // Alinha o topo da seção com o topo da tela
-      });
-    }
-  }, 120);
-}
-
-    /* ─── INTERNACIONALIZAÇÃO ─── */
-    const translations = {
-      pt: {
-        idioma: "Idioma:",
-        nav_sobre: "Sobre",
-        nav_inscricao: "Inscrição",
-        nav_placar: "Edição Anterior",
-        hero_badge: "4ª Edição · América Latina",
-        hero_title_pre: "Maratona",
-        hero_title_accent: "Feminina da",
-        hero_title_pos: "Programação",
-        hero_sub: "Um espaço para mulheres e meninas da América Latina resolverem desafios e aprenderem juntas.",
-        hero_cta1: "Inscreva-se agora",
-        hero_cta2: "Ver edição anterior",
-        stat1: "Edição", stat2: "América Latina", stat3: "Categorias",
-
-        // O que é?
-        sobre_titulo: "O que é a MFP?",
-        sobre_p1: "A <strong>Maratona Feminina da Programação (MFP)</strong> é uma competição de programação voltada exclusivamente para mulheres e meninas de toda a América Latina — uma iniciativa para reduzir a desigualdade de gênero na tecnologia.",
-        sobre_p2: "Participantes resolvem problemas algorítmicos em um ambiente acolhedor, colaborativo e inspirador — seja como <strong>treineiras</strong> (ensino médio e técnico) ou <strong>competidoras</strong> (graduação e pós).",
-        sobre_p3: "A MFP já impactou centenas de meninas e mulheres, criando redes de apoio que vão muito além da competição.",
-        pill1:"🇧🇷 Brasil", pill2:"🌎 América Latina", pill3:"Algoritmos", pill4:"Colaboração", pill5:"Comunidade",
-
-        // Novas adições: Fases da MFP
-        fases_titulo: "As fases da MFP 2026",
-        fases_p1: "A Maratona Feminina de Programação é dividida em duas etapas estratégicas. A <strong>primeira fase ocorrerá no dia 23/05/2026 de forma online</strong>, mas com um diferencial importante: diversas universidades em todo o país atuarão como sedes locais. Isso permite que as competidoras vivam a experiência presencial na instituição mais próxima, fortalecendo a comunidade regional antes mesmo da final. Em breve, divulgaremos a lista completa de sedes confirmadas.",
-        fases_p2: "A <strong>grande final será realizada nos dias 1 e 2 de agosto, presencialmente, no Instituto de Computação da Unicamp</strong>. As 130 competidoras classificadas terão a oportunidade de mergulhar em uma imersão tecnológica com dinâmicas exclusivas, networking e palestras de empresas patrocinadoras.",
-        fases_p3: "<strong>Atenção:</strong> Como forma de incentivo à integração regional, metade das vagas da final será destinada especificamente às participantes que realizarem a primeira fase de forma presencial em uma sede local.",
-
-
-        como_tag: "COMO FUNCIONA",
-        como_titulo: "Acolhedor e Inspirador.",
-        como_desc: "Veja o passo a passo para participar da maior maratona feminina de programação da América Latina.",
-        step1_titulo:"Escolha sua categoria", step1_desc:"Treineira (ensino médio/técnico) ou Competidora (graduação/pós-graduação). Cada uma tem seu próprio espaço na competição.",
-        step2_titulo:"Inscreva-se", step2_desc:"Preencha o formulário com seus dados. A inscrição é gratuita e aberta a participantes de toda a América Latina.",
-        step3_titulo:"Programe e vença", step3_desc:"No dia da competição, resolva o maior número de problemas no menor tempo possível. Boa sorte!",
-        insc_tag:"INSCRIÇÕES ABERTAS", insc_titulo:"Faça parte da 4ª edição!", insc_desc:"Escolha sua categoria e preencha o formulário de inscrição.",
-        
-        card_treineira_titulo:"Treineira", card_treineira_desc:"Para meninas que ainda não ingressaram na graduação. Ensino médio, técnico ou equivalente. Venha aprender e se inspirar!",
-        card_treineira_btn:"Inscrever como Treineira",
-        url_form_treineira: "https://forms.gle/Z8Pqm4fiYLVbmHAq7",
-
-        btn_edital: "Ver Edital Completo",
-        url_edital: "pt_edital.pdf", // O nome real do arquivo no servidor
-
-        card_comp_titulo:"Competidora", card_comp_desc:"Para universitárias e pós-graduandas. Demonstre suas habilidades e compete com as melhores da América Latina!",
-        card_comp_btn:"Inscrever como Competidora",
-        url_form_competidoras: "https://forms.gle/TWb2ZfRkNrEPUcqD8",
-
-        card_sedes_titulo: "Sedes Locais", card_sedes_desc:"Que tal realizar a primeira etapa presencialmente no seu campus? Torne sua faculdade uma sede oficial inscrevendo-se agora.",
-        card_sedes_btn: "Inscrever Sede Local",
-        url_form_sedes: "https://forms.gle/yqBhrRMnohgGLihx9", // link p forms
-
-
-        placar_tag:"3ª EDIÇÃO · RESULTADOS", placar_titulo:"Placar Individual", placar_desc:"Confira o desempenho das participantes na edição anterior da MFP.",
-        th_pos:"#", th_medal:"Medalha", th_nome:"Nome", th_inst:"Instituição", th_pais:"País",
-        placar_note:"* Dados da 3ª edição. Substitua pelos dados reais.",
-        gal_tag:"GALERIA", gal_titulo:"Memórias da 3ª Edição", gal_desc:"Momentos que ficaram gravados na história da Maratona Feminina da Programação.",
-        img_placeholder:"Adicione uma imagem aqui", img_ph_destaque:"Foto destaque (maior)", img_ph_2:"Foto 2", img_ph_3:"Foto 3", img_ph_4:"Foto 4", img_ph_5:"Foto 5 (panorâmica)",
-        footer_desc:"Maratona Feminina da Programação · Instituto de Computação — UNICAMP",
-        footer_copy:"© 2026 MFP — Todos os direitos reservados.",
-
-        sedes_tag: "SEDES LOCAIS 2026",
-        sedes_titulo: "Realize a 1ª fase perto de você!",
-        sedes_desc: "Diversas universidades em toda a América Latina serão sedes oficiais da primeira fase da MFP 2026. Encontre a mais próxima de você!",
-        sedes_atencao: "<strong>Atenção, competidoras!</strong> É obrigatório realizar a inscrição em dois lugares: na prova da MFP (na página 'Inscrição') e na sede local escolhida.",
-        sedes_brasil: "🇧🇷 Sedes no Brasil",
-        sedes_exterior: "🌎 Sedes fora do Brasil",
-        sedes_em_breve: "Em breve! Novas sedes serão anunciadas.",
-        nav_sedes: "Sedes Locais",
-      },
-      es: {
-        idioma: "Idioma:",
-        nav_sobre: "Sobre",
-        nav_inscricao: "Inscripción",
-        nav_placar: "Edición Anterior",
-        hero_badge: "4ª Edición · América Latina",
-        hero_title_pre: "Maratón",
-        hero_title_accent: "Femenina de",
-        hero_title_pos: "Programación",
-        hero_sub: "Un espacio para que mujeres y niñas de América Latina resuelvan desafíos y aprendan juntas.",
-        hero_cta1: "Inscríbete ahora",
-        hero_cta2: "Ver edición anterior",
-        stat1: "Edición", stat2: "América Latina", stat3: "Categorías",
-
-        // O que é?
-        sobre_titulo: "¿Qué es la MFP?",
-        sobre_p1: "La <strong>Maratón Femenina de Programación (MFP)</strong> es una competición de programación dirigida exclusivamente a mujeres y niñas de toda América Latina — una iniciativa para reducir la brecha de género en tecnología.",
-        sobre_p2: "Las participantes resuelven problemas algorítmicos en un ambiente acogedor, colaborativo e inspirador — ya sea como <strong>entrenadoras</strong> (secundaria/técnico) o <strong>competidoras</strong> (universitarias/posgrado).",
-        sobre_p3: "La MFP ya ha impactado a cientos de chicas y mujeres, creando redes de apoyo que van mucho más allá de la competición.",
-        pill1:"🇧🇷 Brasil", pill2:"🌎 América Latina", pill3:"Algoritmos", pill4:"Colaboración", pill5:"Comunidad",
-
-        // Nuevas adiciones: Fases de la MFP
-        fases_titulo: "Las fases de la MFP 2026",
-        fases_p1: "La Maratón Femenina de Programación se divide en dos etapas estratégicas. La <strong>primera fase se llevará a cabo el 23/05/2026 de forma online</strong>, pero con un diferencial importante: diversas universidades de todo el país actuarán como sedes locales. Esto permite que las competidoras vivan la experiencia presencial en la institución más cercana, fortaleciendo la comunidad regional incluso antes de la final. Pronto publicaremos la lista completa de sedes confirmadas.",
-        fases_p2: "La gran <strong>final se realizará los días 1 y 2 de agosto, de forma presencial, en el Instituto de Computación de la Unicamp</strong>. Las 130 competidoras clasificadas tendrán la oportunidad de sumergirse en una inmersión tecnológica con dinámicas exclusivas, networking y charlas de empresas patrocinadoras.",
-        fases_p3: "<strong>Atención:</strong> Como forma de incentivo a la integración regional, la mitad de los cupos de la final se destinará específicamente a las participantes que realicen la primera fase de forma presencial en una sede local.",
-
-
-        como_tag: "CÓMO FUNCIONA",
-        como_titulo: "Acogedor y Inspirador.",
-        como_desc: "Conoce el paso a paso para participar en la mayor maratón femenina de programación de América Latina.",
-        step1_titulo:"Elige tu categoría", step1_desc:"Entrenadora (secundaria/técnico) o Competidora (universitaria/posgrado). Cada una tiene su propio espacio en la competición.",
-        step2_titulo:"Inscríbete", step2_desc:"Completa el formulario con tus datos. La inscripción es gratuita y está abierta a participantes de toda América Latina.",
-        step3_titulo:"Programa y gana", step3_desc:"El día de la competición, resuelve el mayor número de problemas en el menor tiempo posible. ¡Buena suerte!",
-        insc_tag:"INSCRIPCIONES ABIERTAS", insc_titulo:"¡Sé parte de la 4ª edición!", insc_desc:"Elige tu categoría y completa el formulario de inscripción.",
-        
-        card_treineira_titulo:"Entrenadora", card_treineira_desc:"Para chicas que aún no han ingresado a la universidad. Secundaria, técnico o equivalente. ¡Ven a aprender e inspirarte!",
-        card_treineira_btn:"Inscribirse como Entrenadora",
-        url_form_treineira: "https://forms.gle/YPfAt5tRoWhhdEiv8",
-
-        btn_edital: "Ver Convocatoria Completa",
-        url_edital: "es_edital.pdf", // O nome real do arquivo no servidor
-
-        card_comp_titulo:"Competidora", card_comp_desc:"Para universitarias y estudiantes de posgrado. ¡Demuestra tus habilidades y compite con las mejores de América Latina!",
-        card_comp_btn:"Inscribirse como Competidora",
-        url_form_competidoras: "https://forms.gle/eoQqo1TnztUkMX6b6",
-
-        card_sedes_titulo: "Sedes Locales", card_sedes_desc:"¿Le interessaría realizar la primera fase de forma presencial en su universidad? Inscriba su sede local aquí.",
-        card_sedes_btn: "Inscreba su Sede Locale",
-        url_form_sedes: "https://forms.gle/f4Ba4udcntEp7Dav8", // link p forms
-
-        placar_tag:"3ª EDICIÓN · RESULTADOS", placar_titulo:"Tabla de Posiciones", placar_desc:"Consulta el desempeño de las participantes en la edición anterior de la MFP.",
-        th_pos:"#", th_medal:"Medalla", th_nome:"Nombre", th_inst:"Institución", th_pais:"País",
-        placar_note:"* Datos de la 3ª edición. Reemplaza con los datos reales.",
-        gal_tag:"GALERÍA", gal_titulo:"Memorias de la 3ª Edición", gal_desc:"Momentos que quedaron grabados en la historia de la Maratón Femenina de Programación.",
-        img_placeholder:"Añade una imagen aquí", img_ph_destaque:"Foto destacada (grande)", img_ph_2:"Foto 2", img_ph_3:"Foto 3", img_ph_4:"Foto 4", img_ph_5:"Foto 5 (panorámica)",
-        footer_desc:"Maratón Femenina de Programación · Instituto de Computación — UNICAMP",
-        footer_copy:"© 2026 MFP — Todos los derechos reservados.",
-
-        sedes_tag: "SEDES LOCALES 2026",
-        sedes_titulo: "¡Realiza la 1ª fase cerca de ti!",
-        sedes_desc: "Diversas universidades de toda América Latina serán sedes oficiales de la primera fase de la MFP 2026. ¡Encuentra la más cercana a ti!",
-        sedes_atencao: "<strong>¡Atención, competidoras!</strong> Es necesario inscribirse en ambos sitios: en la prueba de la MFP (en la pestaña 'Inscripción') y también en la sede local elegida.",
-        sedes_brasil: "🇧🇷 Sedes en Brasil",
-        sedes_exterior: "🌎 Sedes fuera de Brasil",
-        sedes_em_breve: "¡Próximamente! Se anunciarán más sedes.",
-        nav_sedes: "Sedes Locales",
-      }
-    };
-
-    let currentLang = 'pt';
-
-    function setLang(lang) {
-      currentLang = lang;
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
-      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'es';
-
-      const t = translations[lang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (t[key] !== undefined) el.innerHTML = t[key];
-
-      // 2. Adicione isso para traduzir os LINKS:
-      const linksParaTraduzir = document.querySelectorAll('[data-i18n-link]');
-      
-      linksParaTraduzir.forEach(el => {
-        const chaveLink = el.getAttribute('data-i18n-link');
-        const urlTraduzida = translations[lang][chaveLink];
-        
-        if (urlTraduzida) {
-          el.href = urlTraduzida;
-        }
-
-        if (document.getElementById('section-sedes').classList.contains('active')) {
-          renderSedes();
-        }
-      });
-      
-      // (Opcional) Salvar no localStorage se você já faz isso
-      localStorage.setItem('preferredLang', lang);
-      });
-
-      // Re-render placar headers
-      renderPlacar();
-    }
-
-    /* ─── ANIMATE ON SCROLL (lightweight) ─── */
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.style.opacity = '1';
-          e.target.style.transform = 'translateY(0)';
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.step-card, .inscricao-card, .gallery-item').forEach(el => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(24px)';
-      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-      observer.observe(el);
-    });
-
-    // Garante que os links e textos sejam carregados assim que abrir o site
-    window.addEventListener('DOMContentLoaded', () => {
-      // Tenta pegar o idioma salvo, se não tiver, usa 'pt' como padrão
-      const savedLang = localStorage.getItem('preferredLang') || 'pt';
-      
-      // Chama a função que você criou para aplicar a tradução e os links
-      setLang(savedLang);
-    });
-  </script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>

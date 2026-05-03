@@ -1,0 +1,520 @@
+[
+  {
+    "nome": "Unicamp - Campus Barão Geraldo",
+    "domain": "unicamp.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "unicamp-campus-barao-geraldo.png",
+    "ok": true,
+    "bytes": 24740,
+    "source": "https://www.google.com/s2/favicons?domain=unicamp.br&sz=256"
+  },
+  {
+    "nome": "IFCE - Campus Crato",
+    "domain": "ifce.edu.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ifce-campus-crato.png",
+    "ok": true,
+    "bytes": 814,
+    "source": "https://www.google.com/s2/favicons?domain=ifce.edu.br&sz=256"
+  },
+  {
+    "nome": "Unioeste",
+    "domain": "unioeste.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "unioeste.png",
+    "ok": true,
+    "bytes": 1438,
+    "source": "https://www.google.com/s2/favicons?domain=unioeste.br&sz=256"
+  },
+  {
+    "nome": "IFAM - Campus Parintins",
+    "domain": "ifam.edu.br",
+    "lastError": "404 image/png https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ifam.edu.br&size=256",
+    "filename": "ifam-campus-parintins.png",
+    "ok": false,
+    "error": "404 image/png https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ifam.edu.br&size=256"
+  },
+  {
+    "nome": "UFFS - Campus Chapecó/SC",
+    "domain": "uffs.edu.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "uffs-campus-chapeco-sc.png",
+    "ok": true,
+    "bytes": 2067,
+    "source": "https://www.google.com/s2/favicons?domain=uffs.edu.br&sz=256"
+  },
+  {
+    "nome": "UFSM - Campus Camobi",
+    "domain": "ufsm.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ufsm-campus-camobi.png",
+    "ok": true,
+    "bytes": 243,
+    "source": "https://www.google.com/s2/favicons?domain=ufsm.br&sz=256"
+  },
+  {
+    "nome": "UFCG",
+    "domain": "ufcg.edu.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ufcg.png",
+    "ok": true,
+    "bytes": 800,
+    "source": "https://www.google.com/s2/favicons?domain=ufcg.edu.br&sz=256"
+  },
+  {
+    "nome": "IFRN - Campus Natal Central",
+    "domain": "ifrn.edu.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ifrn-campus-natal-central.png",
+    "ok": true,
+    "bytes": 814,
+    "source": "https://www.google.com/s2/favicons?domain=ifrn.edu.br&sz=256"
+  },
+  {
+    "nome": "UFPR - Campus Politécnico, Departamento de Informática",
+    "domain": "ufpr.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ufpr-campus-politecnico-departamento-de-informatica.png",
+    "ok": true,
+    "bytes": 749,
+    "source": "https://www.google.com/s2/favicons?domain=ufpr.br&sz=256"
+  },
+  {
+    "nome": "IMPA Tech",
+    "domain": "impatech.edu.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "impa-tech.png",
+    "ok": true,
+    "bytes": 1042,
+    "source": "https://www.google.com/s2/favicons?domain=impatech.edu.br&sz=256"
+  },
+  {
+    "nome": "UEPB - Campus Patos",
+    "domain": "uepb.edu.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "uepb-campus-patos.png",
+    "ok": true,
+    "bytes": 570,
+    "source": "https://www.google.com/s2/favicons?domain=uepb.edu.br&sz=256"
+  },
+  {
+    "nome": "UFC - Campus Quixadá",
+    "domain": "ufc.br",
+    "lastError": "404 image/png https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ufc.br&size=256",
+    "filename": "ufc-campus-quixada.png",
+    "ok": false,
+    "error": "404 image/png https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ufc.br&size=256"
+  },
+  {
+    "nome": "Inteli",
+    "domain": "inteli.edu.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "inteli.png",
+    "ok": true,
+    "bytes": 11975,
+    "source": "https://www.google.com/s2/favicons?domain=inteli.edu.br&sz=256"
+  },
+  {
+    "nome": "UFSC - Campus Trindade/CTC/INE",
+    "domain": "ufsc.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ufsc-campus-trindade-ctc-ine.png",
+    "ok": true,
+    "bytes": 1397,
+    "source": "https://www.google.com/s2/favicons?domain=ufsc.br&sz=256"
+  },
+  {
+    "nome": "INF - UFG",
+    "domain": "ufg.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "inf-ufg.png",
+    "ok": true,
+    "bytes": 16939,
+    "source": "https://www.google.com/s2/favicons?domain=ufg.br&sz=256"
+  },
+  {
+    "nome": "IFS - Campus Propriá",
+    "domain": "ifs.edu.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ifs-campus-propria.png",
+    "ok": true,
+    "bytes": 800,
+    "source": "https://www.google.com/s2/favicons?domain=ifs.edu.br&sz=256"
+  },
+  {
+    "nome": "Senai Cimatec",
+    "domain": "senaicimatec.com.br",
+    "lastError": "404 image/png https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://senaicimatec.com.br&size=256",
+    "filename": "senai-cimatec.png",
+    "ok": false,
+    "error": "404 image/png https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://senaicimatec.com.br&size=256"
+  },
+  {
+    "nome": "UFAL - Campus A C Simões/IC",
+    "domain": "ufal.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ufal-campus-a-c-simoes-ic.png",
+    "ok": true,
+    "bytes": 3603,
+    "source": "https://www.google.com/s2/favicons?domain=ufal.br&sz=256"
+  },
+  {
+    "nome": "UFAC",
+    "domain": "ufac.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ufac.png",
+    "ok": true,
+    "bytes": 2508,
+    "source": "https://www.google.com/s2/favicons?domain=ufac.br&sz=256"
+  },
+  {
+    "nome": "Unicamp - Campus Limeira",
+    "domain": "unicamp.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "unicamp-campus-limeira.png",
+    "ok": true,
+    "bytes": 24740,
+    "source": "https://www.google.com/s2/favicons?domain=unicamp.br&sz=256"
+  },
+  {
+    "nome": "UFMG - Campus Pampulha",
+    "domain": "ufmg.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ufmg-campus-pampulha.png",
+    "ok": true,
+    "bytes": 592,
+    "source": "https://www.google.com/s2/favicons?domain=ufmg.br&sz=256"
+  },
+  {
+    "nome": "UNB - Sede FCTE",
+    "domain": "unb.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "unb-sede-fcte.png",
+    "ok": true,
+    "bytes": 425,
+    "source": "https://www.google.com/s2/favicons?domain=unb.br&sz=256"
+  },
+  {
+    "nome": "UFPE - CIn",
+    "domain": "ufpe.br",
+    "lastError": "404 image/png https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ufpe.br&size=256",
+    "filename": "ufpe-cin.png",
+    "ok": false,
+    "error": "404 image/png https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ufpe.br&size=256"
+  },
+  {
+    "nome": "UFC - Campus Crateús",
+    "domain": "ufc.br",
+    "lastError": "404 image/png https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ufc.br&size=256",
+    "filename": "ufc-campus-crateus.png",
+    "ok": false,
+    "error": "404 image/png https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ufc.br&size=256"
+  },
+  {
+    "nome": "UFMS - Cidade Universitária",
+    "domain": "ufms.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ufms-cidade-universitaria.png",
+    "ok": true,
+    "bytes": 2724,
+    "source": "https://www.google.com/s2/favicons?domain=ufms.br&sz=256"
+  },
+  {
+    "nome": "IFPI - Campus Parnaíba",
+    "domain": "ifpi.edu.br",
+    "lastError": "404 image/png https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ifpi.edu.br&size=256",
+    "filename": "ifpi-campus-parnaiba.png",
+    "ok": false,
+    "error": "404 image/png https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ifpi.edu.br&size=256"
+  },
+  {
+    "nome": "UFS - DCOMP",
+    "domain": "ufs.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ufs-dcomp.png",
+    "ok": true,
+    "bytes": 458,
+    "source": "https://www.google.com/s2/favicons?domain=ufs.br&sz=256"
+  },
+  {
+    "nome": "IFSP - Campus Bragança Paulista",
+    "domain": "ifsp.edu.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ifsp-campus-braganca-paulista.png",
+    "ok": true,
+    "bytes": 800,
+    "source": "https://www.google.com/s2/favicons?domain=ifsp.edu.br&sz=256"
+  },
+  {
+    "nome": "UNOESC - Joaçaba Campus II",
+    "domain": "unoesc.edu.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "unoesc-joacaba-campus-ii.png",
+    "ok": true,
+    "bytes": 1268,
+    "source": "https://www.google.com/s2/favicons?domain=unoesc.edu.br&sz=256"
+  },
+  {
+    "nome": "UNIRIO",
+    "domain": "unirio.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "unirio.png",
+    "ok": true,
+    "bytes": 8704,
+    "source": "https://www.google.com/s2/favicons?domain=unirio.br&sz=256"
+  },
+  {
+    "nome": "UFC - Campus Russas",
+    "domain": "ufc.br",
+    "lastError": "404 image/png https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ufc.br&size=256",
+    "filename": "ufc-campus-russas.png",
+    "ok": false,
+    "error": "404 image/png https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ufc.br&size=256"
+  },
+  {
+    "nome": "UFRN - Instituto Metrópole Digital",
+    "domain": "ufrn.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ufrn-instituto-metropole-digital.png",
+    "ok": true,
+    "bytes": 2577,
+    "source": "https://www.google.com/s2/favicons?domain=ufrn.br&sz=256"
+  },
+  {
+    "nome": "IFBA - Campus Feira de Santana",
+    "domain": "ifba.edu.br",
+    "lastError": "404 image/png https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ifba.edu.br&size=256",
+    "filename": "ifba-campus-feira-de-santana.png",
+    "ok": false,
+    "error": "404 image/png https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ifba.edu.br&size=256"
+  },
+  {
+    "nome": "Escola Politécnica de Pernambuco",
+    "domain": "poli.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "escola-politecnica-de-pernambuco.png",
+    "ok": true,
+    "bytes": 5178,
+    "source": "https://www.google.com/s2/favicons?domain=poli.br&sz=256"
+  },
+  {
+    "nome": "IFSul - Campus Passo Fundo",
+    "domain": "ifsul.edu.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ifsul-campus-passo-fundo.png",
+    "ok": true,
+    "bytes": 907,
+    "source": "https://www.google.com/s2/favicons?domain=ifsul.edu.br&sz=256"
+  },
+  {
+    "nome": "ITA",
+    "domain": "ita.br",
+    "lastError": "404 image/png https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ita.br&size=256",
+    "filename": "ita.png",
+    "ok": false,
+    "error": "404 image/png https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ita.br&size=256"
+  },
+  {
+    "nome": "UFPI - Departamento de Computação",
+    "domain": "ufpi.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ufpi-departamento-de-computacao.png",
+    "ok": true,
+    "bytes": 2508,
+    "source": "https://www.google.com/s2/favicons?domain=ufpi.br&sz=256"
+  },
+  {
+    "nome": "UFES - Campus São Mateus",
+    "domain": "ufes.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ufes-campus-sao-mateus.png",
+    "ok": true,
+    "bytes": 665,
+    "source": "https://www.google.com/s2/favicons?domain=ufes.br&sz=256"
+  },
+  {
+    "nome": "UFV - Campus Florestal",
+    "domain": "ufv.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ufv-campus-florestal.png",
+    "ok": true,
+    "bytes": 3890,
+    "source": "https://www.google.com/s2/favicons?domain=ufv.br&sz=256"
+  },
+  {
+    "nome": "IFSul - Câmpus Passo Fundo",
+    "domain": "ifsul.edu.br",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ifsul-campus-passo-fundo.png",
+    "ok": true,
+    "bytes": 907,
+    "source": "https://www.google.com/s2/favicons?domain=ifsul.edu.br&sz=256"
+  },
+  {
+    "nome": "UNIPAMPA - Campus Alegrete",
+    "domain": "unipampa.edu.br",
+    "lastError": "404 image/png https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://unipampa.edu.br&size=256",
+    "filename": "unipampa-campus-alegrete.png",
+    "ok": false,
+    "error": "404 image/png https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://unipampa.edu.br&size=256"
+  },
+  {
+    "nome": "UEPA - Campus Parauapebas",
+    "domain": "uepa.br",
+    "lastError": "404 image/png https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://uepa.br&size=256",
+    "filename": "uepa-campus-parauapebas.png",
+    "ok": false,
+    "error": "404 image/png https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://uepa.br&size=256"
+  },
+  {
+    "nome": "UCN - Sede Coquimbo",
+    "domain": "ucn.cl",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ucn-sede-coquimbo.png",
+    "ok": true,
+    "bytes": 5934,
+    "source": "https://www.google.com/s2/favicons?domain=ucn.cl&sz=256"
+  },
+  {
+    "nome": "Instituto Balseiro",
+    "domain": "ib.edu.ar",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "instituto-balseiro.png",
+    "ok": true,
+    "bytes": 6416,
+    "source": "https://www.google.com/s2/favicons?domain=ib.edu.ar&sz=256"
+  },
+  {
+    "nome": "UNAM",
+    "domain": "unam.mx",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "unam.png",
+    "ok": true,
+    "bytes": 22214,
+    "source": "https://www.google.com/s2/favicons?domain=unam.mx&sz=256"
+  },
+  {
+    "nome": "UPC",
+    "domain": "upc.edu.pe",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "upc.png",
+    "ok": true,
+    "bytes": 1389,
+    "source": "https://www.google.com/s2/favicons?domain=upc.edu.pe&sz=256"
+  },
+  {
+    "nome": "UTEC",
+    "domain": "utec.edu.pe",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "utec.png",
+    "ok": true,
+    "bytes": 5054,
+    "source": "https://www.google.com/s2/favicons?domain=utec.edu.pe&sz=256"
+  },
+  {
+    "nome": "UCSP - Departamento de Computación",
+    "domain": "ucsp.edu.pe",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "ucsp-departamento-de-computacion.png",
+    "ok": true,
+    "bytes": 33694,
+    "source": "https://www.google.com/s2/favicons?domain=ucsp.edu.pe&sz=256"
+  },
+  {
+    "nome": "UNRC",
+    "domain": "unrc.edu.ar",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "unrc.png",
+    "ok": true,
+    "bytes": 262,
+    "source": "https://www.google.com/s2/favicons?domain=unrc.edu.ar&sz=256"
+  },
+  {
+    "nome": "UPEC",
+    "domain": "upec.edu.ec",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "upec.png",
+    "ok": true,
+    "bytes": 4866,
+    "source": "https://www.google.com/s2/favicons?domain=upec.edu.ec&sz=256"
+  },
+  {
+    "nome": "UNLP - Facultad de Informática",
+    "domain": "unlp.edu.ar",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "unlp-facultad-de-informatica.png",
+    "ok": true,
+    "bytes": 48553,
+    "source": "https://www.google.com/s2/favicons?domain=unlp.edu.ar&sz=256"
+  },
+  {
+    "nome": "TEC - Centro Académico de Alajuela",
+    "domain": "itcr.ac.cr",
+    "lastError": "404 image/png https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://itcr.ac.cr&size=256",
+    "filename": "tec-centro-academico-de-alajuela.png",
+    "ok": false,
+    "error": "404 image/png https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://itcr.ac.cr&size=256"
+  },
+  {
+    "nome": "PUC Chile - Campus San Joaquín",
+    "domain": "uc.cl",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "puc-chile-campus-san-joaquin.png",
+    "ok": true,
+    "bytes": 6973,
+    "source": "https://www.google.com/s2/favicons?domain=uc.cl&sz=256"
+  },
+  {
+    "nome": "UACh - Campus Miraflores",
+    "domain": "uach.cl",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "uach-campus-miraflores.png",
+    "ok": true,
+    "bytes": 38609,
+    "source": "https://www.google.com/s2/favicons?domain=uach.cl&sz=256"
+  },
+  {
+    "nome": "PUCP",
+    "domain": "pucp.edu.pe",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "pucp.png",
+    "ok": true,
+    "bytes": 3908,
+    "source": "https://www.google.com/s2/favicons?domain=pucp.edu.pe&sz=256"
+  },
+  {
+    "nome": "Universidad de Chile - FCFM",
+    "domain": "uchile.cl",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "universidad-de-chile-fcfm.png",
+    "ok": true,
+    "bytes": 7639,
+    "source": "https://www.google.com/s2/favicons?domain=uchile.cl&sz=256"
+  },
+  {
+    "nome": "EPN - Grace Cabrera",
+    "domain": "epn.edu.ec",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "epn-grace-cabrera.png",
+    "ok": true,
+    "bytes": 13538,
+    "source": "https://www.google.com/s2/favicons?domain=epn.edu.ec&sz=256"
+  },
+  {
+    "nome": "EPN - Michael Yánez",
+    "domain": "epn.edu.ec",
+    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
+    "filename": "epn-michael-yanez.png",
+    "ok": true,
+    "bytes": 13540,
+    "source": "https://www.google.com/s2/favicons?domain=epn.edu.ec&sz=256"
+  },
+  {
+    "nome": "UNSA Arequipa",
+    "domain": "unsa.edu.pe",
+    "lastError": "404 image/png https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://unsa.edu.pe&size=256",
+    "filename": "unsa-arequipa.png",
+    "ok": false,
+    "error": "404 image/png https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://unsa.edu.pe&size=256"
+  }
+]
