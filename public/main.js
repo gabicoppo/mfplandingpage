@@ -1506,41 +1506,37 @@ function setLang(lang) {
   if (!translations[lang]) lang = 'pt';
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  const activeButton = document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`);
+  if (activeButton) activeButton.classList.add('active');
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang === 'es' ? 'es' : 'en';
 
   const t = translations[lang];
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (t[key] !== undefined) el.innerHTML = t[key];
+  });
 
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
     const key = el.getAttribute('data-i18n-placeholder');
     if (t[key] !== undefined) el.placeholder = t[key];
   });
 
-  // 2. Adicione isso para traduzir os LINKS:
-  const linksParaTraduzir = document.querySelectorAll('[data-i18n-link]');
-  
-  linksParaTraduzir.forEach(el => {
+  document.querySelectorAll('[data-i18n-link]').forEach(el => {
     const chaveLink = el.getAttribute('data-i18n-link');
-    const urlTraduzida = translations[lang][chaveLink];
-    
+    const urlTraduzida = t[chaveLink];
     if (urlTraduzida) {
       el.href = urlTraduzida;
     }
-
-    if (document.getElementById('section-sedes').classList.contains('active')) {
-      renderSedes();
-    }
   });
-  
-  // (Opcional) Salvar no localStorage se você já faz isso
+
   localStorage.setItem('preferredLang', lang);
-  });
 
-  // Re-render placar headers
   renderPlacar();
+
+  const sedesSection = document.getElementById('section-sedes');
+  if (sedesSection && sedesSection.classList.contains('active')) {
+    renderSedes();
+  }
 }
 
 /* ─── ANIMATE ON SCROLL (lightweight) ─── */
