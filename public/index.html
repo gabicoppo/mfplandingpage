@@ -465,9 +465,26 @@
           <p class="section-desc" data-i18n="sedes_desc">
             Diversas universidades em toda a América Latina serão sedes oficiais da primeira fase da MFP 2026. Encontre a mais próxima de você! 
           </p>
-          <p class="section-desc" data-i18n="sedes_atencao">
-            Atenção, competidoras! É obrigatório realizar a inscrição em dois lugares: <a href="#" class="inline-link" onclick="showSection('home'); scrollToSection('inscricao')">na prova da MFP</a> e na sede local escolhida. 
-          </p>
+        </div>
+
+        <div class="sedes-overview" id="sedes-overview" aria-live="polite"></div>
+
+        <div class="sedes-guide" aria-label="Como escolher sua sede">
+          <div class="sedes-guide-step">
+            <span class="sedes-guide-number">1</span>
+            <strong data-i18n="sedes_guia_1_titulo">Inscreva-se na prova da MFP</strong>
+            <p data-i18n="sedes_guia_1_desc">A inscrição geral da MFP é obrigatória para todas as participantes.</p>
+          </div>
+          <div class="sedes-guide-step">
+            <span class="sedes-guide-number">2</span>
+            <strong data-i18n="sedes_guia_2_titulo">Escolha uma sede local</strong>
+            <p data-i18n="sedes_guia_2_desc">Use os filtros para encontrar a instituição mais próxima de você.</p>
+          </div>
+          <div class="sedes-guide-step">
+            <span class="sedes-guide-number">3</span>
+            <strong data-i18n="sedes_guia_3_titulo">Faça a inscrição da sede</strong>
+            <p data-i18n="sedes_guia_3_desc">Quando houver formulário aberto, preencha também o link da instituição.</p>
+          </div>
         </div>
 
         <div class="sedes-filters" aria-label="Filtros de sedes locais">
@@ -483,6 +500,10 @@
             <label for="filter-regiao" data-i18n="sedes_filtro_regiao">Região</label>
             <select id="filter-regiao" onchange="applySedeFilters()"></select>
           </div>
+          <label class="sedes-filter-toggle" for="filter-com-form">
+            <input id="filter-com-form" type="checkbox" onchange="applySedeFilters()">
+            <span data-i18n="sedes_filtro_com_form">Somente com inscrição aberta</span>
+          </label>
           <button type="button" class="btn-filter-reset" onclick="resetSedeFilters()" data-i18n="sedes_filtro_limpar">
             Limpar filtros
           </button>
@@ -547,6 +568,6 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="main.js"></script>
+  <script src="/main.js?v=20260506-sedes-mfp-glass"></script>
 </body>
 </html>

@@ -73,11 +73,11 @@ const sedesData = {
       linkInscricao: "https://forms.gle/whzCpBMApkG7Cbah7"
     },
     {
-      logo: "logos/ifpi-campus-parnaiba.png", emoji: "🎓",
+      logo: "/logos/ifce-campus-crato.png", emoji: "🎓",
       nome: "IFCE - Campus Crato",
       nomeCompleto: "Instituto Federal de Educação, Ciência e Tecnologia do Ceará",
       cidade: "Crato", estado: "CE",
-      embaixadorNome: "João Vilian",
+      embaixadorNome: "João Vilian de Moraes Lima Marinus",
       embaixadorContato: "joao.vilian@ifce.edu.br",
       linkInscricao: "https://forms.gle/cq2BmEo5zb3aiYKr6"
     },
@@ -113,7 +113,7 @@ const sedesData = {
       nome: "UFSM - Campus Camobi",
       nomeCompleto: "Universidade Federal de Santa Maria - Campus Camobi",
       cidade: "Santa Maria", estado: "RS",
-      embaixadorNome: "Nathália de Almeida Zófoli ",
+      embaixadorNome: "Nathália de Almeida Zófoli",
       embaixadorContato: "nzofoli@inf.ufsm.br",
       linkInscricao: "https://forms.gle/tosFHUTbxUyYTXQt8"
     },
@@ -203,7 +203,7 @@ const sedesData = {
       nome: "IFS - Campus Propriá",
       nomeCompleto: "Instituto Federal de Sergipe",
       cidade: "Propriá ", estado: "SE",
-      embaixadorNome: "Paola Muniz",
+      embaixadorNome: "Paola Beatriz Muniz Gois",
       embaixadorContato: "paolamarllet@gmail.com",
       linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSdGinp-JkOllG8QK-juk76RA0stLAt_pniYyaTvOnITGoGzlw/viewform"
     },
@@ -273,10 +273,10 @@ const sedesData = {
     {
       logo: "", emoji: "🎓",
       nome: "UFPB - Centro de Informática",
-      nomeCompleto: "Universidade Federal da Paraíba - Centro de Informática",
+      nomeCompleto: "Universidade Federal da Paraíba - Campus I (Unidade de Mangabeira)",
       cidade: "João Pessoa", estado: "PB",
-      embaixadorNome: "Sede local UFPB",
-      embaixadorContato: "mfp.sbc@gmail.com",
+      embaixadorNome: "Ana Cecília Bezerra Mota",
+      embaixadorContato: "anaceciliabezerra10@gmail.com",
       linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSd473TL31CT2S-_57qAKcvXcxtjICy1AsFJffUCaPdnD0Yjvw/viewform?usp=dialog"
     },
     {
@@ -286,7 +286,7 @@ const sedesData = {
       cidade: "Crateús", estado: "CE",
       embaixadorNome: "Rennan Ferreira Dantas",
       embaixadorContato: "rennan@crateus.ufc.br",
-      linkInscricao: "mailto:rennan@crateus.ufc.br?subject=Inscri%C3%A7%C3%A3o%20na%20sede%20MFP%202026%20-%20UFC%20Crate%C3%BAs"
+      linkInscricao: ""
     },
     {
       logo: "", emoji: "🎓",
@@ -295,16 +295,16 @@ const sedesData = {
       cidade: "Campo Grande", estado: "MS",
       embaixadorNome: "Letícia Batista Rocha",
       embaixadorContato: "batista.rocha@ufms.br",
-      linkInscricao: "mailto:batista.rocha@ufms.br?subject=Inscri%C3%A7%C3%A3o%20na%20sede%20MFP%202026%20-%20UFMS"
+      linkInscricao: "https://forms.gle/4g3WVigesFnaCrN89"
     },
     {
       logo: "", emoji: "🎓",
       nome: "IFPI - Campus Parnaíba",
       nomeCompleto: "Instituto Federal do Piauí - Campus Parnaíba",
       cidade: "Parnaíba", estado: "PI",
-      embaixadorNome: "Marcel Moura",
-      embaixadorContato: "cstads.capar@ifpi.edu.br",
-      linkInscricao: "mailto:cstads.capar@ifpi.edu.br?subject=Inscri%C3%A7%C3%A3o%20na%20sede%20MFP%202026%20-%20IFPI%20Parna%C3%ADba"
+      embaixadorNome: "Maria Fernanda Rodrigues Costa",
+      embaixadorContato: "mfernandarocosta@gmail.com",
+      linkInscricao: "https://forms.gle/9mVfkhPYELCJGXHC8"
     },
     {
       logo: "", emoji: "🎓",
@@ -322,7 +322,7 @@ const sedesData = {
       cidade: "Bragança Paulista", estado: "SP",
       embaixadorNome: "Ana Paula Martins de Araujo",
       embaixadorContato: "martins.ana@ifsp.edu.br",
-      linkInscricao: "mailto:martins.ana@ifsp.edu.br"
+      linkInscricao: ""
     },
     {
       logo: "", emoji: "🎓",
@@ -331,7 +331,7 @@ const sedesData = {
       cidade: "Joaçaba", estado: "SC",
       embaixadorNome: "Kleyton Hoffmann",
       embaixadorContato: "kleyton.hoffmann@unoesc.edu.br",
-      linkInscricao: "mailto:kleyton.hoffmann@unoesc.edu.br"
+      linkInscricao: "https://forms.gle/yQM1xMupATMu4D4S6"
     },
     {
       logo: "", emoji: "🎓",
@@ -340,7 +340,7 @@ const sedesData = {
       cidade: "Rio de Janeiro", estado: "RJ",
       embaixadorNome: "Jefferson Elbert Simões",
       embaixadorContato: "eia@uniriotec.br",
-      linkInscricao: "mailto:eia@uniriotec.br"
+      linkInscricao: "https://forms.gle/7mEAFXbJ2yssebLC9"
     },
     {
       logo: "", emoji: "🎓",
@@ -349,7 +349,7 @@ const sedesData = {
       cidade: "Russas", estado: "CE",
       embaixadorNome: "Valéria Maria da Silva Pinheiro",
       embaixadorContato: "valeria.pinheiro@ufc.br",
-      linkInscricao: "mailto:valeria.pinheiro@ufc.br"
+      linkInscricao: "https://forms.gle/4keVJtkRkWVvpPwa8"
     },
     {
       logo: "", emoji: "🎓",
@@ -358,7 +358,7 @@ const sedesData = {
       cidade: "Natal", estado: "RN",
       embaixadorNome: "Ian Gabriel Silva Dias",
       embaixadorContato: "ianeigor12@gmail.com",
-      linkInscricao: "mailto:ianeigor12@gmail.com"
+      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSeK7L7BfKsJZHBgp0ZqG6EeVi6otel6hXsLHY96cKQUI-EzKw/viewform?usp=dialog"
     },
     {
       logo: "", emoji: "🎓",
@@ -376,16 +376,7 @@ const sedesData = {
       cidade: "Recife", estado: "PE",
       embaixadorNome: "Luis Carlos de Sousa Menezes",
       embaixadorContato: "lcsm@poli.br",
-      linkInscricao: "mailto:lcsm@poli.br"
-    },
-    {
-      logo: "", emoji: "🎓",
-      nome: "IFSul - Campus Passo Fundo",
-      nomeCompleto: "Instituto Federal Sul-rio-grandense - Campus Passo Fundo",
-      cidade: "Passo Fundo", estado: "RS",
-      embaixadorNome: "Helen Zanco Neis",
-      embaixadorContato: "helenzn21@gmail.com",
-      linkInscricao: "mailto:helenzn21@gmail.com"
+      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSeDwfi0NAvZWBWRFAUQUYQnIsIuvljPJUeTkS168FqEhwpHbA/viewform?usp=dialog"
     },
     {
       logo: "", emoji: "🎓",
@@ -394,14 +385,14 @@ const sedesData = {
       cidade: "São José dos Campos", estado: "SP",
       embaixadorNome: "Cauani Naiara França Carvalho de Araújo",
       embaixadorContato: "le9pontes@gmail.com",
-      linkInscricao: "mailto:le9pontes@gmail.com"
+      linkInscricao: ""
     },
     {
       logo: "", emoji: "🎓",
-      nome: "ICMC - USP",
+      nome: "ICMC - USP São Carlos",
       nomeCompleto: "Instituto de Ciências Matemáticas e de Computação - Universidade de São Paulo",
       cidade: "São Carlos", estado: "SP",
-      embaixadorNome: "Sede ICMC - USP",
+      embaixadorNome: "Dante Brito Lourenço",
       embaixadorContato: "danbrilou@gmail.com",
       linkInscricao: "https://forms.gle/roFCnr8jyiYfvAbP7"
     },
@@ -412,7 +403,7 @@ const sedesData = {
       cidade: "Teresina", estado: "PI",
       embaixadorNome: "Rosianni de Oliveira Cruz Fortes",
       embaixadorContato: "rosiannicruz@ufpi.edu.br",
-      linkInscricao: "mailto:rosiannicruz@ufpi.edu.br"
+      linkInscricao: ""
     },
     {
       logo: "", emoji: "🎓",
@@ -421,7 +412,7 @@ const sedesData = {
       cidade: "São Mateus", estado: "ES",
       embaixadorNome: "Oberlan Christo Romão",
       embaixadorContato: "oberlan.romao@ufes.br",
-      linkInscricao: "mailto:oberlan.romao@ufes.br"
+      linkInscricao: ""
     },
     {
       logo: "", emoji: "🎓",
@@ -430,7 +421,7 @@ const sedesData = {
       cidade: "Florestal", estado: "MG",
       embaixadorNome: "Letícia Cristina Almeida da Silva",
       embaixadorContato: "leticia.c.silva@ufv.br",
-      linkInscricao: "mailto:leticia.c.silva@ufv.br"
+      linkInscricao: ""
     },
     {
       logo: "", emoji: "🎓",
@@ -439,7 +430,7 @@ const sedesData = {
       cidade: "Passo Fundo", estado: "RS",
       embaixadorNome: "Leonardo Deliyannis Constantin",
       embaixadorContato: "leonardoconstantin@ifsul.edu.br",
-      linkInscricao: "mailto:leonardoconstantin@ifsul.edu.br"
+      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSc0ma88s_P14dOojFilY6uKAaJYMQRRzUZqXZJAWlps_0eHXg/viewform"
     },
     {
       logo: "", emoji: "🎓",
@@ -448,7 +439,7 @@ const sedesData = {
       cidade: "Alegrete", estado: "RS",
       embaixadorNome: "Mariana Rodrigues Padilha",
       embaixadorContato: "marianarp.aluno@unipampa.edu.br",
-      linkInscricao: "mailto:marianarp.aluno@unipampa.edu.br"
+      linkInscricao: "https://forms.gle/RcigZKV86WeQkLyF8"
     },
     {
       logo: "", emoji: "🎓",
@@ -457,7 +448,43 @@ const sedesData = {
       cidade: "Parauapebas", estado: "PA",
       embaixadorNome: "Alan Cloves Silva Barreto",
       embaixadorContato: "alan.barreto@uepa.br",
-      linkInscricao: "mailto:alan.barreto@uepa.br"
+      linkInscricao: ""
+    },
+    {
+      logo: "/logos/escola-municipal-hermann-gneiner.png", emoji: "🎓",
+      nome: "Escola Municipal Hermann Gneiner",
+      nomeCompleto: "Escola Municipal Hermann Gneiner",
+      cidade: "Caicó", estado: "RN",
+      embaixadorNome: "Julia Andrade de Medeiros",
+      embaixadorContato: "juliaandradedemedeiros2011@gmail.com",
+      linkInscricao: ""
+    },
+    {
+      logo: "", emoji: "🎓",
+      nome: "IFCE - Campus Iguatu",
+      nomeCompleto: "Instituto Federal de Educação, Ciência e Tecnologia do Ceará - Campus Iguatu",
+      cidade: "Iguatu", estado: "CE",
+      embaixadorNome: "Rogerio Lopes Vieira Cesar",
+      embaixadorContato: "rogerio.cesar@ifce.edu.br",
+      linkInscricao: ""
+    },
+    {
+      logo: "/logos/fgv-rio.png", emoji: "🎓",
+      nome: "FGV Rio",
+      nomeCompleto: "Fundação Getúlio Vargas",
+      cidade: "Rio de Janeiro", estado: "RJ",
+      embaixadorNome: "Lucas Aguiar Pavanelli",
+      embaixadorContato: "lucasapava@gmail.com",
+      linkInscricao: ""
+    },
+    {
+      logo: "/logos/icomp-ufam.png", emoji: "🎓",
+      nome: "IComp - UFAM",
+      nomeCompleto: "Instituto de Computação - Universidade Federal do Amazonas",
+      cidade: "Manaus", estado: "AM",
+      embaixadorNome: "Rosiane FR",
+      embaixadorContato: "rosiane@icomp.ufam.edu.br",
+      linkInscricao: "https://forms.gle/2efup4vZ8V2XXjy3A"
     },
     
     // Adicione mais sedes aqui...
@@ -515,7 +542,7 @@ const sedesData = {
       cidade: "Arequipa", estado: "Perú",
       embaixadorNome: "Julissa Giuliana Villanueva Llerena",
       embaixadorContato: "jgvillanueva@ucsp.edu.pe",
-      linkInscricao: "mailto:jgvillanueva@ucsp.edu.pe"
+      linkInscricao: ""
     },
     {
       logo: "", emoji: "🎓",
@@ -524,7 +551,7 @@ const sedesData = {
       cidade: "Río Cuarto", estado: "Argentina",
       embaixadorNome: "Francisco Bavera",
       embaixadorContato: "pancho@dc.exa.unrc.edu.ar",
-      linkInscricao: "mailto:pancho@dc.exa.unrc.edu.ar"
+      linkInscricao: "https://forms.gle/DM23boqRSzC3xTXc9"
     },
     {
       logo: "", emoji: "🎓",
@@ -533,7 +560,7 @@ const sedesData = {
       cidade: "Tulcán", estado: "Ecuador",
       embaixadorNome: "Geovanny Basantes",
       embaixadorContato: "ggeta13basantes@gmail.com",
-      linkInscricao: "mailto:ggeta13basantes@gmail.com"
+      linkInscricao: ""
     },
     {
       logo: "", emoji: "🎓",
@@ -542,7 +569,7 @@ const sedesData = {
       cidade: "La Plata", estado: "Argentina",
       embaixadorNome: "Matías Miguel Fluxa",
       embaixadorContato: "mati.fluxa@icloud.com",
-      linkInscricao: "mailto:mati.fluxa@icloud.com"
+      linkInscricao: "https://docs.google.com/forms/d/1IgXSz_xNGFeq40VIZMYWihYzh-mllfgs5_C3X5xMRy0/edit?chromeless=1"
     },
     {
       logo: "", emoji: "🎓",
@@ -569,7 +596,7 @@ const sedesData = {
       cidade: "Valdivia", estado: "Chile",
       embaixadorNome: "Benjamín Letelier Lazo",
       embaixadorContato: "vletelier@udec.cl",
-      linkInscricao: "mailto:vletelier@udec.cl"
+      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSdef9jETiUoqXCbDU5yu7FtH7tRyJ7mMwDtJe_vIe0lkEcjxA/viewform?usp=dialog"
     },
     {
       logo: "", emoji: "🎓",
@@ -578,7 +605,7 @@ const sedesData = {
       cidade: "Lima", estado: "Perú",
       embaixadorNome: "Aranthza Lineke Mendez Saavedra",
       embaixadorContato: "mendez.a@pucp.edu.pe",
-      linkInscricao: "mailto:mendez.a@pucp.edu.pe"
+      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSfpAzt4BepZfG3GW1ZgGMeZBJnNBnVcVclrtVwiBTB4F0dfsw/viewform?usp=publish-editor"
     },
     {
       logo: "", emoji: "🎓",
@@ -596,7 +623,7 @@ const sedesData = {
       cidade: "Quito", estado: "Ecuador",
       embaixadorNome: "Michael Javier Yánez Vela",
       embaixadorContato: "michael.yanez@epn.edu.ec",
-      linkInscricao: "mailto:michael.yanez@epn.edu.ec"
+      linkInscricao: ""
     },
     {
       logo: "", emoji: "🎓",
@@ -605,7 +632,16 @@ const sedesData = {
       cidade: "Arequipa", estado: "Perú",
       embaixadorNome: "Juan Manuel Soto Begazo",
       embaixadorContato: "jsotobe@unsa.edu.pe",
-      linkInscricao: "mailto:jsotobe@unsa.edu.pe"
+      linkInscricao: "https://forms.gle/Y4vHUpefSPgAdURW8"
+    },
+    {
+      logo: "/logos/uaz-campus-siglo-xxi.svg", emoji: "🎓",
+      nome: "UAZ - Campus Siglo XXI",
+      nomeCompleto: "Universidad Autónoma de Zacatecas - Campus Siglo XXI, Unidad Académica de Ingeniería Eléctrica",
+      cidade: "Zacatecas", estado: "México",
+      embaixadorNome: "Roberto Solis Robles",
+      embaixadorContato: "rsolis@uaz.edu.mx",
+      linkInscricao: ""
     },
 
     // Adicione mais sedes internacionais aqui...
@@ -622,7 +658,7 @@ const sedeCoordinates = {
   "UFCG": [-7.2139, -35.9075],
   "IFRN - Campus Natal Central": [-5.8116, -35.2035],
   "UFPR - Campus Politécnico, Departamento de Informática": [-25.4506, -49.2309],
-  "IMPA Tech": [-22.9532, -43.1747],
+  "IMPA Tech": [-22.8977507, -43.2034086],
   "UEPB - Campus Patos": [-7.0189, -37.2747],
   "UFC - Campus Quixadá": [-4.9778, -39.0567],
   "Inteli": [-23.5572, -46.7337],
@@ -648,15 +684,18 @@ const sedeCoordinates = {
   "UFRN - Instituto Metrópole Digital": [-5.8320, -35.2053],
   "IFBA - Campus Feira de Santana": [-12.2664, -38.9663],
   "Escola Politécnica de Pernambuco": [-8.0553, -34.9200],
-  "IFSul - Campus Passo Fundo": [-28.2620, -52.4091],
   "ITA": [-23.2108, -45.8755],
-  "ICMC - USP": [-22.0061, -47.8977],
+  "ICMC - USP São Carlos": [-22.0061, -47.8977],
   "UFPI - Departamento de Computação": [-5.0553, -42.7956],
   "UFES - Campus São Mateus": [-18.7161, -39.8589],
   "UFV - Campus Florestal": [-19.8876, -44.4188],
   "IFSul - Câmpus Passo Fundo": [-28.2620, -52.4091],
   "UNIPAMPA - Campus Alegrete": [-29.7891, -55.7683],
   "UEPA - Campus Parauapebas": [-6.0737, -49.9035],
+  "Escola Municipal Hermann Gneiner": [-6.4591, -37.0976],
+  "IFCE - Campus Iguatu": [-6.3587, -39.2986],
+  "FGV Rio": [-22.9430, -43.1822],
+  "IComp - UFAM": [-3.1019, -59.9741],
   "UCN - Sede Coquimbo": [-29.9668, -71.3517],
   "Instituto Balseiro": [-41.1448, -71.3465],
   "UNAM": [19.3322, -99.1860],
@@ -672,7 +711,8 @@ const sedeCoordinates = {
   "PUCP": [-12.0696, -77.0797],
   "Universidad de Chile - FCFM": [-33.4578, -70.6634],
   "EPN": [-0.2102, -78.4881],
-  "UNSA Arequipa": [-16.3989, -71.5369]
+  "UNSA Arequipa": [-16.3989, -71.5369],
+  "UAZ - Campus Siglo XXI": [22.7709, -102.5832]
 };
 
 const sedeLogoDomains = {
@@ -711,15 +751,18 @@ const sedeLogoDomains = {
   "UFRN - Instituto Metrópole Digital": "ufrn.br",
   "IFBA - Campus Feira de Santana": "ifba.edu.br",
   "Escola Politécnica de Pernambuco": "poli.br",
-  "IFSul - Campus Passo Fundo": "ifsul.edu.br",
   "ITA": "ita.br",
-  "ICMC - USP": "icmc.usp.br",
+  "ICMC - USP São Carlos": "icmc.usp.br",
   "UFPI - Departamento de Computação": "ufpi.br",
   "UFES - Campus São Mateus": "ufes.br",
   "UFV - Campus Florestal": "ufv.br",
   "IFSul - Câmpus Passo Fundo": "ifsul.edu.br",
   "UNIPAMPA - Campus Alegrete": "unipampa.edu.br",
   "UEPA - Campus Parauapebas": "uepa.br",
+  "Escola Municipal Hermann Gneiner": "educacao.caico.rn.gov.br",
+  "IFCE - Campus Iguatu": "ifce.edu.br",
+  "FGV Rio": "fgv.br",
+  "IComp - UFAM": "icomp.ufam.edu.br",
   "UCN - Sede Coquimbo": "ucn.cl",
   "Instituto Balseiro": "ib.edu.ar",
   "UNAM": "unam.mx",
@@ -735,14 +778,16 @@ const sedeLogoDomains = {
   "PUCP": "pucp.edu.pe",
   "Universidad de Chile - FCFM": "uchile.cl",
   "EPN": "epn.edu.ec",
-  "UNSA Arequipa": "unsa.edu.pe"
+  "UNSA Arequipa": "unsa.edu.pe",
+  "UAZ - Campus Siglo XXI": "uaz.edu.mx"
 };
 
 let sedesMap = null;
 let sedesMapLayer = null;
 let selectedSedeId = null;
 let sedeFiltersReady = false;
-const sedeFilters = { busca: '', pais: 'all', regiao: 'all' };
+let sedeUrlFocusHandled = false;
+const sedeFilters = { busca: '', pais: 'all', regiao: 'all', comForm: false };
 const sedesMarkers = new Map();
 const brazilRegions = {
   AC: 'Norte',
@@ -772,6 +817,10 @@ function getSedeId(group, index) {
   return `${group}-${index}`;
 }
 
+function getSedeSlug(sede) {
+  return slugifyLogoName(`${sede.nome}-${sede.cidade}-${sede.estado}`);
+}
+
 function escapeHTML(value) {
   return String(value || '').replace(/[&<>"']/g, char => ({
     '&': '&amp;',
@@ -790,7 +839,8 @@ function getAllSedes() {
       group: 'brasil',
       pais: 'Brasil',
       regiao: brazilRegions[String(sede.estado).trim()] || 'Brasil',
-      coords: sedeCoordinates[sede.nome]
+      coords: sedeCoordinates[sede.nome],
+      slug: getSedeSlug(sede)
     })),
     ...sedesData.exterior.map((sede, index) => ({
       ...sede,
@@ -798,13 +848,18 @@ function getAllSedes() {
       group: 'exterior',
       pais: String(sede.estado).trim(),
       regiao: String(sede.estado).trim() === 'México' ? 'América do Norte' : 'América do Sul',
-      coords: sedeCoordinates[sede.nome]
+      coords: sedeCoordinates[sede.nome],
+      slug: getSedeSlug(sede)
     }))
   ];
 }
 
 function getSedeById(id) {
   return getAllSedes().find(sede => sede.id === id);
+}
+
+function getSedeBySlug(slug) {
+  return getAllSedes().find(sede => sede.slug === slug);
 }
 
 function getFilteredSedes() {
@@ -823,7 +878,8 @@ function getFilteredSedes() {
     const matchesBusca = !search || searchable.includes(search);
     const matchesPais = sedeFilters.pais === 'all' || sede.pais === sedeFilters.pais;
     const matchesRegiao = sedeFilters.regiao === 'all' || sede.regiao === sedeFilters.regiao;
-    return matchesBusca && matchesPais && matchesRegiao;
+    const matchesForm = !sedeFilters.comForm || hasSedeForm(sede);
+    return matchesBusca && matchesPais && matchesRegiao && matchesForm;
   });
 }
 
@@ -855,6 +911,7 @@ function populateSedeFilters() {
   const paisSelect = document.getElementById('filter-pais');
   const regiaoSelect = document.getElementById('filter-regiao');
   const buscaInput = document.getElementById('filter-busca');
+  const formInput = document.getElementById('filter-com-form');
   if (!paisSelect || !regiaoSelect) return;
 
   const lang = currentLang;
@@ -880,7 +937,30 @@ function populateSedeFilters() {
   paisSelect.value = sedeFilters.pais;
   regiaoSelect.value = sedeFilters.regiao;
   if (buscaInput) buscaInput.value = sedeFilters.busca;
+  if (formInput) formInput.checked = sedeFilters.comForm;
   sedeFiltersReady = true;
+}
+
+function renderSedeOverview() {
+  const overview = document.getElementById('sedes-overview');
+  if (!overview) return;
+  const sedes = getAllSedes();
+  const brasil = sedes.filter(sede => sede.group === 'brasil').length;
+  const exterior = sedes.length - brasil;
+  const abertas = sedes.filter(hasSedeForm).length;
+
+  const labels = currentLang === 'es'
+    ? { total: 'sedes confirmadas', brasil: 'en Brasil', exterior: 'fuera de Brasil', abertas: 'con inscripción abierta' }
+    : currentLang === 'en'
+      ? { total: 'confirmed sites', brasil: 'in Brazil', exterior: 'outside Brazil', abertas: 'with open registration' }
+      : { total: 'sedes confirmadas', brasil: 'no Brasil', exterior: 'fora do Brasil', abertas: 'com inscrição aberta' };
+
+  overview.innerHTML = `
+    <div><strong>${sedes.length}</strong><span>${labels.total}</span></div>
+    <div><strong>${brasil}</strong><span>${labels.brasil}</span></div>
+    <div><strong>${exterior}</strong><span>${labels.exterior}</span></div>
+    <div><strong>${abertas}</strong><span>${labels.abertas}</span></div>
+  `;
 }
 
 function renderSedeFilterCount(filteredSedes) {
@@ -900,9 +980,11 @@ function applySedeFilters() {
   const paisSelect = document.getElementById('filter-pais');
   const regiaoSelect = document.getElementById('filter-regiao');
   const buscaInput = document.getElementById('filter-busca');
+  const formInput = document.getElementById('filter-com-form');
   if (buscaInput) sedeFilters.busca = buscaInput.value;
   if (paisSelect) sedeFilters.pais = paisSelect.value;
   if (regiaoSelect) sedeFilters.regiao = regiaoSelect.value;
+  if (formInput) sedeFilters.comForm = formInput.checked;
   selectedSedeId = null;
   renderSedes();
 }
@@ -911,12 +993,31 @@ function resetSedeFilters() {
   sedeFilters.busca = '';
   sedeFilters.pais = 'all';
   sedeFilters.regiao = 'all';
+  sedeFilters.comForm = false;
   selectedSedeId = null;
   renderSedes();
 }
 
 function hasSedeForm(sede) {
-  return !String(sede.linkInscricao || '').toLowerCase().startsWith('mailto:');
+  return /^https?:\/\//i.test(String(sede.linkInscricao || '').trim());
+}
+
+function getSedeStatusMeta(sede) {
+  const open = hasSedeForm(sede);
+  if (currentLang === 'es') return open
+    ? { label: 'Inscripción abierta', className: 'open' }
+    : { label: 'Próximamente', className: 'soon' };
+  if (currentLang === 'en') return open
+    ? { label: 'Registration open', className: 'open' }
+    : { label: 'Coming soon', className: 'soon' };
+  return open
+    ? { label: 'Inscrição aberta', className: 'open' }
+    : { label: 'Em breve', className: 'soon' };
+}
+
+function getSedeStatusBadge(sede) {
+  const status = getSedeStatusMeta(sede);
+  return `<span class="sede-status-badge ${status.className}">${status.label}</span>`;
 }
 
 function getSedeSignupButton(sede, label, className = 'btn-sede') {
@@ -924,6 +1025,59 @@ function getSedeSignupButton(sede, label, className = 'btn-sede') {
     return `<a href="${escapeHTML(sede.linkInscricao)}" target="_blank" rel="noopener" class="${className}">${label}</a>`;
   }
   return `<button type="button" class="${className}" onclick="openSedeFormModal('${escapeHTML(sede.id)}')">${label}</button>`;
+}
+
+function getSedeShareUrl(sede) {
+  const url = new URL(window.location.href);
+  url.hash = '';
+  url.searchParams.set('sede', sede.slug);
+  return url.toString();
+}
+
+function copyTextToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  const textArea = document.createElement('textarea');
+  textArea.value = text;
+  textArea.setAttribute('readonly', '');
+  textArea.style.position = 'fixed';
+  textArea.style.opacity = '0';
+  document.body.appendChild(textArea);
+  textArea.select();
+  document.execCommand('copy');
+  textArea.remove();
+  return Promise.resolve();
+}
+
+function getCopyFeedback(type) {
+  if (currentLang === 'es') return type === 'share' ? 'Enlace copiado' : 'Contacto copiado';
+  if (currentLang === 'en') return type === 'share' ? 'Link copied' : 'Contact copied';
+  return type === 'share' ? 'Link copiado' : 'Contato copiado';
+}
+
+function copySedeContact(sedeId, event) {
+  if (event) event.stopPropagation();
+  const sede = getSedeById(sedeId);
+  if (!sede) return;
+  copyTextToClipboard(sede.embaixadorContato).then(() => showSedeActionFeedback(sedeId, `${getCopyFeedback('contact')}: ${sede.embaixadorContato}`));
+}
+
+function copySedeShareLink(sedeId, event) {
+  if (event) event.stopPropagation();
+  const sede = getSedeById(sedeId);
+  if (!sede) return;
+  const shareUrl = getSedeShareUrl(sede);
+  copyTextToClipboard(shareUrl).then(() => showSedeActionFeedback(sedeId, getCopyFeedback('share')));
+}
+
+function showSedeActionFeedback(sedeId, message) {
+  document.querySelectorAll(`[data-sede-feedback="${CSS.escape(sedeId)}"]`).forEach(el => {
+    el.textContent = message;
+    el.classList.add('show');
+    window.clearTimeout(el._feedbackTimer);
+    el._feedbackTimer = window.setTimeout(() => el.classList.remove('show'), 1800);
+  });
 }
 
 function openSedeFormModal(sedeId) {
@@ -951,6 +1105,7 @@ function getSedePopup(sede, lang) {
   return `
     <div class="sede-popup">
       <strong>${escapeHTML(sede.nome)}</strong>
+      ${getSedeStatusBadge(sede)}
       <div>${escapeHTML(sede.cidade)}, ${escapeHTML(sede.estado)}</div>
       <div>${escapeHTML(sede.nomeCompleto)}</div>
       ${getSedeSignupButton(sede, btnLabel, '')}
@@ -959,7 +1114,7 @@ function getSedePopup(sede, lang) {
 
 function getSedeLogoUrls(sede) {
   const domain = sedeLogoDomains[sede.nome];
-  const localLogo = `logos/${slugifyLogoName(sede.nome)}.png`;
+  const localLogo = `/logos/${slugifyLogoName(sede.nome)}.png`;
   if (!domain) return [localLogo];
 
   const encodedDomain = encodeURIComponent(domain);
@@ -988,6 +1143,32 @@ function getSedeLogoHtml(sede) {
   return `<img src="${escapeHTML(logoUrls[0])}" data-fallback-srcs="${fallbackUrls}" alt="Logo ${escapeHTML(sede.nome)}" loading="lazy" decoding="async" onload="if(this.naturalWidth && this.naturalWidth < 96){this.classList.add('is-low-res-logo');}" onerror="const srcs=this.dataset.fallbackSrcs?this.dataset.fallbackSrcs.split('|').filter(Boolean):[];if(srcs.length){this.src=srcs.shift();this.dataset.fallbackSrcs=srcs.join('|');}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'sede-logo-placeholder',textContent:'${sede.emoji}'}));}">`;
 }
 
+function highlightSedeMatch(value) {
+  const rawValue = String(value || '');
+  const search = normalizeSearch(sedeFilters.busca);
+  if (!search) return escapeHTML(rawValue);
+
+  const normalizedChars = [];
+  for (let i = 0; i < rawValue.length; i += 1) {
+    const normalized = normalizeSearch(rawValue[i]);
+    for (let j = 0; j < normalized.length; j += 1) {
+      normalizedChars.push({ char: normalized[j], index: i });
+    }
+  }
+  const normalizedValue = normalizedChars.map(item => item.char).join('');
+  const start = normalizedValue.indexOf(search);
+  if (start < 0) return escapeHTML(rawValue);
+
+  const end = start + search.length - 1;
+  const originalStart = normalizedChars[start].index;
+  const originalEnd = normalizedChars[end].index + 1;
+  return [
+    escapeHTML(rawValue.slice(0, originalStart)),
+    `<mark>${escapeHTML(rawValue.slice(originalStart, originalEnd))}</mark>`,
+    escapeHTML(rawValue.slice(originalEnd))
+  ].join('');
+}
+
 function renderSedeMapDetails(sede) {
   const details = document.getElementById('sede-map-details');
   if (!details || !sede) return;
@@ -1001,6 +1182,7 @@ function renderSedeMapDetails(sede) {
 
   details.innerHTML = `
     <div class="sedes-map-eyebrow">${groupLabel}</div>
+    ${getSedeStatusBadge(sede)}
     <h3 class="sedes-map-title">${escapeHTML(sede.nome)}</h3>
     <p class="sedes-map-text">
       <strong>${escapeHTML(sede.cidade)}, ${escapeHTML(sede.estado)}</strong><br>
@@ -1008,8 +1190,12 @@ function renderSedeMapDetails(sede) {
     </p>
     <div class="sedes-map-contact">
       <strong>${localLabel}: ${escapeHTML(sede.embaixadorNome)}</strong>
-      <a href="mailto:${escapeHTML(sede.embaixadorContato)}">${escapeHTML(sede.embaixadorContato)}</a>
+      <button type="button" class="btn-copy-contact" onclick="copySedeContact('${escapeHTML(sede.id)}', event)">${lang === 'es' ? 'Copiar contacto' : lang === 'en' ? 'Copy contact' : 'Copiar contato'}</button>
     </div>
+    <div class="sede-actions-row">
+      <button type="button" class="btn-sede-secondary" onclick="copySedeShareLink('${escapeHTML(sede.id)}', event)">${lang === 'es' ? 'Copiar enlace de la sede' : lang === 'en' ? 'Copy site link' : 'Copiar link da sede'}</button>
+    </div>
+    <span class="sede-action-feedback" data-sede-feedback="${escapeHTML(sede.id)}"></span>
     ${getSedeSignupButton(sede, btnLabel)}
   `;
 }
@@ -1103,18 +1289,25 @@ function renderSedeCard(sede, lang) {
   const t = translations[lang];
   const localLabel = lang === 'es' ? 'Embajadora(o)' : lang === 'en' ? 'Ambassador' : 'Embaixadora(o)';
   const btnLabel = lang === 'es' ? 'Inscribirse en esta sede' : lang === 'en' ? 'Register at this site' : 'Inscrever nesta sede';
+  const copyLabel = lang === 'es' ? 'Copiar contacto' : lang === 'en' ? 'Copy contact' : 'Copiar contato';
+  const shareLabel = lang === 'es' ? 'Compartir sede' : lang === 'en' ? 'Share site' : 'Compartilhar sede';
   const logoHtml = getSedeLogoHtml(sede);
 
   return `
     <div class="sede-card" data-sede-id="${sede.id}" role="button" tabindex="0" aria-label="Ver ${escapeHTML(sede.nome)} no mapa">
+      ${getSedeStatusBadge(sede)}
       <div class="sede-logo-wrap">${logoHtml}</div>
-      <div class="sede-nome">${sede.nome}</div>
-      <div style="font-size:0.8rem;color:var(--cinza-medio);margin-top:-6px;">${sede.nomeCompleto}</div>
-      <div class="sede-local">📍 ${sede.cidade}, ${sede.estado}</div>
+      <div class="sede-nome">${highlightSedeMatch(sede.nome)}</div>
+      <div class="sede-instituicao">${highlightSedeMatch(sede.nomeCompleto)}</div>
+      <div class="sede-local">📍 ${highlightSedeMatch(sede.cidade)}, ${highlightSedeMatch(sede.estado)}</div>
       <div class="sede-embaixador">
-        <strong>${localLabel}: ${sede.embaixadorNome}</strong>
-        <a href="mailto:${sede.embaixadorContato}">${sede.embaixadorContato}</a>
+        <strong>${localLabel}: ${highlightSedeMatch(sede.embaixadorNome)}</strong>
+        <button type="button" class="btn-copy-contact" onclick="copySedeContact('${escapeHTML(sede.id)}', event)">${copyLabel}</button>
       </div>
+      <div class="sede-actions-row">
+        <button type="button" class="btn-sede-secondary" onclick="copySedeShareLink('${escapeHTML(sede.id)}', event)">${shareLabel}</button>
+      </div>
+      <span class="sede-action-feedback" data-sede-feedback="${escapeHTML(sede.id)}"></span>
       ${getSedeSignupButton(sede, btnLabel)}
     </div>`;
 }
@@ -1131,6 +1324,7 @@ function renderSedes() {
   const gridBR = document.getElementById('grid-brasil');
   const gridEX = document.getElementById('grid-exterior');
   populateSedeFilters();
+  renderSedeOverview();
   const filteredSedes = getFilteredSedes();
   const filteredBR = filteredSedes.filter(sede => sede.group === 'brasil');
   const filteredEX = filteredSedes.filter(sede => sede.group === 'exterior');
@@ -1165,7 +1359,7 @@ function renderSedes() {
 
   document.querySelectorAll('.sede-card[data-sede-id]').forEach(card => {
     card.addEventListener('click', event => {
-      if (event.target.closest('a')) return;
+      if (event.target.closest('a, button')) return;
       focusSedeOnMap(card.dataset.sedeId);
     });
     card.addEventListener('keydown', event => {
@@ -1177,6 +1371,19 @@ function renderSedes() {
   });
 
   initSedesMap();
+  focusSedeFromUrl();
+}
+
+function focusSedeFromUrl() {
+  if (sedeUrlFocusHandled) return;
+  const params = new URLSearchParams(window.location.search);
+  const sedeSlug = params.get('sede');
+  if (!sedeSlug) return;
+  const sede = getSedeBySlug(sedeSlug);
+  if (!sede) return;
+  sedeUrlFocusHandled = true;
+  selectedSedeId = sede.id;
+  setTimeout(() => focusSedeOnMap(sede.id), 120);
 }
 
 function renderPlacar() {
@@ -1293,7 +1500,6 @@ const translations = {
     sedes_tag: "SEDES LOCAIS 2026",
     sedes_titulo: "Realize a 1ª fase perto de você!",
     sedes_desc: "Diversas universidades em toda a América Latina serão sedes oficiais da primeira fase da MFP 2026. Encontre a mais próxima de você!",
-    sedes_atencao: "<strong>Atenção, competidoras!</strong> É obrigatório realizar a inscrição em dois lugares: <a href=\"#\" class=\"inline-link\" onclick=\"showSection('home'); scrollToSection('inscricao')\">na prova da MFP</a> e na sede local escolhida.",
     sedes_banner_titulo: "🚨 As inscrições nas sedes locais já estão abertas!",
     sedes_banner_desc: "<span class=\"banner-line\">Quer participar presencialmente da 1ª fase? Então escolha a sede mais próxima de você e faça sua inscrição diretamente pelo link da instituição.</span><span class=\"banner-line banner-warning\">⚠️ Atenção: essa inscrição não substitui a da prova da MFP — você precisa garantir as duas!</span><span class=\"banner-line banner-closing\">Não deixe para depois e garanta sua participação agora mesmo!</span>",
     sedes_banner_btn: "Ver sedes e links",
@@ -1307,7 +1513,14 @@ const translations = {
     sedes_filtro_busca_placeholder: "Nome, cidade, instituição ou embaixadora(o)",
     sedes_filtro_pais: "País",
     sedes_filtro_regiao: "Região",
+    sedes_filtro_com_form: "Somente com inscrição aberta",
     sedes_filtro_limpar: "Limpar filtros",
+    sedes_guia_1_titulo: "Inscreva-se na prova da MFP",
+    sedes_guia_1_desc: "A inscrição geral da MFP é obrigatória para todas as participantes.",
+    sedes_guia_2_titulo: "Escolha uma sede local",
+    sedes_guia_2_desc: "Use os filtros para encontrar a instituição mais próxima de você.",
+    sedes_guia_3_titulo: "Faça a inscrição da sede",
+    sedes_guia_3_desc: "Quando houver formulário aberto, preencha também o link da instituição.",
     sede_modal_titulo: "Essa sede ainda não tem formulário de inscrição!",
     sede_modal_desc: "Em breve o link será divulgado. Enquanto isso, acompanhe as atualizações da MFP.",
     sede_modal_btn: "Entendi",
@@ -1387,7 +1600,6 @@ const translations = {
     sedes_tag: "SEDES LOCALES 2026",
     sedes_titulo: "¡Realiza la 1ª fase cerca de ti!",
     sedes_desc: "Diversas universidades de toda América Latina serán sedes oficiales de la primera fase de la MFP 2026. ¡Encuentra la más cercana a ti!",
-    sedes_atencao: "<strong>¡Atención, competidoras!</strong> Es necesario inscribirse en ambos sitios: <a href=\"#\" class=\"inline-link\" onclick=\"showSection('home'); scrollToSection('inscricao')\">en la prueba de la MFP</a> y también en la sede local elegida.",
     sedes_banner_titulo: "🚨 ¡Las inscripciones en sedes locales ya están abiertas!",
     sedes_banner_desc: "<span class=\"banner-line\">¿Quieres participar presencialmente en la 1ª fase? Entonces elige la sede más cercana y realiza tu inscripción directamente en el enlace de la institución.</span><span class=\"banner-line banner-warning\">⚠️ Atención: esta inscripción no sustituye la de la prueba de la MFP; ¡debes garantizar ambas!</span><span class=\"banner-line banner-closing\">¡No lo dejes para después y asegura tu participación ahora mismo!</span>",
     sedes_banner_btn: "Ver sedes y enlaces",
@@ -1401,7 +1613,14 @@ const translations = {
     sedes_filtro_busca_placeholder: "Nombre, ciudad, institución o embajadora(o)",
     sedes_filtro_pais: "País",
     sedes_filtro_regiao: "Región",
+    sedes_filtro_com_form: "Solo con inscripción abierta",
     sedes_filtro_limpar: "Limpiar filtros",
+    sedes_guia_1_titulo: "Inscríbete en la prueba de la MFP",
+    sedes_guia_1_desc: "La inscripción general de la MFP es obligatoria para todas las participantes.",
+    sedes_guia_2_titulo: "Elige una sede local",
+    sedes_guia_2_desc: "Usa los filtros para encontrar la institución más cercana a ti.",
+    sedes_guia_3_titulo: "Inscríbete en la sede",
+    sedes_guia_3_desc: "Cuando haya formulario abierto, completa también el enlace de la institución.",
     sede_modal_titulo: "¡Esta sede aún no tiene formulario de inscripción!",
     sede_modal_desc: "Pronto se publicará el enlace. Mientras tanto, sigue las actualizaciones de la MFP.",
     sede_modal_btn: "Entendido",
@@ -1478,7 +1697,6 @@ const translations = {
     sedes_tag: "LOCAL SITES 2026",
     sedes_titulo: "Take the 1st phase near you!",
     sedes_desc: "Several universities across Latin America will be official sites for the first phase of MFP 2026. Find the closest one to you!",
-    sedes_atencao: "<strong>Attention, competitors!</strong> You must register in two places: <a href=\"#\" class=\"inline-link\" onclick=\"showSection('home'); scrollToSection('inscricao')\">for the MFP contest</a> and at your chosen local site.",
     sedes_banner_titulo: "🚨 Local site registrations are now open!",
     sedes_banner_desc: "<span class=\"banner-line\">Want to participate in the 1st phase in person? Choose the nearest site and register directly through the institution's link.</span><span class=\"banner-line banner-warning\">⚠️ Attention: this registration does not replace the MFP contest registration — you need to complete both!</span><span class=\"banner-line banner-closing\">Do not leave it for later. Secure your participation now!</span>",
     sedes_banner_btn: "See sites and links",
@@ -1492,7 +1710,14 @@ const translations = {
     sedes_filtro_busca_placeholder: "Name, city, institution or ambassador",
     sedes_filtro_pais: "Country",
     sedes_filtro_regiao: "Region",
+    sedes_filtro_com_form: "Only open registrations",
     sedes_filtro_limpar: "Clear filters",
+    sedes_guia_1_titulo: "Register for the MFP contest",
+    sedes_guia_1_desc: "The main MFP registration is required for every participant.",
+    sedes_guia_2_titulo: "Choose a local site",
+    sedes_guia_2_desc: "Use the filters to find the closest institution to you.",
+    sedes_guia_3_titulo: "Register at the site",
+    sedes_guia_3_desc: "When a form is available, also complete the institution's registration link.",
     sede_modal_titulo: "This site does not have a registration form yet!",
     sede_modal_desc: "The link will be published soon. Meanwhile, follow MFP updates.",
     sede_modal_btn: "Got it",
@@ -1573,6 +1798,9 @@ window.addEventListener('DOMContentLoaded', () => {
   
   // Chama a função que você criou para aplicar a tradução e os links
   setLang(savedLang);
+  if (new URLSearchParams(window.location.search).has('sede')) {
+    showSection('sedes');
+  }
   initCursorGlow();
   const sedeModal = document.getElementById('sede-form-modal');
   if (sedeModal) {

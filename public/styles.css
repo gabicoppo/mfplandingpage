@@ -1048,9 +1048,30 @@ nav { display: none; }
     /* ───------------------- SEDES LOCAIS ─-----─--------------─ */
 #sedes-section {
   padding: 5rem 2rem;
-  background: linear-gradient(180deg, #fdf4ff 0%, var(--branco) 100%);
+  background:
+    radial-gradient(circle at 14% 8%, rgba(255,255,255,0.16), transparent 28%),
+    radial-gradient(circle at 86% 18%, rgba(242,102,139,0.24), transparent 30%),
+    radial-gradient(circle at 48% 0%, rgba(219,170,234,0.20), transparent 34%),
+    linear-gradient(180deg, rgba(255,255,255,0) 0 560px, #fbf4ff 560px, var(--branco) 100%),
+    linear-gradient(135deg, var(--roxo) 0%, #6b00a8 44%, var(--rosa) 100%);
+  overflow: hidden;
 }
 .sedes-wrapper { max-width: 1100px; margin: 0 auto; }
+
+#sedes-section .section-header { margin-bottom: 1.5rem; }
+#sedes-section .section-tag {
+  background: rgba(255,255,255,0.18);
+  color: white;
+}
+#sedes-section .section-title { color: white; }
+#sedes-section .section-desc {
+  color: rgba(255,255,255,0.9);
+  text-shadow: 0 1px 18px rgba(43,0,86,0.35);
+}
+#sedes-section .inline-link {
+  color: white;
+  border-bottom-color: rgba(255,255,255,0.8);
+}
 
 .sedes-inscricao-banner {
   display: grid;
@@ -1149,14 +1170,15 @@ nav { display: none; }
 
 .sedes-filters {
   display: grid;
-  grid-template-columns: minmax(240px, 1.25fr) repeat(2, minmax(180px, 1fr)) auto;
+  grid-template-columns: minmax(240px, 1.2fr) repeat(2, minmax(160px, 1fr)) minmax(190px, auto) auto;
   gap: 0.85rem;
   align-items: end;
   background: white;
   border: 2px solid var(--rosa-claro);
   border-radius: var(--radius-sm);
   padding: 1rem;
-  margin: 2.5rem 0 1.25rem;
+  margin: 3rem 0 1.25rem;
+  box-shadow: 0 16px 40px rgba(148,5,173,0.10);
 }
 
 .sedes-filter-field {
@@ -1353,6 +1375,109 @@ nav { display: none; }
   border-radius: 2px;
 }
 
+.sedes-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+.sedes-overview div {
+  position: relative;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  transition: var(--transition);
+}
+.sedes-overview div:hover {
+  background: rgba(255,255,255,0.18);
+  border-color: white;
+  transform: translateY(-6px);
+}
+.sedes-overview strong {
+  display: block;
+  color: white;
+  font-family: var(--font-titulo);
+  font-size: 1.45rem;
+  line-height: 1;
+}
+.sedes-overview span {
+  display: block;
+  color: rgba(255,255,255,0.78);
+  font-size: 0.78rem;
+  margin-top: 0.35rem;
+}
+
+.sedes-guide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.sedes-guide-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.75rem;
+  align-items: start;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: var(--radius);
+  padding: 1rem;
+  transition: var(--transition);
+}
+.sedes-guide-step:hover {
+  background: rgba(255,255,255,0.18);
+  border-color: white;
+  transform: translateY(-6px);
+}
+.sedes-guide-number {
+  grid-row: span 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: white;
+  color: var(--roxo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-titulo);
+}
+.sedes-guide-step strong {
+  color: white;
+  font-family: var(--font-titulo);
+  font-size: 0.95rem;
+}
+.sedes-guide-step p {
+  color: rgba(255,255,255,0.76);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.sedes-filter-toggle {
+  align-self: end;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--cinza-escuro);
+  font-family: var(--font-titulo);
+  font-size: 0.82rem;
+  cursor: pointer;
+  user-select: none;
+}
+.sedes-filter-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--roxo);
+}
+
 .sedes-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -1360,9 +1485,15 @@ nav { display: none; }
 }
 
 .sede-card {
-  background: white;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.90), rgba(255,255,255,0.62)),
+    radial-gradient(circle at 10% 0%, rgba(255,255,255,0.92), transparent 32%),
+    radial-gradient(circle at 100% 100%, rgba(219,170,234,0.38), transparent 38%),
+    radial-gradient(circle at 8% 100%, rgba(255,218,228,0.42), transparent 34%);
+  backdrop-filter: blur(20px) saturate(1.35);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
   border-radius: var(--radius);
-  border: 2px solid var(--rosa-claro);
+  border: 1px solid rgba(255,255,255,0.72);
   padding: 1.75rem 1.5rem;
   display: flex;
   flex-direction: column;
@@ -1372,27 +1503,76 @@ nav { display: none; }
   transition: var(--transition);
   position: relative;
   overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.82),
+    inset 0 -22px 48px rgba(148,5,173,0.06),
+    0 18px 46px rgba(148,5,173,0.12);
 }
 .sede-card::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--roxo), var(--rosa));
-  opacity: 0;
+  inset: 0;
+  background:
+    linear-gradient(120deg, rgba(255,255,255,0.70), rgba(255,255,255,0) 32%),
+    radial-gradient(circle at 20% 12%, rgba(255,255,255,0.92), transparent 18%),
+    linear-gradient(90deg, rgba(148,5,173,0.10), rgba(242,102,139,0.08));
+  opacity: 0.7;
+  pointer-events: none;
   transition: var(--transition);
 }
+.sede-card::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(var(--radius) - 1px);
+  border: 1px solid rgba(255,255,255,0.48);
+  pointer-events: none;
+}
 .sede-card:hover {
-  border-color: var(--lilas);
+  border-color: rgba(255,255,255,0.92);
   transform: translateY(-6px);
-  box-shadow: 0 16px 40px rgba(148,5,173,0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.92),
+    inset 0 -28px 58px rgba(148,5,173,0.08),
+    0 24px 60px rgba(148,5,173,0.20);
 }
 .sede-card[data-sede-id] { cursor: pointer; }
 .sede-card.is-selected {
-  border-color: var(--roxo);
-  box-shadow: 0 16px 40px rgba(148,5,173,0.16);
+  border-color: rgba(148,5,173,0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.92),
+    0 0 0 3px rgba(148,5,173,0.10),
+    0 24px 60px rgba(148,5,173,0.20);
 }
-.sede-card:hover::before { opacity: 1; }
+.sede-card:hover::before { opacity: 0.95; }
+
+.sede-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.sede-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  border-radius: 999px;
+  padding: 0.32rem 0.7rem;
+  font-family: var(--font-titulo);
+  font-size: 0.72rem;
+  line-height: 1;
+  border: 1px solid transparent;
+}
+.sede-status-badge.open {
+  background: rgba(18, 148, 84, 0.10);
+  border-color: rgba(18, 148, 84, 0.24);
+  color: #10784a;
+}
+.sede-status-badge.soon {
+  background: rgba(148, 5, 173, 0.08);
+  border-color: rgba(148, 5, 173, 0.18);
+  color: var(--roxo);
+}
 
 .sede-logo-wrap {
   width: 88px;
@@ -1428,6 +1608,17 @@ nav { display: none; }
   font-size: 1.05rem;
   line-height: 1.3;
 }
+.sede-instituicao {
+  font-size: 0.8rem;
+  color: var(--cinza-medio);
+  margin-top: -6px;
+}
+.sede-card mark {
+  background: var(--amarelo);
+  color: var(--cinza-escuro);
+  border-radius: 4px;
+  padding: 0 2px;
+}
 .sede-local {
   font-size: 0.85rem;
   color: var(--cinza-medio);
@@ -1456,6 +1647,45 @@ nav { display: none; }
   transition: var(--transition);
 }
 .sede-embaixador a:hover { color: var(--rosa); }
+.btn-copy-contact,
+.btn-sede-secondary {
+  border: 1px solid var(--lilas);
+  background: white;
+  color: var(--roxo);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--font-titulo);
+  font-size: 0.72rem;
+  padding: 0.42rem 0.72rem;
+  transition: var(--transition);
+}
+.btn-copy-contact {
+  margin-top: 0.45rem;
+}
+.btn-copy-contact:hover,
+.btn-sede-secondary:hover {
+  border-color: var(--roxo);
+  background: var(--rosa-claro);
+}
+.sede-actions-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
+}
+.sede-action-feedback {
+  min-height: 1rem;
+  color: var(--roxo);
+  font-family: var(--font-titulo);
+  font-size: 0.72rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  word-break: break-all;
+}
+.sede-action-feedback.show {
+  opacity: 1;
+}
 
 .btn-sede {
   display: inline-block;
@@ -1558,6 +1788,15 @@ nav { display: none; }
 }
 
 @media (max-width: 768px) {
+  #sedes-section {
+    background:
+      radial-gradient(circle at 14% 8%, rgba(255,255,255,0.16), transparent 28%),
+      radial-gradient(circle at 86% 18%, rgba(242,102,139,0.24), transparent 30%),
+      radial-gradient(circle at 48% 0%, rgba(219,170,234,0.20), transparent 34%),
+      linear-gradient(180deg, rgba(255,255,255,0) 0 830px, #fbf4ff 830px, var(--branco) 100%),
+      linear-gradient(135deg, var(--roxo) 0%, #6b00a8 44%, var(--rosa) 100%);
+  }
+
   .sedes-inscricao-banner {
     grid-template-columns: 1fr;
     padding: 1.2rem;
@@ -1570,6 +1809,11 @@ nav { display: none; }
   .btn-sedes-banner {
     width: 100%;
     white-space: normal;
+  }
+
+  .sedes-overview,
+  .sedes-guide {
+    grid-template-columns: 1fr;
   }
 
   .sedes-filters {
