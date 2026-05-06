@@ -492,16 +492,7 @@
     "source": "https://www.google.com/s2/favicons?domain=uchile.cl&sz=256"
   },
   {
-    "nome": "EPN - Grace Cabrera",
-    "domain": "epn.edu.ec",
-    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
-    "filename": "epn-grace-cabrera.png",
-    "ok": true,
-    "bytes": 13538,
-    "source": "https://www.google.com/s2/favicons?domain=epn.edu.ec&sz=256"
-  },
-  {
-    "nome": "EPN - Michael Yánez",
+    "nome": "EPN",
     "domain": "epn.edu.ec",
     "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
     "filename": "epn-michael-yanez.png",
