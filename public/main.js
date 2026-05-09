@@ -286,7 +286,7 @@ const sedesData = {
       cidade: "Crateús", estado: "CE",
       embaixadorNome: "Rennan Ferreira Dantas",
       embaixadorContato: "rennan@crateus.ufc.br",
-      linkInscricao: ""
+      linkInscricao: "https://forms.gle/Q4QeP3dqArzSTpmUA"
     },
     {
       logo: "", emoji: "🎓",
@@ -314,15 +314,6 @@ const sedesData = {
       embaixadorNome: "Mai Ly Vanessa Almeida Saucedo Faro",
       embaixadorContato: "maily@dcomp.ufs.br",
       linkInscricao: "http://bit.ly/4cBRe5y"
-    },
-    {
-      logo: "", emoji: "🎓",
-      nome: "IFSP - Campus Bragança Paulista",
-      nomeCompleto: "Instituto Federal de São Paulo - Bragança Paulista",
-      cidade: "Bragança Paulista", estado: "SP",
-      embaixadorNome: "Ana Paula Martins de Araujo",
-      embaixadorContato: "martins.ana@ifsp.edu.br",
-      linkInscricao: ""
     },
     {
       logo: "", emoji: "🎓",
@@ -416,15 +407,6 @@ const sedesData = {
     },
     {
       logo: "", emoji: "🎓",
-      nome: "UFV - Campus Florestal",
-      nomeCompleto: "Universidade Federal de Viçosa - Campus Florestal",
-      cidade: "Florestal", estado: "MG",
-      embaixadorNome: "Letícia Cristina Almeida da Silva",
-      embaixadorContato: "leticia.c.silva@ufv.br",
-      linkInscricao: ""
-    },
-    {
-      logo: "", emoji: "🎓",
       nome: "IFSul - Câmpus Passo Fundo",
       nomeCompleto: "Instituto Federal Sul-rio-grandense - Câmpus Passo Fundo",
       cidade: "Passo Fundo", estado: "RS",
@@ -502,7 +484,7 @@ const sedesData = {
     {
       logo: "", emoji: "🎓",
       nome: "Instituto Balseiro",
-      nomeCompleto: "",
+      nomeCompleto: "Instituto Balseiro",
       cidade: "Bariloche", estado: "Argentina",
       embaixadorNome: "Michel Romero",
       embaixadorContato: "michel.romero@ib.edu.ar",
@@ -542,7 +524,7 @@ const sedesData = {
       cidade: "Arequipa", estado: "Perú",
       embaixadorNome: "Julissa Giuliana Villanueva Llerena",
       embaixadorContato: "jgvillanueva@ucsp.edu.pe",
-      linkInscricao: ""
+      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLScVGFJlyPFs8LoHvy1hFL5NARjoYVldZPQMQKLwHlBqvCISOw/viewform"
     },
     {
       logo: "", emoji: "🎓",
@@ -623,7 +605,7 @@ const sedesData = {
       cidade: "Quito", estado: "Ecuador",
       embaixadorNome: "Michael Javier Yánez Vela",
       embaixadorContato: "michael.yanez@epn.edu.ec",
-      linkInscricao: ""
+      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSdHKLCJNhbzl8wdmkBJRsJkDMwXx4gSVtJS6dOPLRlk4mKHhg/viewform?usp=dialog"
     },
     {
       logo: "", emoji: "🎓",
@@ -641,6 +623,34 @@ const sedesData = {
       cidade: "Zacatecas", estado: "México",
       embaixadorNome: "Roberto Solis Robles",
       embaixadorContato: "rsolis@uaz.edu.mx",
+      linkInscricao: "https://forms.gle/pgbhTh16f3wCCMjq7"
+    },
+    {
+      logo: "", emoji: "🎓",
+      nome: "UNC - FaMAF",
+      nomeCompleto: "Facultad de Matemática, Astronomía, Física y Computación",
+      cidade: "Córdoba", estado: "Argentina",
+      embaixadorNome: "Miguel Pagano",
+      embaixadorContato: "miguel.pagano@unc.edu.ar",
+      linkInscricao: ""
+    },
+    {
+      logo: "", emoji: "🎓",
+      nome: "UMSS - Departamento de Informática y Sistemas",
+      nomeCompleto: "Universidad Mayor de San Simón - Departamento de Informática y Sistemas",
+      cidade: "Cochabamba", estado: "Bolivia",
+      embaixadorNome: "Fabiola Vanessa Aliaga Salvatierra",
+      embaixadorContato: "fabita.aliaga@gmail.com",
+      logoBackground: "#151515",
+      linkInscricao: ""
+    },
+    {
+      logo: "", emoji: "🎓",
+      nome: "UATF",
+      nomeCompleto: "Universidad Autónoma Tomás Frías",
+      cidade: "Potosí", estado: "Bolivia",
+      embaixadorNome: "Olimpiada Femenina Boliviana de Informática",
+      embaixadorContato: "fabita.aliaga@gmail.com",
       linkInscricao: ""
     },
 
@@ -677,9 +687,8 @@ const sedeCoordinates = {
   "UFMS - Cidade Universitária": [-20.5037, -54.6138],
   "IFPI - Campus Parnaíba": [-2.9327, -41.7548],
   "UFS - DCOMP": [-10.9230, -37.1038],
-  "IFSP - Campus Bragança Paulista": [-22.9527, -46.5419],
   "UNOESC - Joaçaba Campus II": [-27.1726, -51.5042],
-  "UNIRIO": [-22.9542, -43.1749],
+  "UNIRIO": [-22.9550, -43.1688],
   "UFC - Campus Russas": [-4.9405, -37.9765],
   "UFRN - Instituto Metrópole Digital": [-5.8320, -35.2053],
   "IFBA - Campus Feira de Santana": [-12.2664, -38.9663],
@@ -688,7 +697,6 @@ const sedeCoordinates = {
   "ICMC - USP São Carlos": [-22.0061, -47.8977],
   "UFPI - Departamento de Computação": [-5.0553, -42.7956],
   "UFES - Campus São Mateus": [-18.7161, -39.8589],
-  "UFV - Campus Florestal": [-19.8876, -44.4188],
   "IFSul - Câmpus Passo Fundo": [-28.2620, -52.4091],
   "UNIPAMPA - Campus Alegrete": [-29.7891, -55.7683],
   "UEPA - Campus Parauapebas": [-6.0737, -49.9035],
@@ -712,7 +720,10 @@ const sedeCoordinates = {
   "Universidad de Chile - FCFM": [-33.4578, -70.6634],
   "EPN": [-0.2102, -78.4881],
   "UNSA Arequipa": [-16.3989, -71.5369],
-  "UAZ - Campus Siglo XXI": [22.7709, -102.5832]
+  "UAZ - Campus Siglo XXI": [22.7709, -102.5832],
+  "UNC - FaMAF": [-31.4422, -64.1932],
+  "UMSS - Departamento de Informática y Sistemas": [-17.3935, -66.1456],
+  "UATF": [-19.5887, -65.7531]
 };
 
 const sedeLogoDomains = {
@@ -744,7 +755,6 @@ const sedeLogoDomains = {
   "UFMS - Cidade Universitária": "ufms.br",
   "IFPI - Campus Parnaíba": "ifpi.edu.br",
   "UFS - DCOMP": "ufs.br",
-  "IFSP - Campus Bragança Paulista": "ifsp.edu.br",
   "UNOESC - Joaçaba Campus II": "unoesc.edu.br",
   "UNIRIO": "unirio.br",
   "UFC - Campus Russas": "ufc.br",
@@ -755,7 +765,6 @@ const sedeLogoDomains = {
   "ICMC - USP São Carlos": "icmc.usp.br",
   "UFPI - Departamento de Computação": "ufpi.br",
   "UFES - Campus São Mateus": "ufes.br",
-  "UFV - Campus Florestal": "ufv.br",
   "IFSul - Câmpus Passo Fundo": "ifsul.edu.br",
   "UNIPAMPA - Campus Alegrete": "unipampa.edu.br",
   "UEPA - Campus Parauapebas": "uepa.br",
@@ -779,7 +788,10 @@ const sedeLogoDomains = {
   "Universidad de Chile - FCFM": "uchile.cl",
   "EPN": "epn.edu.ec",
   "UNSA Arequipa": "unsa.edu.pe",
-  "UAZ - Campus Siglo XXI": "uaz.edu.mx"
+  "UAZ - Campus Siglo XXI": "uaz.edu.mx",
+  "UNC - FaMAF": "unc.edu.ar",
+  "UMSS - Departamento de Informática y Sistemas": "umss.edu.bo",
+  "UATF": "uatf.edu.bo"
 };
 
 let sedesMap = null;
@@ -1140,7 +1152,8 @@ function getSedeLogoHtml(sede) {
   if (!logoUrls.length) return `<span class="sede-logo-placeholder">${sede.emoji}</span>`;
 
   const fallbackUrls = logoUrls.slice(1).map(escapeHTML).join('|');
-  return `<img src="${escapeHTML(logoUrls[0])}" data-fallback-srcs="${fallbackUrls}" alt="Logo ${escapeHTML(sede.nome)}" loading="lazy" decoding="async" onload="if(this.naturalWidth && this.naturalWidth < 96){this.classList.add('is-low-res-logo');}" onerror="const srcs=this.dataset.fallbackSrcs?this.dataset.fallbackSrcs.split('|').filter(Boolean):[];if(srcs.length){this.src=srcs.shift();this.dataset.fallbackSrcs=srcs.join('|');}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'sede-logo-placeholder',textContent:'${sede.emoji}'}));}">`;
+  const logoStyle = sede.logoBackground ? ` style="background:${escapeHTML(sede.logoBackground)};border-radius:12px;"` : '';
+  return `<img src="${escapeHTML(logoUrls[0])}" data-fallback-srcs="${fallbackUrls}" alt="Logo ${escapeHTML(sede.nome)}" loading="lazy" decoding="async"${logoStyle} onload="if(this.naturalWidth && this.naturalWidth < 96){this.classList.add('is-low-res-logo');}" onerror="const srcs=this.dataset.fallbackSrcs?this.dataset.fallbackSrcs.split('|').filter(Boolean):[];if(srcs.length){this.src=srcs.shift();this.dataset.fallbackSrcs=srcs.join('|');}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'sede-logo-placeholder',textContent:'${sede.emoji}'}));}">`;
 }
 
 function highlightSedeMatch(value) {
