@@ -808,6 +808,7 @@ const sedeLogoDomains = {
 let sedesMap = null;
 let sedesMapLayer = null;
 let selectedSedeId = null;
+let currentSedeShareCardId = null;
 let sedeFiltersReady = false;
 let sedeUrlFocusHandled = false;
 const sedeFilters = { busca: '', pais: 'all', regiao: 'all', comForm: false };
@@ -1123,6 +1124,530 @@ function closeSedeFormModal() {
   if (modal) modal.classList.remove('open');
 }
 
+function getSedeCardLabels() {
+  if (currentLang === 'es') {
+    return {
+      eyebrow: 'Sede local MFP 2026',
+      movement: '¡Soy parte del movimiento MFP 2026!',
+      firstPhase: 'Primera fase',
+      postTitle: 'Mi sede en la primera fase',
+      title: 'Card para compartir',
+      ambassador: 'Embajadora(o)',
+      signup: 'Inscríbete en MFP 2026',
+      fallback: 'Ver sede en el sitio',
+      copy: 'Copiar enlace',
+      share: 'Compartir',
+      download: 'Descargar PNG',
+      copied: 'Enlace copiado',
+      ready: 'Card listo para descargar',
+      shareUnavailable: 'Compartir imagen no está disponible en este navegador. Puedes descargar el PNG.'
+    };
+  }
+  if (currentLang === 'en') {
+    return {
+      eyebrow: 'MFP 2026 local site',
+      movement: 'I am part of the MFP 2026 movement!',
+      firstPhase: 'First round',
+      postTitle: 'My first-round site',
+      title: 'Shareable card',
+      ambassador: 'Ambassador',
+      signup: 'Register for MFP 2026',
+      fallback: 'See site page',
+      copy: 'Copy link',
+      share: 'Share',
+      download: 'Download PNG',
+      copied: 'Link copied',
+      ready: 'Card ready to download',
+      shareUnavailable: 'Image sharing is not available in this browser. You can download the PNG.'
+    };
+  }
+  return {
+    eyebrow: 'Sede local MFP 2026',
+    movement: 'Eu faço parte do movimento MFP 2026!',
+    firstPhase: 'Primeira fase',
+    postTitle: 'Minha sede na 1ª fase',
+    title: 'Card para compartilhar',
+    ambassador: 'Embaixadora(o)',
+    signup: 'Inscreva-se na MFP 2026',
+    fallback: 'Ver sede no site',
+    copy: 'Copiar link',
+    share: 'Compartilhar',
+    download: 'Baixar PNG',
+    copied: 'Link copiado',
+    ready: 'Card pronto para baixar',
+    shareUnavailable: 'Compartilhamento de imagem indisponível neste navegador. Você pode baixar o PNG.'
+  };
+}
+
+function openSedeShareCardModal(sedeId, event) {
+  if (event) event.stopPropagation();
+  const sede = getSedeById(sedeId);
+  const modal = document.getElementById('sede-card-modal');
+  if (!sede || !modal) return;
+
+  currentSedeShareCardId = sedeId;
+  const labels = getSedeCardLabels();
+  const title = document.getElementById('sede-share-card-title');
+  const eyebrow = document.getElementById('sede-share-card-eyebrow');
+  const feedback = document.getElementById('sede-share-card-feedback');
+  const downloadBtn = document.getElementById('sede-card-download-btn');
+  if (title) title.textContent = `${labels.title}: ${sede.nome}`;
+  if (eyebrow) eyebrow.textContent = labels.eyebrow;
+  if (feedback) feedback.textContent = '';
+  if (downloadBtn) downloadBtn.textContent = labels.download;
+
+  modal.classList.add('open');
+  renderSedeShareCard(sede).then(() => {
+    if (feedback) feedback.textContent = labels.ready;
+  });
+}
+
+function closeSedeShareCardModal() {
+  const modal = document.getElementById('sede-card-modal');
+  if (modal) modal.classList.remove('open');
+}
+
+function initCelebrationBannerConfetti() {
+  const banner = document.getElementById('celebration-banner');
+  const confettiLayer = document.getElementById('celebration-confetti');
+  if (!banner || !confettiLayer) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
+
+  const colors = ['#9405ad', '#f2668b', '#c000a8', '#ff8ab0'];
+  let lastBurst = 0;
+
+  const burstConfetti = (clientX, clientY) => {
+    const now = Date.now();
+    if (now - lastBurst < 260) return;
+    lastBurst = now;
+
+    const rect = banner.getBoundingClientRect();
+    const originX = clientX - rect.left;
+    const originY = clientY - rect.top;
+
+    for (let i = 0; i < 18; i += 1) {
+      const piece = document.createElement('span');
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 46 + Math.random() * 86;
+      piece.style.setProperty('--confetti-x', `${originX}px`);
+      piece.style.setProperty('--confetti-y', `${originY}px`);
+      piece.style.setProperty('--confetti-dx', `${Math.cos(angle) * distance}px`);
+      piece.style.setProperty('--confetti-dy', `${Math.sin(angle) * distance - 28}px`);
+      piece.style.setProperty('--confetti-size', `${6 + Math.random() * 6}px`);
+      piece.style.setProperty('--confetti-rotation', `${Math.random() * 180}deg`);
+      piece.style.setProperty('--confetti-color', colors[Math.floor(Math.random() * colors.length)]);
+      confettiLayer.appendChild(piece);
+      piece.addEventListener('animationend', () => piece.remove(), { once: true });
+    }
+  };
+
+  document.addEventListener('pointermove', event => {
+    const rect = banner.getBoundingClientRect();
+    const proximity = 90;
+    const nearX = event.clientX >= rect.left - proximity && event.clientX <= rect.right + proximity;
+    const nearY = event.clientY >= rect.top - proximity && event.clientY <= rect.bottom + proximity;
+    if (!nearX || !nearY) return;
+    burstConfetti(
+      Math.min(Math.max(event.clientX, rect.left + 18), rect.right - 18),
+      Math.min(Math.max(event.clientY, rect.top + 18), rect.bottom - 18)
+    );
+  });
+}
+
+function getCurrentSedeShareCard() {
+  return currentSedeShareCardId ? getSedeById(currentSedeShareCardId) : null;
+}
+
+function getSedeCardUrl() {
+  return 'https://mfp-unicamp.web.app/#';
+}
+
+function getLocalLogoUrl(sede) {
+  if (sede.logo && sede.logo.startsWith('/')) return sede.logo;
+  return `/logos/${slugifyLogoName(sede.nome)}.png`;
+}
+
+function loadCanvasImage(src) {
+  return new Promise(resolve => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => resolve(null);
+    image.src = src;
+  });
+}
+
+function drawRoundedRect(ctx, x, y, width, height, radius) {
+  const r = Math.min(radius, width / 2, height / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + width, y, x + width, y + height, r);
+  ctx.arcTo(x + width, y + height, x, y + height, r);
+  ctx.arcTo(x, y + height, x, y, r);
+  ctx.arcTo(x, y, x + width, y, r);
+  ctx.closePath();
+}
+
+function fillRoundedRect(ctx, x, y, width, height, radius, fillStyle) {
+  ctx.save();
+  drawRoundedRect(ctx, x, y, width, height, radius);
+  ctx.fillStyle = fillStyle;
+  ctx.fill();
+  ctx.restore();
+}
+
+function strokeRoundedRect(ctx, x, y, width, height, radius, strokeStyle, lineWidth = 2) {
+  ctx.save();
+  drawRoundedRect(ctx, x, y, width, height, radius);
+  ctx.strokeStyle = strokeStyle;
+  ctx.lineWidth = lineWidth;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawImageContained(ctx, image, x, y, width, height) {
+  if (!image) return;
+  const scale = Math.min(width / image.width, height / image.height);
+  const drawWidth = image.width * scale;
+  const drawHeight = image.height * scale;
+  ctx.drawImage(image, x + (width - drawWidth) / 2, y + (height - drawHeight) / 2, drawWidth, drawHeight);
+}
+
+function getCanvasTextLines(ctx, text, maxWidth, maxLines) {
+  const words = String(text || '').split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = '';
+
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width <= maxWidth || !line) {
+      line = test;
+    } else {
+      lines.push(line);
+      line = word;
+      if (lines.length === maxLines) break;
+    }
+  }
+  if (line && lines.length < maxLines) lines.push(line);
+  if (words.length && lines.length === maxLines && words.join(' ') !== lines.join(' ')) {
+    let last = lines[lines.length - 1];
+    while (last.length > 3 && ctx.measureText(`${last}...`).width > maxWidth) last = last.slice(0, -1);
+    lines[lines.length - 1] = `${last.trim()}...`;
+  }
+
+  return lines;
+}
+
+function drawCanvasTextLines(ctx, lines, x, y, lineHeight) {
+  lines.forEach((canvasLine, index) => ctx.fillText(canvasLine, x, y + index * lineHeight));
+  return lines.length * lineHeight;
+}
+
+function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+  return drawCanvasTextLines(ctx, getCanvasTextLines(ctx, text, maxWidth, maxLines), x, y, lineHeight);
+}
+
+function drawEllipsizedCanvasText(ctx, text, x, y, maxWidth) {
+  let value = String(text || '');
+  if (ctx.measureText(value).width <= maxWidth) {
+    ctx.fillText(value, x, y);
+    return;
+  }
+  while (value.length > 3 && ctx.measureText(`${value}...`).width > maxWidth) {
+    value = value.slice(0, -1);
+  }
+  ctx.fillText(`${value.trim()}...`, x, y);
+}
+
+function drawLocationPinIcon(ctx, centerX, centerY, color) {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(centerX, centerY - 7, 14, Math.PI * 0.18, Math.PI * 0.82, true);
+  ctx.quadraticCurveTo(centerX - 13, centerY + 7, centerX, centerY + 22);
+  ctx.quadraticCurveTo(centerX + 13, centerY + 7, centerX + 13, centerY - 7);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(centerX, centerY - 7, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawAmbassadorIcon(ctx, centerX, centerY, color) {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(centerX, centerY - 12, 10, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(centerX - 20, centerY + 19);
+  ctx.bezierCurveTo(centerX - 18, centerY + 4, centerX + 18, centerY + 4, centerX + 20, centerY + 19);
+  ctx.closePath();
+  ctx.fill();
+  ctx.globalAlpha = 0.72;
+  ctx.beginPath();
+  ctx.arc(centerX - 16, centerY - 3, 6, 0, Math.PI * 2);
+  ctx.arc(centerX + 16, centerY - 3, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawExternalLinkIcon(ctx, x, y, size, color) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 4;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x, y + 9);
+  ctx.lineTo(x, y + size);
+  ctx.lineTo(x + size - 9, y + size);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x + 8, y);
+  ctx.lineTo(x + size, y);
+  ctx.lineTo(x + size, y + size - 8);
+  ctx.moveTo(x + size, y);
+  ctx.lineTo(x + 10, y + size - 10);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawGlobeIcon(ctx, centerX, centerY, radius, color) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 3.5;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+  ctx.moveTo(centerX - radius, centerY);
+  ctx.lineTo(centerX + radius, centerY);
+  ctx.moveTo(centerX, centerY - radius);
+  ctx.bezierCurveTo(centerX - 10, centerY - 4, centerX - 10, centerY + 4, centerX, centerY + radius);
+  ctx.moveTo(centerX, centerY - radius);
+  ctx.bezierCurveTo(centerX + 10, centerY - 4, centerX + 10, centerY + 4, centerX, centerY + radius);
+  ctx.stroke();
+  ctx.restore();
+}
+
+async function renderSedeShareCard(sede) {
+  const canvas = document.getElementById('sede-share-card-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const labels = getSedeCardLabels();
+  const siteUrl = getSedeCardUrl();
+  const displayUrl = siteUrl.replace(/^https?:\/\//, '').replace(/\/#$/, '');
+  const mfpLogo = await loadCanvasImage('/alogomfp.png');
+  const sedeLogo = await loadCanvasImage(getLocalLogoUrl(sede));
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, 1080, 1080);
+
+  ctx.fillStyle = '#f2668b';
+  ctx.font = '900 28px Montserrat, Arial, sans-serif';
+  ctx.fillText(labels.eyebrow.toUpperCase(), 88, 70);
+
+  ctx.fillStyle = '#7b00d9';
+  ctx.font = '900 55px Montserrat, Arial, sans-serif';
+  wrapCanvasText(ctx, labels.movement, 88, 132, 705, 66, 3);
+  drawImageContained(ctx, mfpLogo, 784, 66, 220, 194);
+  ctx.fillStyle = '#f6b4d0';
+  ctx.font = '900 25px Montserrat, Arial, sans-serif';
+  ctx.fillText('+', 982, 118);
+  ctx.fillText('+', 954, 166);
+
+  const cardX = 56;
+  const cardY = 270;
+  const cardW = 968;
+  const cardH = 700;
+  const gradient = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
+  gradient.addColorStop(0, '#8d19d4');
+  gradient.addColorStop(0.40, '#c000b3');
+  gradient.addColorStop(0.72, '#f45d93');
+  gradient.addColorStop(1, '#f7d06f');
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(148,5,173,0.22)';
+  ctx.shadowBlur = 34;
+  ctx.shadowOffsetY = 22;
+  fillRoundedRect(ctx, cardX, cardY, cardW, cardH, 32, gradient);
+  ctx.restore();
+
+  ctx.save();
+  drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 32);
+  ctx.clip();
+
+  ctx.globalAlpha = 0.14;
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(cardX + 60, cardY + 60, 250, 0, Math.PI * 2);
+  ctx.arc(cardX + 900, cardY + 600, 240, 0, Math.PI * 2);
+  ctx.arc(cardX + 900, cardY + 70, 105, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.globalAlpha = 0.045;
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 2;
+  for (let x = cardX - 160; x < cardX + cardW + 160; x += 145) {
+    ctx.beginPath();
+    ctx.moveTo(x, cardY);
+    ctx.lineTo(x + 290, cardY + cardH);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = 'rgba(255,255,255,0.12)';
+  for (let row = 0; row < 4; row += 1) {
+    for (let col = 0; col < 5; col += 1) {
+      ctx.beginPath();
+      ctx.arc(cardX + 878 + col * 18, cardY + 50 + row * 18, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  strokeRoundedRect(ctx, cardX + 34, cardY + 34, cardW - 68, cardH - 68, 28, 'rgba(255,255,255,0.24)', 2);
+  fillRoundedRect(ctx, 112, 306, 156, 42, 21, 'rgba(255,255,255,0.24)');
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 20px Montserrat, Arial, sans-serif';
+  ctx.fillText('MFP 2026', 144, 333);
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(76,0,95,0.16)';
+  ctx.shadowBlur = 20;
+  ctx.shadowOffsetY = 12;
+  fillRoundedRect(ctx, 112, 390, 856, 272, 30, 'rgba(255,255,255,0.94)');
+  ctx.restore();
+  strokeRoundedRect(ctx, 112, 390, 856, 272, 30, 'rgba(255,255,255,0.44)', 2);
+
+  fillRoundedRect(ctx, 156, 430, 190, 190, 24, '#ffffff');
+  strokeRoundedRect(ctx, 156, 430, 190, 190, 24, 'rgba(242,102,139,0.18)', 2);
+  if (sedeLogo) {
+    drawImageContained(ctx, sedeLogo, 190, 468, 122, 112);
+  } else {
+    ctx.fillStyle = '#9405ad';
+    ctx.font = '800 56px Montserrat, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('MFP', 251, 540);
+    ctx.textAlign = 'left';
+  }
+
+  fillRoundedRect(ctx, 380, 414, 300, 34, 17, '#ffe0eb');
+  ctx.fillStyle = '#f2668b';
+  ctx.font = '800 17px Montserrat, Arial, sans-serif';
+  ctx.fillText(labels.postTitle.toUpperCase(), 400, 436);
+
+  ctx.fillStyle = '#9405ad';
+  ctx.font = '900 44px Montserrat, Arial, sans-serif';
+  const sedeNameLines = getCanvasTextLines(ctx, sede.nome, 530, 3);
+  drawCanvasTextLines(ctx, sedeNameLines, 380, 510 - Math.max(0, sedeNameLines.length - 1) * 10, 48);
+
+  ctx.fillStyle = '#4a4a4a';
+  ctx.font = '700 23px Montserrat, Arial, sans-serif';
+  wrapCanvasText(ctx, sede.nomeCompleto, 380, 594, 530, 30, 2);
+
+  fillRoundedRect(ctx, 112, 694, 414, 90, 22, 'rgba(255,255,255,0.92)');
+  fillRoundedRect(ctx, 554, 694, 414, 90, 22, 'rgba(255,255,255,0.92)');
+  fillRoundedRect(ctx, 144, 716, 52, 52, 26, '#ffe5ee');
+  fillRoundedRect(ctx, 586, 716, 52, 52, 26, '#ffe5ee');
+  strokeRoundedRect(ctx, 144, 716, 52, 52, 26, '#ff9abc', 2);
+  strokeRoundedRect(ctx, 586, 716, 52, 52, 26, '#ff9abc', 2);
+
+  drawLocationPinIcon(ctx, 170, 742, '#f2668b');
+  drawAmbassadorIcon(ctx, 612, 742, '#f2668b');
+
+  ctx.fillStyle = '#f2668b';
+  ctx.font = '800 16px Montserrat, Arial, sans-serif';
+  ctx.fillText('LOCAL', 228, 730);
+  ctx.fillText(labels.ambassador.toUpperCase(), 670, 730);
+
+  ctx.fillStyle = '#1a1a1a';
+  ctx.font = '800 24px Montserrat, Arial, sans-serif';
+  drawEllipsizedCanvasText(ctx, `${sede.cidade}, ${sede.estado}`, 228, 762, 262);
+  drawEllipsizedCanvasText(ctx, sede.embaixadorNome, 670, 762, 262);
+
+  fillRoundedRect(ctx, 112, 810, 856, 64, 26, 'rgba(118,0,169,0.64)');
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 23px Montserrat, Arial, sans-serif';
+  ctx.fillText(labels.signup, 206, 849);
+  ctx.strokeStyle = 'rgba(255,255,255,0.72)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(548, 828);
+  ctx.lineTo(548, 856);
+  ctx.stroke();
+  drawExternalLinkIcon(ctx, 152, 827, 30, '#ffffff');
+  drawGlobeIcon(ctx, 622, 842, 15, '#ffffff');
+  ctx.font = '700 22px Montserrat, Arial, sans-serif';
+  drawEllipsizedCanvasText(ctx, displayUrl, 666, 849, 260);
+  ctx.restore();
+}
+
+function getSedeCardFilename(sede) {
+  return `mfp-2026-${getSedeSlug(sede)}.png`;
+}
+
+function canvasToBlob(canvas) {
+  return new Promise(resolve => canvas.toBlob(resolve, 'image/png', 0.95));
+}
+
+async function downloadCurrentSedeCard(event) {
+  if (event) event.stopPropagation();
+  const sede = getCurrentSedeShareCard();
+  const canvas = document.getElementById('sede-share-card-canvas');
+  if (!sede || !canvas) return;
+  const blob = await canvasToBlob(canvas);
+  if (!blob) return;
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = getSedeCardFilename(sede);
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+async function shareCurrentSedeCard(event) {
+  if (event) event.stopPropagation();
+  const sede = getCurrentSedeShareCard();
+  const canvas = document.getElementById('sede-share-card-canvas');
+  const feedback = document.getElementById('sede-share-card-feedback');
+  const labels = getSedeCardLabels();
+  if (!sede || !canvas) return;
+  const blob = await canvasToBlob(canvas);
+  if (!blob) return;
+  if (typeof File === 'function') {
+    const file = new File([blob], getSedeCardFilename(sede), { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: sede.nome, text: getSedeCardUrl(sede) });
+      } catch (error) {
+        if (error && error.name === 'AbortError') return;
+        if (feedback) feedback.textContent = labels.shareUnavailable;
+      }
+      return;
+    }
+  }
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: sede.nome, text: getSedeCardUrl(sede), url: getSedeCardUrl(sede) });
+    } catch (error) {
+      if (error && error.name === 'AbortError') return;
+      if (feedback) feedback.textContent = labels.shareUnavailable;
+    }
+  } else if (feedback) {
+    feedback.textContent = labels.shareUnavailable;
+  }
+}
+
+function copyCurrentSedeCardLink(event) {
+  if (event) event.stopPropagation();
+  const sede = getCurrentSedeShareCard();
+  const feedback = document.getElementById('sede-share-card-feedback');
+  if (!sede) return;
+  copyTextToClipboard(getSedeCardUrl(sede)).then(() => {
+    if (feedback) feedback.textContent = getSedeCardLabels().copied;
+  });
+}
+
 function getSedePopup(sede, lang) {
   const btnLabel = lang === 'es' ? 'Inscribirse' : lang === 'en' ? 'Register' : 'Inscrever';
   return `
@@ -1203,6 +1728,7 @@ function renderSedeMapDetails(sede) {
   const groupLabel = sede.group === 'brasil'
     ? (lang === 'es' ? 'Sede en Brasil' : lang === 'en' ? 'Site in Brazil' : 'Sede no Brasil')
     : (lang === 'es' ? 'Sede fuera de Brasil' : lang === 'en' ? 'Site outside Brazil' : 'Sede fora do Brasil');
+  const cardLabel = lang === 'es' ? 'Generar card' : lang === 'en' ? 'Generate card' : 'Gerar card';
 
   details.innerHTML = `
     <div class="sedes-map-eyebrow">${groupLabel}</div>
@@ -1218,6 +1744,7 @@ function renderSedeMapDetails(sede) {
     </div>
     <div class="sede-actions-row">
       <button type="button" class="btn-sede-secondary" onclick="copySedeShareLink('${escapeHTML(sede.id)}', event)">${lang === 'es' ? 'Copiar enlace de la sede' : lang === 'en' ? 'Copy site link' : 'Copiar link da sede'}</button>
+      <button type="button" class="btn-sede-secondary" onclick="openSedeShareCardModal('${escapeHTML(sede.id)}', event)">${cardLabel}</button>
     </div>
     <span class="sede-action-feedback" data-sede-feedback="${escapeHTML(sede.id)}"></span>
     ${getSedeSignupButton(sede, btnLabel)}
@@ -1315,6 +1842,7 @@ function renderSedeCard(sede, lang) {
   const btnLabel = lang === 'es' ? 'Inscribirse en esta sede' : lang === 'en' ? 'Register at this site' : 'Inscrever nesta sede';
   const copyLabel = lang === 'es' ? 'Copiar contacto' : lang === 'en' ? 'Copy contact' : 'Copiar contato';
   const shareLabel = lang === 'es' ? 'Compartir sede' : lang === 'en' ? 'Share site' : 'Compartilhar sede';
+  const cardLabel = lang === 'es' ? 'Generar card' : lang === 'en' ? 'Generate card' : 'Gerar card';
   const logoHtml = getSedeLogoHtml(sede);
 
   return `
@@ -1330,6 +1858,7 @@ function renderSedeCard(sede, lang) {
       </div>
       <div class="sede-actions-row">
         <button type="button" class="btn-sede-secondary" onclick="copySedeShareLink('${escapeHTML(sede.id)}', event)">${shareLabel}</button>
+        <button type="button" class="btn-sede-secondary" onclick="openSedeShareCardModal('${escapeHTML(sede.id)}', event)">${cardLabel}</button>
       </div>
       <span class="sede-action-feedback" data-sede-feedback="${escapeHTML(sede.id)}"></span>
       ${getSedeSignupButton(sede, btnLabel)}
@@ -1505,8 +2034,8 @@ const translations = {
     card_comp_btn:"Inscrever como Competidora",
     url_form_competidoras: "https://forms.gle/TWb2ZfRkNrEPUcqD8",
 
-    card_sedes_titulo: "Sedes Locais", card_sedes_desc:"Que tal realizar a primeira etapa presencialmente no seu campus? Torne sua faculdade uma sede oficial inscrevendo-se agora.",
-    card_sedes_btn: "Inscrever Sede Local",
+    card_sedes_titulo: "Sedes Locais", card_sedes_status: "Prazo encerrado", card_sedes_desc:"O cadastro de novas sedes locais para a MFP 2026 foi encerrado. Acompanhe a lista de sedes confirmadas para participar presencialmente da primeira fase.",
+    card_sedes_btn: "Prazo encerrado",
     url_form_sedes: "https://forms.gle/yqBhrRMnohgGLihx9", // link p forms
     card_comp_sedes_titulo: "Competidoras nas Sedes",
     card_comp_sedes_desc: "Vai fazer a 1ª fase presencialmente? Escolha a sede local mais próxima e garanta sua inscrição também na instituição.",
@@ -1524,9 +2053,9 @@ const translations = {
     sedes_tag: "SEDES LOCAIS 2026",
     sedes_titulo: "Realize a 1ª fase perto de você!",
     sedes_desc: "Diversas universidades em toda a América Latina serão sedes oficiais da primeira fase da MFP 2026. Encontre a mais próxima de você!",
-    sedes_banner_titulo: "🚨 As inscrições nas sedes locais já estão abertas!",
-    sedes_banner_desc: "<span class=\"banner-line\">Quer participar presencialmente da 1ª fase? Então escolha a sede mais próxima de você e faça sua inscrição diretamente pelo link da instituição.</span><span class=\"banner-line banner-warning\">⚠️ Atenção: essa inscrição não substitui a da prova da MFP — você precisa garantir as duas!</span><span class=\"banner-line banner-closing\">Não deixe para depois e garanta sua participação agora mesmo!</span>",
-    sedes_banner_btn: "Ver sedes e links",
+    sedes_banner_titulo: "Celebramos 1000 inscritas novamente!",
+    sedes_banner_desc: "<span class=\"banner-line banner-celebration-kicker\">A comunidade MFP cresceu de novo.</span><span class=\"banner-line banner-closing\">Mais de 1000 pessoas já se inscreveram para aprender, competir e construir esse movimento com a gente.</span>",
+    sedes_banner_btn: "Inscreva-se também",
     sedes_brasil: "🇧🇷 Sedes no Brasil",
     sedes_exterior: "🌎 Sedes fora do Brasil",
     sedes_em_breve: "Em breve! Novas sedes serão anunciadas.",
@@ -1606,8 +2135,8 @@ const translations = {
     card_comp_btn:"Inscribirse como Competidora",
     url_form_competidoras: "https://forms.gle/eoQqo1TnztUkMX6b6",
 
-    card_sedes_titulo: "Sedes Locales", card_sedes_desc:"¿Le interessaría realizar la primera fase de forma presencial en su universidad? Inscriba su sede local aquí.",
-    card_sedes_btn: "Inscreba su Sede Locale",
+    card_sedes_titulo: "Sedes Locales", card_sedes_status: "Plazo cerrado", card_sedes_desc:"El registro de nuevas sedes locales para MFP 2026 está cerrado. Consulta la lista de sedes confirmadas para participar presencialmente en la primera fase.",
+    card_sedes_btn: "Plazo cerrado",
     url_form_sedes: "https://forms.gle/f4Ba4udcntEp7Dav8", // link p forms
     card_comp_sedes_titulo: "Competidoras en Sedes",
     card_comp_sedes_desc: "¿Harás la 1ª fase presencialmente? Elige la sede local más cercana y garantiza también tu inscripción en la institución.",
@@ -1624,9 +2153,9 @@ const translations = {
     sedes_tag: "SEDES LOCALES 2026",
     sedes_titulo: "¡Realiza la 1ª fase cerca de ti!",
     sedes_desc: "Diversas universidades de toda América Latina serán sedes oficiales de la primera fase de la MFP 2026. ¡Encuentra la más cercana a ti!",
-    sedes_banner_titulo: "🚨 ¡Las inscripciones en sedes locales ya están abiertas!",
-    sedes_banner_desc: "<span class=\"banner-line\">¿Quieres participar presencialmente en la 1ª fase? Entonces elige la sede más cercana y realiza tu inscripción directamente en el enlace de la institución.</span><span class=\"banner-line banner-warning\">⚠️ Atención: esta inscripción no sustituye la de la prueba de la MFP; ¡debes garantizar ambas!</span><span class=\"banner-line banner-closing\">¡No lo dejes para después y asegura tu participación ahora mismo!</span>",
-    sedes_banner_btn: "Ver sedes y enlaces",
+    sedes_banner_titulo: "¡Celebramos 1000 inscritas nuevamente!",
+    sedes_banner_desc: "<span class=\"banner-line banner-celebration-kicker\">La comunidad MFP volvió a crecer.</span><span class=\"banner-line banner-closing\">Más de 1000 personas ya se inscribieron para aprender, competir y construir este movimiento con nosotras.</span>",
+    sedes_banner_btn: "Inscríbete también",
     sedes_brasil: "🇧🇷 Sedes en Brasil",
     sedes_exterior: "🌎 Sedes fuera de Brasil",
     sedes_em_breve: "¡Próximamente! Se anunciarán más sedes.",
@@ -1703,8 +2232,8 @@ const translations = {
     card_comp_btn:"Register as Competitor",
     url_form_competidoras: "https://forms.gle/eoQqo1TnztUkMX6b6",
 
-    card_sedes_titulo: "Local Sites", card_sedes_desc:"Would your university like to host the first phase in person? Register your local site here.",
-    card_sedes_btn: "Register Local Site",
+    card_sedes_titulo: "Local Sites", card_sedes_status: "Deadline closed", card_sedes_desc:"Registration for new MFP 2026 local sites is closed. Check the confirmed site list to participate in person during the first phase.",
+    card_sedes_btn: "Deadline closed",
     url_form_sedes: "https://forms.gle/f4Ba4udcntEp7Dav8",
     card_comp_sedes_titulo: "Competitors at Local Sites",
     card_comp_sedes_desc: "Will you take the 1st phase in person? Choose the nearest local site and also secure your registration with that institution.",
@@ -1721,9 +2250,9 @@ const translations = {
     sedes_tag: "LOCAL SITES 2026",
     sedes_titulo: "Take the 1st phase near you!",
     sedes_desc: "Several universities across Latin America will be official sites for the first phase of MFP 2026. Find the closest one to you!",
-    sedes_banner_titulo: "🚨 Local site registrations are now open!",
-    sedes_banner_desc: "<span class=\"banner-line\">Want to participate in the 1st phase in person? Choose the nearest site and register directly through the institution's link.</span><span class=\"banner-line banner-warning\">⚠️ Attention: this registration does not replace the MFP contest registration — you need to complete both!</span><span class=\"banner-line banner-closing\">Do not leave it for later. Secure your participation now!</span>",
-    sedes_banner_btn: "See sites and links",
+    sedes_banner_titulo: "Celebrating 1000 registrations again!",
+    sedes_banner_desc: "<span class=\"banner-line banner-celebration-kicker\">The MFP community keeps growing.</span><span class=\"banner-line banner-closing\">More than 1000 people have already registered to learn, compete, and build this movement with us.</span>",
+    sedes_banner_btn: "Register too",
     sedes_brasil: "🇧🇷 Sites in Brazil",
     sedes_exterior: "🌎 Sites outside Brazil",
     sedes_em_breve: "Coming soon! More sites will be announced.",
@@ -1826,14 +2355,24 @@ window.addEventListener('DOMContentLoaded', () => {
     showSection('sedes');
   }
   initCursorGlow();
+  initCelebrationBannerConfetti();
   const sedeModal = document.getElementById('sede-form-modal');
   if (sedeModal) {
     sedeModal.addEventListener('click', event => {
       if (event.target === sedeModal) closeSedeFormModal();
     });
   }
+  const sedeCardModal = document.getElementById('sede-card-modal');
+  if (sedeCardModal) {
+    sedeCardModal.addEventListener('click', event => {
+      if (event.target === sedeCardModal) closeSedeShareCardModal();
+    });
+  }
 });
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeSedeFormModal();
+  if (event.key === 'Escape') {
+    closeSedeFormModal();
+    closeSedeShareCardModal();
+  }
 });

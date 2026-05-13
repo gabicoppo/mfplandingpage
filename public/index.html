@@ -76,17 +76,17 @@
   <!-- SEÇÃO: HOME                           -->
   <!-- ══════════════════════════════════════ -->
   <div id="section-home" class="page-section active">
-    <div class="sedes-inscricao-banner home-sedes-banner">
+    <div class="sedes-inscricao-banner home-sedes-banner celebration-banner" id="celebration-banner">
+      <div class="celebration-confetti" id="celebration-confetti" aria-hidden="true"></div>
       <div>
-        <h3 data-i18n="sedes_banner_titulo">🚨 As inscrições nas sedes locais já estão abertas!</h3>
+        <h3 data-i18n="sedes_banner_titulo">Celebramos 1000 inscritas novamente!</h3>
         <p class="sedes-banner-copy" data-i18n="sedes_banner_desc">
-          <span class="banner-line">Quer participar presencialmente da 1ª fase? Então escolha a sede mais próxima de você e faça sua inscrição diretamente pelo link da instituição.</span>
-          <span class="banner-line banner-warning">⚠️ Atenção: essa inscrição não substitui a da prova da MFP — você precisa garantir as duas!</span>
-          <span class="banner-line banner-closing">Não deixe para depois e garanta sua participação agora mesmo!</span>
+          <span class="banner-line banner-celebration-kicker">A comunidade MFP cresceu de novo.</span>
+          <span class="banner-line banner-closing">Mais de 1000 pessoas já se inscreveram para aprender, competir e construir esse movimento com a gente.</span>
         </p>
       </div>
-      <button type="button" class="btn-sedes-banner" onclick="showSection('sedes')" data-i18n="sedes_banner_btn">
-        Ver sedes e links
+      <button type="button" class="btn-sedes-banner" onclick="scrollToSection('inscricao')" data-i18n="sedes_banner_btn">
+        Inscreva-se também
       </button>
     </div>
 
@@ -351,14 +351,15 @@
         <div class="inscricao-card">
           <div class="ic-icon">📍</div>
           <h3 data-i18n="card_sedes_titulo">Sedes Locais</h3>
+          <span class="inscricao-status encerrado" data-i18n="card_sedes_status">Prazo encerrado</span>
           <p data-i18n="card_sedes_desc">
             Que tal realizar a primeira etapa presencialmente no seu campus? Torne sua faculdade uma sede oficial inscrevendo-se agora!
           </p>
 
         <!-- add link corretamente -->
-          <a href="#" id="link-sedes" target="_blank" class="btn-inscricao" 
-            data-i18n="card_sedes_btn" data-i18n-link="url_form_sedes">
-            Inscrever Sede Local
+          <a href="#" id="link-sedes" class="btn-inscricao btn-inscricao-disabled" aria-disabled="true" onclick="return false;"
+            data-i18n="card_sedes_btn">
+            Prazo encerrado
           </a>
         </div>
 
@@ -546,6 +547,23 @@
         Em breve o link será divulgado. Enquanto isso, acompanhe as atualizações da MFP.
       </p>
       <button type="button" class="btn-modal-close" onclick="closeSedeFormModal()" data-i18n="sede_modal_btn">Entendi</button>
+    </div>
+  </div>
+
+  <div class="sede-card-modal" id="sede-card-modal" role="dialog" aria-modal="true" aria-labelledby="sede-share-card-title">
+    <div class="sede-card-modal-panel">
+      <div class="sede-card-modal-header">
+        <div>
+          <div class="sedes-map-eyebrow" id="sede-share-card-eyebrow">Card da sede</div>
+          <h3 id="sede-share-card-title">Compartilhar sede</h3>
+        </div>
+        <button type="button" class="btn-modal-icon" onclick="closeSedeShareCardModal()" aria-label="Fechar">×</button>
+      </div>
+      <canvas id="sede-share-card-canvas" width="1080" height="1080" aria-label="Prévia do card da sede"></canvas>
+      <div class="sede-card-modal-actions">
+        <button type="button" class="btn-modal-close" id="sede-card-download-btn" onclick="downloadCurrentSedeCard(event)">Baixar PNG</button>
+      </div>
+      <p class="sede-card-modal-feedback" id="sede-share-card-feedback" aria-live="polite"></p>
     </div>
   </div>
 
