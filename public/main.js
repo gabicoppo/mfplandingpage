@@ -658,7 +658,7 @@ const sedesData = {
       nome: "UATF",
       nomeCompleto: "Universidad Autónoma Tomás Frías",
       cidade: "Potosí", estado: "Bolivia",
-      embaixadorNome: "Olimpiada Femenina Boliviana de Informática",
+      embaixadorNome: "Jhaneth Cruz Menacho",
       embaixadorContato: "fabita.aliaga@gmail.com",
       linkInscricao: ""
     },
