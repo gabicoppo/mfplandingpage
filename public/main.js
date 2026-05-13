@@ -190,12 +190,12 @@ const sedesData = {
       linkInscricao: "https://forms.gle/rK9SyxeocK3mP1cGA"
     },
     {
-      logo: "", emoji: "🎓",
+      logo: "/logos/inf-ufg.png", emoji: "🎓",
       nome: "INF - UFG",
-      nomeCompleto: "Instituto de Informática",
+      nomeCompleto: "Instituto de Informática - Universidade Federal de Goiás",
       cidade: "Goiânia", estado: "GO",
-      embaixadorNome: "Gustavo Machado Leal",
-      embaixadorContato: "gustavoleal@ufg.br",
+      embaixadorNome: "Erika Morais Martins Coelho",
+      embaixadorContato: "erika_coelho@ufg.br",
       linkInscricao: "https://forms.gle/4J23i2AYMkGsohLh7"
     },
     {
@@ -307,6 +307,15 @@ const sedesData = {
       linkInscricao: "https://forms.gle/9mVfkhPYELCJGXHC8"
     },
     {
+      logo: "/logos/ifpi-campus-parnaiba.png", emoji: "🎓",
+      nome: "IFPI - Campus Angical",
+      nomeCompleto: "Instituto Federal do Piauí - Campus Angical",
+      cidade: "Angical do Piauí", estado: "PI",
+      embaixadorNome: "Mike Christian de Sousa Araujo",
+      embaixadorContato: "mike@ifpi.edu.br",
+      linkInscricao: ""
+    },
+    {
       logo: "", emoji: "🎓",
       nome: "UFS - DCOMP",
       nomeCompleto: "Departamento de Computação - Universidade Federal de Sergipe",
@@ -394,16 +403,16 @@ const sedesData = {
       cidade: "Teresina", estado: "PI",
       embaixadorNome: "Rosianni de Oliveira Cruz Fortes",
       embaixadorContato: "rosiannicruz@ufpi.edu.br",
-      linkInscricao: ""
+      linkInscricao: "https://forms.gle/u1QUutjyAfNKWDR97"
     },
     {
       logo: "", emoji: "🎓",
       nome: "UFES - Campus São Mateus",
       nomeCompleto: "Universidade Federal do Espírito Santo - Campus São Mateus",
       cidade: "São Mateus", estado: "ES",
-      embaixadorNome: "Oberlan Christo Romão",
-      embaixadorContato: "oberlan.romao@ufes.br",
-      linkInscricao: ""
+      embaixadorNome: "Ana Clara Sesana Moreira",
+      embaixadorContato: "ana.s.moreira@edu.ufes.br",
+      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSfzSlDlTrtZ50JOP1kDQlHOUCeZiorE1wj4N0TmoVfw1K1Gzw/viewform?usp=publish-editor"
     },
     {
       logo: "", emoji: "🎓",
@@ -467,6 +476,15 @@ const sedesData = {
       embaixadorNome: "Rosiane FR",
       embaixadorContato: "rosiane@icomp.ufam.edu.br",
       linkInscricao: "https://forms.gle/2efup4vZ8V2XXjy3A"
+    },
+    {
+      logo: "/logos/inf-ufg.png", emoji: "🎓",
+      nome: "UFG - Instituto de Gestão em Inovação",
+      nomeCompleto: "Universidade Federal de Goiás - Instituto de Gestão em Inovação",
+      cidade: "Cidade Ocidental", estado: "GO",
+      embaixadorNome: "Lucas de Almeida Ribeiro",
+      embaixadorContato: "lucas.de@ufg.br",
+      linkInscricao: ""
     },
     
     // Adicione mais sedes aqui...
@@ -564,15 +582,6 @@ const sedesData = {
     },
     {
       logo: "", emoji: "🎓",
-      nome: "PUC Chile - Campus San Joaquín",
-      nomeCompleto: "Pontificia Universidad Católica de Chile - Campus San Joaquín",
-      cidade: "Santiago", estado: "Chile",
-      embaixadorNome: "Carla Gallardo Esrtrada",
-      embaixadorContato: "carla.gestrada@gmail.com",
-      linkInscricao: "https://forms.gle/hqDjArJdG9V2kyif9"
-    },
-    {
-      logo: "", emoji: "🎓",
       nome: "UACh - Campus Miraflores",
       nomeCompleto: "Universidad Austral de Chile - Campus Miraflores",
       cidade: "Valdivia", estado: "Chile",
@@ -626,16 +635,16 @@ const sedesData = {
       linkInscricao: "https://forms.gle/pgbhTh16f3wCCMjq7"
     },
     {
-      logo: "", emoji: "🎓",
+      logo: "/logos/unc-famaf.png", emoji: "🎓",
       nome: "UNC - FaMAF",
       nomeCompleto: "Facultad de Matemática, Astronomía, Física y Computación",
       cidade: "Córdoba", estado: "Argentina",
-      embaixadorNome: "Miguel Pagano",
-      embaixadorContato: "miguel.pagano@unc.edu.ar",
-      linkInscricao: ""
+      embaixadorNome: "Sofia Martinelli",
+      embaixadorContato: "sofia.martinelli@mi.unc.edu.ar",
+      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSf8BrglrkZqveU2n9djlFrY0DQ-LEF9s7Ic54_UUBqKyxoODg/viewform"
     },
     {
-      logo: "", emoji: "🎓",
+      logo: "/logos/umss-departamento-de-informatica-y-sistemas.png", emoji: "🎓",
       nome: "UMSS - Departamento de Informática y Sistemas",
       nomeCompleto: "Universidad Mayor de San Simón - Departamento de Informática y Sistemas",
       cidade: "Cochabamba", estado: "Bolivia",
@@ -645,7 +654,7 @@ const sedesData = {
       linkInscricao: ""
     },
     {
-      logo: "", emoji: "🎓",
+      logo: "/logos/uatf.png", emoji: "🎓",
       nome: "UATF",
       nomeCompleto: "Universidad Autónoma Tomás Frías",
       cidade: "Potosí", estado: "Bolivia",
@@ -686,6 +695,7 @@ const sedeCoordinates = {
   "UFC - Campus Crateús": [-5.1781, -40.6695],
   "UFMS - Cidade Universitária": [-20.5037, -54.6138],
   "IFPI - Campus Parnaíba": [-2.9327, -41.7548],
+  "IFPI - Campus Angical": [-6.0877, -42.7400],
   "UFS - DCOMP": [-10.9230, -37.1038],
   "UNOESC - Joaçaba Campus II": [-27.1726, -51.5042],
   "UNIRIO": [-22.9550, -43.1688],
@@ -704,6 +714,7 @@ const sedeCoordinates = {
   "IFCE - Campus Iguatu": [-6.3587, -39.2986],
   "FGV Rio": [-22.9430, -43.1822],
   "IComp - UFAM": [-3.1019, -59.9741],
+  "UFG - Instituto de Gestão em Inovação": [-16.0766, -47.9250],
   "UCN - Sede Coquimbo": [-29.9668, -71.3517],
   "Instituto Balseiro": [-41.1448, -71.3465],
   "UNAM": [19.3322, -99.1860],
@@ -714,7 +725,6 @@ const sedeCoordinates = {
   "UPEC": [0.8119, -77.7171],
   "UNLP - Facultad de Informática": [-34.9038, -57.9382],
   "TEC - Centro Académico de Alajuela": [10.0163, -84.2162],
-  "PUC Chile - Campus San Joaquín": [-33.4996, -70.6140],
   "UACh - Campus Miraflores": [-39.8142, -73.2459],
   "PUCP": [-12.0696, -77.0797],
   "Universidad de Chile - FCFM": [-33.4578, -70.6634],
@@ -754,6 +764,7 @@ const sedeLogoDomains = {
   "UFC - Campus Crateús": "ufc.br",
   "UFMS - Cidade Universitária": "ufms.br",
   "IFPI - Campus Parnaíba": "ifpi.edu.br",
+  "IFPI - Campus Angical": "ifpi.edu.br",
   "UFS - DCOMP": "ufs.br",
   "UNOESC - Joaçaba Campus II": "unoesc.edu.br",
   "UNIRIO": "unirio.br",
@@ -772,6 +783,7 @@ const sedeLogoDomains = {
   "IFCE - Campus Iguatu": "ifce.edu.br",
   "FGV Rio": "fgv.br",
   "IComp - UFAM": "icomp.ufam.edu.br",
+  "UFG - Instituto de Gestão em Inovação": "ufg.br",
   "UCN - Sede Coquimbo": "ucn.cl",
   "Instituto Balseiro": "ib.edu.ar",
   "UNAM": "unam.mx",
@@ -782,7 +794,6 @@ const sedeLogoDomains = {
   "UPEC": "upec.edu.ec",
   "UNLP - Facultad de Informática": "unlp.edu.ar",
   "TEC - Centro Académico de Alajuela": "itcr.ac.cr",
-  "PUC Chile - Campus San Joaquín": "uc.cl",
   "UACh - Campus Miraflores": "uach.cl",
   "PUCP": "pucp.edu.pe",
   "Universidad de Chile - FCFM": "uchile.cl",

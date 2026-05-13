@@ -456,15 +456,6 @@
     "error": "404 image/png https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://itcr.ac.cr&size=256"
   },
   {
-    "nome": "PUC Chile - Campus San Joaquín",
-    "domain": "uc.cl",
-    "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
-    "filename": "puc-chile-campus-san-joaquin.png",
-    "ok": true,
-    "bytes": 6973,
-    "source": "https://www.google.com/s2/favicons?domain=uc.cl&sz=256"
-  },
-  {
     "nome": "UACh - Campus Miraflores",
     "domain": "uach.cl",
     "lastError": "getaddrinfo ENOTFOUND logo.clearbit.com",
