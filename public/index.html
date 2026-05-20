@@ -38,6 +38,7 @@
     </div>
     <nav class="lang-bar-nav">
       <a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a>
+      <a href="#" onclick="showSection('home'); scrollToSection('primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a>
       <a href="#" onclick="showSection('home'); scrollToSection('inscricao')" data-i18n="nav_inscricao">Inscrição</a>
       <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a>
       <a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a>
@@ -56,6 +57,7 @@
     <!-- MENU MOBILE -->
   <div class="mobile-menu" id="mobile-menu">
     <a href="#" onclick="navMobile('home','sobre')"     data-i18n="nav_sobre">Sobre</a>
+    <a href="#" onclick="navMobile('home','primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a>
     <a href="#" onclick="navMobile('home','inscricao')" data-i18n="nav_inscricao">Inscrição</a>
     <a href="#" onclick="navMobile('sedes',null)"       data-i18n="nav_sedes">Sedes Locais</a>
     <a href="#" onclick="navMobile('edicao',null)"      data-i18n="nav_placar">Edição Anterior</a>
@@ -66,6 +68,7 @@
     <div class="nav-logo">MF<span>P</span></div>
     <ul class="nav-links">
       <li><a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a></li>
+      <li><a href="#" onclick="showSection('home'); scrollToSection('primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a></li>
       <li><a href="#" onclick="showSection('home'); scrollToSection('inscricao')" data-i18n="nav_inscricao">Inscrição</a></li>
       <li><a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a></li>
       <li><a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a></li>
@@ -257,6 +260,113 @@
             <img src="img_ph_8.jpg" alt="Final na Unicamp" style="width:100%; height:420px; object-fit:cover; border-radius: 15px; shadow: 0 10px 15px rgba(0,0,0,0.1);" />
           </div>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIMEIRA FASE -->
+    <section id="primeira-fase" class="primeira-fase-section">
+      <div class="container">
+        <div class="section-header primeira-fase-header">
+          <div class="section-tag" data-i18n="primeira_fase_tag">PRIMEIRA FASE</div>
+          <h2 class="section-title" data-i18n="primeira_fase_titulo">Primeira Fase</h2>
+          <p class="section-desc" data-i18n="primeira_fase_desc">
+            A etapa inicial da MFP 2026 acontece online, com a possibilidade de participação presencial em sedes locais oficiais.
+          </p>
+        </div>
+
+        <div class="primeira-fase-grid">
+          <div class="primeira-fase-card">
+            <span class="primeira-fase-icon">01</span>
+            <h3 data-i18n="primeira_fase_card1_titulo">Data da prova</h3>
+            <p data-i18n="primeira_fase_card1_desc">A primeira fase será realizada em 23/05/2026.</p>
+          </div>
+          <div class="primeira-fase-card">
+            <span class="primeira-fase-icon">02</span>
+            <h3 data-i18n="primeira_fase_card2_titulo">Formato</h3>
+            <p data-i18n="primeira_fase_card2_desc">A prova é online, e participantes podem se reunir presencialmente em uma sede local.</p>
+          </div>
+          <div class="primeira-fase-card">
+            <span class="primeira-fase-icon">03</span>
+            <h3 data-i18n="primeira_fase_card3_titulo">Sedes locais</h3>
+            <p data-i18n="primeira_fase_card3_desc">As sedes aproximam a comunidade e ajudam a fortalecer a experiência regional da MFP.</p>
+          </div>
+        </div>
+
+        <p class="cronograma-timezone" data-i18n="cronograma_timezone">
+          Horários no fuso de Brasília (BRT).
+        </p>
+
+        <div class="primeira-fase-cronograma" aria-label="Cronograma da primeira fase">
+          <div class="cronograma-item">
+            <div class="cronograma-time">12H</div>
+            <div class="cronograma-marker">🎙</div>
+            <div class="cronograma-content">
+              <h3 data-i18n="cronograma_12_titulo">Abertura e Palestras</h3>
+              <p data-i18n="cronograma_12_sub">Apertura y Conferencias</p>
+            </div>
+          </div>
+          <div class="cronograma-item">
+            <div class="cronograma-time">12H30</div>
+            <div class="cronograma-marker">☕</div>
+            <div class="cronograma-content">
+              <h3 data-i18n="cronograma_1230_titulo">Intervalo</h3>
+              <p data-i18n="cronograma_1230_sub">Descanso</p>
+            </div>
+          </div>
+          <div class="cronograma-item">
+            <div class="cronograma-time">13H</div>
+            <div class="cronograma-marker">🔥</div>
+            <div class="cronograma-content">
+              <h3 data-i18n="cronograma_13_titulo">Warm-up</h3>
+              <p data-i18n="cronograma_13_sub">Warm-up</p>
+            </div>
+          </div>
+          <div class="cronograma-item">
+            <div class="cronograma-time">15H</div>
+            <div class="cronograma-marker">🔧</div>
+            <div class="cronograma-content">
+              <h3 data-i18n="cronograma_15_titulo">Intervalo Técnico</h3>
+              <p data-i18n="cronograma_15_sub">Pausa Técnica</p>
+            </div>
+          </div>
+          <div class="cronograma-item">
+            <div class="cronograma-time">15H30</div>
+            <div class="cronograma-marker">💻</div>
+            <div class="cronograma-content">
+              <h3 data-i18n="cronograma_1530_titulo">Prova Oficial</h3>
+              <p data-i18n="cronograma_1530_sub">Prueba Oficial</p>
+            </div>
+          </div>
+          <div class="cronograma-item">
+            <div class="cronograma-time">18H30</div>
+            <div class="cronograma-marker">★</div>
+            <div class="cronograma-content">
+              <h3 data-i18n="cronograma_1830_titulo">Encerramento Geral</h3>
+              <p data-i18n="cronograma_1830_sub">Cierre General</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="primeira-fase-actions">
+          <a href="instrucoes_prova_mfp_ptbr_2026.pdf" target="_blank" rel="noopener" class="btn-primary btn-roxo" data-i18n="primeira_fase_btn_instrucoes">
+            Instruções da prova
+          </a>
+          <a href="instrucciones_prueba_mfp_es_2026.pdf" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="primeira_fase_btn_instrucoes_es">
+            Instruções da prova (Espanhol)
+          </a>
+          <a href="tutorial_codeforces_mfp_ptbr2026.pdf" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="primeira_fase_btn_codeforces">
+            Tutorial Codeforces
+          </a>
+          <a href="tutorial_codeforces_mfp_es_2026.pdf" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="primeira_fase_btn_codeforces_es">
+            Tutorial Codeforces (Espanhol)
+          </a>
+          <button type="button" class="btn-primary btn-roxo" onclick="showSection('sedes')" data-i18n="primeira_fase_btn_sedes">
+            Ver sedes locais
+          </button>
+          <button type="button" class="btn-primary btn-outline-roxo" onclick="scrollToSection('inscricao')" data-i18n="primeira_fase_btn_inscricao">
+            Fazer inscrição
+          </button>
         </div>
       </div>
     </section>
@@ -573,6 +683,7 @@
     <p data-i18n="footer_desc">Maratona Feminina de Programação · Instituto de Computação — UNICAMP</p>
     <div class="footer-links">
       <a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a>
+      <a href="#" onclick="showSection('home'); scrollToSection('primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a>
       <a href="#" onclick="showSection('home'); scrollToSection('inscricao')" data-i18n="nav_inscricao">Inscrição</a>
       <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a>
       <a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a>

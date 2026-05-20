@@ -1259,7 +1259,7 @@ function getCurrentSedeShareCard() {
 }
 
 function getSedeCardUrl() {
-  return 'https://mfp-unicamp.web.app/#';
+  return 'https://mfp.ic.unicamp.br/';
 }
 
 function getLocalLogoUrl(sede) {
@@ -1981,6 +1981,7 @@ const translations = {
   pt: {
     idioma: "Idioma:",
     nav_sobre: "Sobre",
+    nav_primeira_fase: "Primeira Fase",
     nav_inscricao: "Inscrição",
     nav_placar: "Edição Anterior",
     hero_badge: "4ª Edição · América Latina",
@@ -2014,6 +2015,34 @@ const translations = {
     fases_p2: "A <strong>grande final será realizada nos dias 1 e 2 de agosto, presencialmente, no Instituto de Computação da Unicamp</strong>. As 130 competidoras classificadas terão a oportunidade de mergulhar em uma imersão tecnológica com dinâmicas exclusivas, networking e palestras de empresas patrocinadoras.",
     fases_p3: "<strong>Atenção:</strong> Como forma de incentivo à integração regional, metade das vagas da final será destinada especificamente às participantes que realizarem a primeira fase de forma presencial em uma sede local.",
 
+    primeira_fase_tag: "PRIMEIRA FASE",
+    primeira_fase_titulo: "Primeira Fase",
+    primeira_fase_desc: "A etapa inicial da MFP 2026 acontece online, com a possibilidade de participação presencial em sedes locais oficiais.",
+    primeira_fase_card1_titulo: "Data da prova",
+    primeira_fase_card1_desc: "A primeira fase será realizada em 23/05/2026.",
+    primeira_fase_card2_titulo: "Formato",
+    primeira_fase_card2_desc: "A prova é online, e participantes podem se reunir presencialmente em uma sede local.",
+    primeira_fase_card3_titulo: "Sedes locais",
+    primeira_fase_card3_desc: "As sedes aproximam a comunidade e ajudam a fortalecer a experiência regional da MFP.",
+    primeira_fase_btn_instrucoes: "Instruções da prova",
+    primeira_fase_btn_instrucoes_es: "Instruções da prova (Espanhol)",
+    primeira_fase_btn_codeforces: "Tutorial Codeforces",
+    primeira_fase_btn_codeforces_es: "Tutorial Codeforces (Espanhol)",
+    primeira_fase_btn_sedes: "Ver sedes locais",
+    primeira_fase_btn_inscricao: "Fazer inscrição",
+    cronograma_12_titulo: "Abertura e Palestras",
+    cronograma_12_sub: "Apertura y Conferencias",
+    cronograma_1230_titulo: "Intervalo",
+    cronograma_1230_sub: "Descanso",
+    cronograma_13_titulo: "Warm-up",
+    cronograma_13_sub: "Warm-up",
+    cronograma_15_titulo: "Intervalo Técnico",
+    cronograma_15_sub: "Pausa Técnica",
+    cronograma_1530_titulo: "Prova Oficial",
+    cronograma_1530_sub: "Prueba Oficial",
+    cronograma_1830_titulo: "Encerramento Geral",
+    cronograma_1830_sub: "Cierre General",
+    cronograma_timezone: "Horários no fuso de Brasília (BRT).",
 
     como_tag: "COMO FUNCIONA",
     como_titulo: "Acolhedor e Inspirador.",
@@ -2082,6 +2111,7 @@ const translations = {
   es: {
     idioma: "Idioma:",
     nav_sobre: "Sobre",
+    nav_primeira_fase: "Primera Fase",
     nav_inscricao: "Inscripción",
     nav_placar: "Edición Anterior",
     hero_badge: "4ª Edición · América Latina",
@@ -2115,6 +2145,34 @@ const translations = {
     fases_p2: "La gran <strong>final se realizará los días 1 y 2 de agosto, de forma presencial, en el Instituto de Computación de la Unicamp</strong>. Las 130 competidoras clasificadas tendrán la oportunidad de sumergirse en una inmersión tecnológica con dinámicas exclusivas, networking y charlas de empresas patrocinadoras.",
     fases_p3: "<strong>Atención:</strong> Como forma de incentivo a la integración regional, la mitad de los cupos de la final se destinará específicamente a las participantes que realicen la primera fase de forma presencial en una sede local.",
 
+    primeira_fase_tag: "PRIMERA FASE",
+    primeira_fase_titulo: "Primera Fase",
+    primeira_fase_desc: "La etapa inicial de MFP 2026 se realiza online, con la posibilidad de participar presencialmente en sedes locales oficiales.",
+    primeira_fase_card1_titulo: "Fecha de la prueba",
+    primeira_fase_card1_desc: "La primera fase se realizará el 23/05/2026.",
+    primeira_fase_card2_titulo: "Formato",
+    primeira_fase_card2_desc: "La prueba es online, y las participantes pueden reunirse presencialmente en una sede local.",
+    primeira_fase_card3_titulo: "Sedes locales",
+    primeira_fase_card3_desc: "Las sedes acercan a la comunidad y ayudan a fortalecer la experiencia regional de MFP.",
+    primeira_fase_btn_instrucoes: "Instrucciones de la prueba",
+    primeira_fase_btn_instrucoes_es: "Instrucciones de la prueba (Español)",
+    primeira_fase_btn_codeforces: "Tutorial Codeforces",
+    primeira_fase_btn_codeforces_es: "Tutorial Codeforces (Español)",
+    primeira_fase_btn_sedes: "Ver sedes locales",
+    primeira_fase_btn_inscricao: "Inscribirse",
+    cronograma_12_titulo: "Apertura y Conferencias",
+    cronograma_12_sub: "Abertura e Palestras",
+    cronograma_1230_titulo: "Descanso",
+    cronograma_1230_sub: "Intervalo",
+    cronograma_13_titulo: "Warm-up",
+    cronograma_13_sub: "Warm-up",
+    cronograma_15_titulo: "Pausa Técnica",
+    cronograma_15_sub: "Intervalo Técnico",
+    cronograma_1530_titulo: "Prueba Oficial",
+    cronograma_1530_sub: "Prova Oficial",
+    cronograma_1830_titulo: "Cierre General",
+    cronograma_1830_sub: "Encerramento Geral",
+    cronograma_timezone: "Horarios en el huso de Brasilia (BRT).",
 
     como_tag: "CÓMO FUNCIONA",
     como_titulo: "Acogedor y Inspirador.",
@@ -2182,6 +2240,7 @@ const translations = {
   en: {
     idioma: "Language:",
     nav_sobre: "About",
+    nav_primeira_fase: "First Phase",
     nav_inscricao: "Registration",
     nav_placar: "Previous Edition",
     hero_badge: "4th Edition · Latin America",
@@ -2212,6 +2271,35 @@ const translations = {
     fases_p1: "The Women's Programming Marathon is divided into two strategic phases. The <strong>first phase will take place on 05/23/2026 online</strong>, with an important difference: several universities will act as local sites. This allows competitors to experience the event in person at the nearest institution, strengthening the regional community even before the final. We will soon publish the full list of confirmed sites.",
     fases_p2: "The <strong>grand final will take place on August 1 and 2, in person, at Unicamp's Institute of Computing</strong>. The 130 qualified competitors will have the opportunity to dive into a technology immersion with exclusive activities, networking and talks from sponsor companies.",
     fases_p3: "<strong>Attention:</strong> As an incentive for regional integration, half of the final spots will be reserved specifically for participants who complete the first phase in person at a local site.",
+
+    primeira_fase_tag: "FIRST PHASE",
+    primeira_fase_titulo: "First Phase",
+    primeira_fase_desc: "The opening stage of MFP 2026 takes place online, with the option to participate in person at official local sites.",
+    primeira_fase_card1_titulo: "Contest date",
+    primeira_fase_card1_desc: "The first phase will take place on 05/23/2026.",
+    primeira_fase_card2_titulo: "Format",
+    primeira_fase_card2_desc: "The contest is online, and participants may gather in person at a local site.",
+    primeira_fase_card3_titulo: "Local sites",
+    primeira_fase_card3_desc: "Local sites bring the community closer and help strengthen MFP's regional experience.",
+    primeira_fase_btn_instrucoes: "Contest instructions",
+    primeira_fase_btn_instrucoes_es: "Contest instructions (Spanish)",
+    primeira_fase_btn_codeforces: "Codeforces tutorial",
+    primeira_fase_btn_codeforces_es: "Codeforces tutorial (Spanish)",
+    primeira_fase_btn_sedes: "View local sites",
+    primeira_fase_btn_inscricao: "Register",
+    cronograma_12_titulo: "Opening and Talks",
+    cronograma_12_sub: "Abertura e Palestras / Apertura y Conferencias",
+    cronograma_1230_titulo: "Break",
+    cronograma_1230_sub: "Intervalo / Descanso",
+    cronograma_13_titulo: "Warm-up",
+    cronograma_13_sub: "Warm-up",
+    cronograma_15_titulo: "Technical Break",
+    cronograma_15_sub: "Intervalo Técnico / Pausa Técnica",
+    cronograma_1530_titulo: "Official Contest",
+    cronograma_1530_sub: "Prova Oficial / Prueba Oficial",
+    cronograma_1830_titulo: "Closing",
+    cronograma_1830_sub: "Encerramento Geral / Cierre General",
+    cronograma_timezone: "Times are shown in Brasilia time (BRT).",
 
     como_tag: "HOW IT WORKS",
     como_titulo: "Welcoming and Inspiring.",
@@ -2327,7 +2415,7 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.step-card, .inscricao-card, .gallery-item').forEach(el => {
+document.querySelectorAll('.step-card, .inscricao-card, .gallery-item, .primeira-fase-card, .cronograma-item').forEach(el => {
   el.style.opacity = '0';
   el.style.transform = 'translateY(24px)';
   el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
