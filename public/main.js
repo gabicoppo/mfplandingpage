@@ -439,7 +439,7 @@ const sedesData = {
       cidade: "Parauapebas", estado: "PA",
       embaixadorNome: "Alan Cloves Silva Barreto",
       embaixadorContato: "alan.barreto@uepa.br",
-      linkInscricao: ""
+      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLScANcxe6qazwIt_0cytw1jFMSsA3yr-qTGqmKFFs2nr5ejfhg/viewform"
     },
     {
       logo: "/logos/escola-municipal-hermann-gneiner.png", emoji: "🎓",
