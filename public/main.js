@@ -385,7 +385,7 @@ const sedesData = {
       cidade: "São José dos Campos", estado: "SP",
       embaixadorNome: "Cauani Naiara França Carvalho de Araújo",
       embaixadorContato: "le9pontes@gmail.com",
-      linkInscricao: ""
+      linkInscricao: "https://forms.gle/cyoaKzbvoXCrZkMd8"
     },
     {
       logo: "", emoji: "🎓",
