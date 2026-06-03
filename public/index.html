@@ -39,7 +39,7 @@
     <nav class="lang-bar-nav">
       <a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a>
       <a href="#" onclick="showSection('home'); scrollToSection('primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a>
-      <a href="#" onclick="showSection('home'); scrollToSection('inscricao')" data-i18n="nav_inscricao">Inscrição</a>
+      <a href="/segunda-fase" onclick="event.preventDefault(); showSection('segunda-fase')" data-i18n="nav_segunda_fase">Segunda Fase</a>
       <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a>
       <a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a>
     </nav>
@@ -58,7 +58,7 @@
   <div class="mobile-menu" id="mobile-menu">
     <a href="#" onclick="navMobile('home','sobre')"     data-i18n="nav_sobre">Sobre</a>
     <a href="#" onclick="navMobile('home','primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a>
-    <a href="#" onclick="navMobile('home','inscricao')" data-i18n="nav_inscricao">Inscrição</a>
+    <a href="/segunda-fase" onclick="event.preventDefault(); navMobile('segunda-fase',null)" data-i18n="nav_segunda_fase">Segunda Fase</a>
     <a href="#" onclick="navMobile('sedes',null)"       data-i18n="nav_sedes">Sedes Locais</a>
     <a href="#" onclick="navMobile('edicao',null)"      data-i18n="nav_placar">Edição Anterior</a>
   </div>
@@ -69,7 +69,7 @@
     <ul class="nav-links">
       <li><a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a></li>
       <li><a href="#" onclick="showSection('home'); scrollToSection('primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a></li>
-      <li><a href="#" onclick="showSection('home'); scrollToSection('inscricao')" data-i18n="nav_inscricao">Inscrição</a></li>
+      <li><a href="/segunda-fase" onclick="event.preventDefault(); showSection('segunda-fase')" data-i18n="nav_segunda_fase">Segunda Fase</a></li>
       <li><a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a></li>
       <li><a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a></li>
     </ul>
@@ -82,14 +82,14 @@
     <div class="sedes-inscricao-banner home-sedes-banner celebration-banner" id="celebration-banner">
       <div class="celebration-confetti" id="celebration-confetti" aria-hidden="true"></div>
       <div>
-        <h3 data-i18n="sedes_banner_titulo">Celebramos 1000 inscritas novamente!</h3>
+        <h3 data-i18n="sedes_banner_titulo">Classificadas para a segunda fase</h3>
         <p class="sedes-banner-copy" data-i18n="sedes_banner_desc">
-          <span class="banner-line banner-celebration-kicker">A comunidade MFP cresceu de novo.</span>
-          <span class="banner-line banner-closing">Mais de 1000 pessoas já se inscreveram para aprender, competir e construir esse movimento com a gente.</span>
+          <span class="banner-line banner-celebration-kicker">A lista oficial está disponível.</span>
+          <span class="banner-line banner-closing">Confira as informações da segunda fase da MFP 2026.</span>
         </p>
       </div>
-      <button type="button" class="btn-sedes-banner" onclick="scrollToSection('inscricao')" data-i18n="sedes_banner_btn">
-        Inscreva-se também
+      <button type="button" class="btn-sedes-banner" onclick="showSection('segunda-fase')" data-i18n="sedes_banner_btn">
+        Ver segunda fase
       </button>
     </div>
 
@@ -124,14 +124,16 @@
         Um espaço para mulheres e meninas da América Latina resolverem desafios e aprenderem juntas.
       </p>
       <div class="hero-cta">
-        <button class="btn-primary btn-roxo" onclick="scrollToSection('inscricao')" data-i18n="hero_cta1">
-          Inscreva-se agora
+        <button class="btn-primary btn-outline-white" 
+                onclick="showSection('segunda-fase')" 
+                data-i18n="hero_cta3">
+          Ver segunda fase
         </button>
-      <button class="btn-primary btn-outline-white" 
-              onclick="showSection('edicao')" 
-              data-i18n="hero_cta2">
-        Ver edição anterior
-      </button>
+        <button class="btn-primary btn-outline-white" 
+                onclick="showSection('edicao')" 
+                data-i18n="hero_cta2">
+          Ver edição anterior
+        </button>
       </div>
       <div class="hero-stats">
         <div class="hero-stat">
@@ -242,7 +244,7 @@
             <h2 data-i18n="fases_titulo" style="color: var(--roxo); margin-bottom: 1.5rem;">As Fases da MFP 2026</h2>
             
             <p data-i18n="fases_p1">
-              A <strong>Maratona Feminina de Programação</strong> é dividida em duas etapas estratégicas. A primeira fase ocorrerá no dia <strong>23/05/2026</strong> de forma online, mas com um diferencial importante: diversas universidades em todo o país atuarão como <strong>sedes locais</strong>. Isso permite que as competidoras vivam a experiência presencial na instituição mais próxima, fortalecendo a comunidade regional antes mesmo da final. Em breve, divulgaremos a lista completa de sedes confirmadas.
+              A <strong>Maratona Feminina de Programação</strong> é dividida em duas etapas estratégicas. A primeira fase ocorreu no dia <strong>23/05/2026</strong> de forma online, com um diferencial importante: diversas universidades em todo o país atuaram como <strong>sedes locais</strong>. Isso permitiu que as competidoras vivessem a experiência presencial na instituição mais próxima, fortalecendo a comunidade regional antes mesmo da final.
             </p>
             
             <p data-i18n="fases_p2">
@@ -267,112 +269,54 @@
     <!-- PRIMEIRA FASE -->
     <section id="primeira-fase" class="primeira-fase-section">
       <div class="container">
-        <div class="section-header primeira-fase-header">
-          <div class="section-tag" data-i18n="primeira_fase_tag">PRIMEIRA FASE</div>
-          <h2 class="section-title" data-i18n="primeira_fase_titulo">Primeira Fase</h2>
-          <p class="section-desc" data-i18n="primeira_fase_desc">
-            A etapa inicial da MFP 2026 acontece online, com a possibilidade de participação presencial em sedes locais oficiais.
-          </p>
-        </div>
+        <div class="sobre-grid primeira-fase-layout">
+          <div class="sobre-content primeira-fase-content">
+            <div class="section-tag" data-i18n="primeira_fase_tag">PRIMEIRA FASE</div>
+            <h2 class="primeira-fase-titulo">Primeira Fase</h2>
+            <p data-i18n="primeira_fase_p1">
+              A etapa inicial da MFP 2026 aconteceu online, com a possibilidade de participação presencial em sedes locais oficiais.
+            </p>
+            <p data-i18n="primeira_fase_p2">
+              A primeira fase foi realizada em 23/05/2026 e reuniu participantes de toda a América Latina em uma experiência gratuita, acolhedora e colaborativa.
+            </p>
+            <p data-i18n="primeira_fase_p3">
+              As sedes locais aproximaram a comunidade e ajudaram a fortalecer a experiência regional da MFP antes da próxima etapa.
+            </p>
 
-        <div class="primeira-fase-grid">
-          <div class="primeira-fase-card">
-            <span class="primeira-fase-icon">01</span>
-            <h3 data-i18n="primeira_fase_card1_titulo">Data da prova</h3>
-            <p data-i18n="primeira_fase_card1_desc">A primeira fase será realizada em 23/05/2026.</p>
-          </div>
-          <div class="primeira-fase-card">
-            <span class="primeira-fase-icon">02</span>
-            <h3 data-i18n="primeira_fase_card2_titulo">Formato</h3>
-            <p data-i18n="primeira_fase_card2_desc">A prova é online, e participantes podem se reunir presencialmente em uma sede local.</p>
-          </div>
-          <div class="primeira-fase-card">
-            <span class="primeira-fase-icon">03</span>
-            <h3 data-i18n="primeira_fase_card3_titulo">Sedes locais</h3>
-            <p data-i18n="primeira_fase_card3_desc">As sedes aproximam a comunidade e ajudam a fortalecer a experiência regional da MFP.</p>
-          </div>
-        </div>
-
-        <p class="cronograma-timezone" data-i18n="cronograma_timezone">
-          Horários no fuso de Brasília (BRT).
-        </p>
-
-        <div class="primeira-fase-cronograma" aria-label="Cronograma da primeira fase">
-          <div class="cronograma-item">
-            <div class="cronograma-time">12H</div>
-            <div class="cronograma-marker">🎙</div>
-            <div class="cronograma-content">
-              <h3 data-i18n="cronograma_12_titulo">Abertura e Palestras</h3>
-              <p data-i18n="cronograma_12_sub">Apertura y Conferencias</p>
+            <div class="primeira-fase-actions">
+              <a href="instrucoes_prova_mfp_ptbr_2026.pdf" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="primeira_fase_btn_instrucoes">
+                Instruções da prova
+              </a>
+              <a href="instrucciones_prueba_mfp_es_2026.pdf" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="primeira_fase_btn_instrucoes_es">
+                Instruções da prova (Espanhol)
+              </a>
+              <a href="tutorial_codeforces_mfp_ptbr2026.pdf" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="primeira_fase_btn_codeforces">
+                Tutorial Codeforces
+              </a>
+              <a href="tutorial_codeforces_mfp_es_2026.pdf" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="primeira_fase_btn_codeforces_es">
+                Tutorial Codeforces (Espanhol)
+              </a>
+              <button type="button" class="btn-primary btn-outline-roxo" onclick="showSection('sedes')" data-i18n="primeira_fase_btn_sedes">
+                Ver sedes locais
+              </button>
             </div>
           </div>
-          <div class="cronograma-item">
-            <div class="cronograma-time">12H30</div>
-            <div class="cronograma-marker">☕</div>
-            <div class="cronograma-content">
-              <h3 data-i18n="cronograma_1230_titulo">Intervalo</h3>
-              <p data-i18n="cronograma_1230_sub">Descanso</p>
+          <div class="primeira-fase-gallery-wrapper" id="primeira-fase-gallery">
+            <div class="primeira-fase-gallery-slides">
+              <img class="primeira-fase-gallery-img active" src="primeira-fase-galeria-1.jpg" alt="Grupo de participantes da MFP com balões coloridos" loading="lazy" decoding="async" onclick="openPrimeiraFaseLightbox(0)" />
+              <img class="primeira-fase-gallery-img" src="primeira-fase-galeria-2.jpg" alt="Participantes da MFP reunidas em laboratório de computação" loading="lazy" decoding="async" onclick="openPrimeiraFaseLightbox(1)" />
+              <img class="primeira-fase-gallery-img" src="primeira-fase-galeria-3.jpg" alt="Grupo de participantes da MFP segurando balões" loading="lazy" decoding="async" onclick="openPrimeiraFaseLightbox(2)" />
+              <img class="primeira-fase-gallery-img" src="primeira-fase-galeria-4.jpg" alt="MinasCoders participando da Maratona Feminina de Programação" loading="lazy" decoding="async" onclick="openPrimeiraFaseLightbox(3)" />
+            </div>
+            <button class="primeira-fase-gallery-control prev" onclick="changePrimeiraFaseGallery(-1)" aria-label="Anterior">‹</button>
+            <button class="primeira-fase-gallery-control next" onclick="changePrimeiraFaseGallery(1)" aria-label="Próximo">›</button>
+            <div class="primeira-fase-gallery-dots">
+              <button class="active" onclick="setPrimeiraFaseGallerySlide(0)" aria-label="Foto 1" aria-current="true"></button>
+              <button onclick="setPrimeiraFaseGallerySlide(1)" aria-label="Foto 2"></button>
+              <button onclick="setPrimeiraFaseGallerySlide(2)" aria-label="Foto 3"></button>
+              <button onclick="setPrimeiraFaseGallerySlide(3)" aria-label="Foto 4"></button>
             </div>
           </div>
-          <div class="cronograma-item">
-            <div class="cronograma-time">13H</div>
-            <div class="cronograma-marker">🔥</div>
-            <div class="cronograma-content">
-              <h3 data-i18n="cronograma_13_titulo">Warm-up</h3>
-              <p data-i18n="cronograma_13_sub">Warm-up</p>
-            </div>
-          </div>
-          <div class="cronograma-item">
-            <div class="cronograma-time">15H</div>
-            <div class="cronograma-marker">🔧</div>
-            <div class="cronograma-content">
-              <h3 data-i18n="cronograma_15_titulo">Intervalo Técnico</h3>
-              <p data-i18n="cronograma_15_sub">Pausa Técnica</p>
-            </div>
-          </div>
-          <div class="cronograma-item">
-            <div class="cronograma-time">15H30</div>
-            <div class="cronograma-marker">💻</div>
-            <div class="cronograma-content">
-              <h3 data-i18n="cronograma_1530_titulo">Prova Oficial</h3>
-              <p data-i18n="cronograma_1530_sub">Prueba Oficial</p>
-            </div>
-          </div>
-          <div class="cronograma-item">
-            <div class="cronograma-time">18H30</div>
-            <div class="cronograma-marker">★</div>
-            <div class="cronograma-content">
-              <h3 data-i18n="cronograma_1830_titulo">Encerramento Geral</h3>
-              <p data-i18n="cronograma_1830_sub">Cierre General</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="primeira-fase-actions">
-          <a href="instrucoes_prova_mfp_ptbr_2026.pdf" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="primeira_fase_btn_instrucoes">
-            Instruções da prova
-          </a>
-          <a href="instrucciones_prueba_mfp_es_2026.pdf" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="primeira_fase_btn_instrucoes_es">
-            Instruções da prova (Espanhol)
-          </a>
-          <a href="tutorial_codeforces_mfp_ptbr2026.pdf" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="primeira_fase_btn_codeforces">
-            Tutorial Codeforces
-          </a>
-          <a href="tutorial_codeforces_mfp_es_2026.pdf" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="primeira_fase_btn_codeforces_es">
-            Tutorial Codeforces (Espanhol)
-          </a>
-          <a href="Wallpaper-PT-MFP .jpg" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="primeira_fase_btn_wallpaper">
-            Wallpaper
-          </a>
-          <a href="Wallpaper-ES-MFP.jpg" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="primeira_fase_btn_wallpaper_es">
-            Wallpaper (Espanhol)
-          </a>
-          <button type="button" class="btn-primary btn-outline-roxo" onclick="showSection('sedes')" data-i18n="primeira_fase_btn_sedes">
-            Ver sedes locais
-          </button>
-          <button type="button" class="btn-primary btn-outline-roxo" onclick="scrollToSection('inscricao')" data-i18n="primeira_fase_btn_inscricao">
-            Fazer inscrição
-          </button>
         </div>
       </div>
     </section>
@@ -395,8 +339,8 @@
           </div>
           <div class="step-card">
             <div class="step-num">2</div>
-            <h3 data-i18n="step2_titulo">Inscreva-se</h3>
-            <p data-i18n="step2_desc">Preencha o formulário com seus dados. A inscrição é gratuita e aberta a participantes de toda a América Latina.</p>
+            <h3 data-i18n="step2_titulo">Participe da comunidade</h3>
+            <p data-i18n="step2_desc">A primeira fase reuniu participantes de toda a América Latina em uma experiência gratuita, acolhedora e colaborativa.</p>
           </div>
           <div class="step-card">
             <div class="step-num">3</div>
@@ -415,85 +359,75 @@
       </div>
     </section>
 
-    <!-- INSCRIÇÃO -->
-    <section id="inscricao" class="gooey-section">
-      <div class="gooey-layer" aria-hidden="true">
-        <span class="gooey-blob" style="--blob-size: 210px; --blob-left: 8%; --blob-top: 12%; --blob-x: 210px; --blob-y: 120px; --blob-duration: 7.5s; --blob-delay: -2s;"></span>
-        <span class="gooey-blob" style="--blob-size: 170px; --blob-left: 46%; --blob-top: 18%; --blob-x: -180px; --blob-y: 90px; --blob-duration: 8.2s; --blob-delay: -4s;"></span>
-        <span class="gooey-blob" style="--blob-size: 240px; --blob-left: 72%; --blob-top: 50%; --blob-x: -190px; --blob-y: -90px; --blob-duration: 9.2s; --blob-delay: -1s;"></span>
-        <span class="gooey-blob" style="--blob-size: 140px; --blob-left: 22%; --blob-top: 66%; --blob-x: 120px; --blob-y: -100px; --blob-duration: 6.8s; --blob-delay: -3s;"></span>
-      </div>
-      <div class="section-header">
-        <div class="section-tag" data-i18n="insc_tag">INSCRIÇÕES ABERTAS</div>
-        <h2 class="section-title" data-i18n="insc_titulo">Faça parte da 4ª edição!</h2>
-        <p class="section-desc" data-i18n="insc_desc">
-          Escolha sua categoria e preencha o formulário de inscrição!
-        </p>
-      </div>
-      <div class="inscricao-cards">
+  </div><!-- /section-home -->
 
-        <!-- MUDEI AQUI PRA TIRAR COMPETIDORAS E TREINEIRAS ENQUANTO POST N SAI 14/05 -->
-
-
-        <!-- TREINEIRAS -->
-        <!-- TREINEIRAS -->
-        <div class="inscricao-card">
-        <div class="ic-icon">🌱</div>
-        <h3 data-i18n="card_treineira_titulo">Treineira</h3>
-        <p data-i18n="card_treineira_desc">
-        Para meninas que ainda não ingressaram na graduação. Ensino médio, técnico ou equivalente. Venha aprender e se inspirar!
-        </p>
-        <a href="#" id="link-treineira" target="_blank" class="btn-inscricao"
-        data-i18n="card_treineira_btn" data-i18n-link="url_form_treineira">
-        Inscrever como Treineira
-        </a>
-        </div>
-        <!-- COMPETIDORAS -->
-        <div class="inscricao-card">
-          <div class="ic-icon">🏆</div>
-          <h3 data-i18n="card_comp_titulo">Competidora</h3>
-          <p data-i18n="card_comp_desc">
-            Para universitárias e pós-graduandas. Demonstre suas habilidades e compete com as melhores da América Latina!
+  <!-- ══════════════════════════════════════ -->
+  <!-- SEÇÃO: SEGUNDA FASE                   -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="section-segunda-fase" class="page-section">
+    <section id="segunda-fase-section" class="segunda-fase-section">
+      <div class="segunda-fase-celebration" id="segunda-fase-celebration" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header segunda-fase-header">
+          <div class="section-tag" data-i18n="segunda_fase_tag">MFP 2026</div>
+          <h1 class="section-title" data-i18n="segunda_fase_titulo">Segunda fase</h1>
+          <p class="section-desc" data-i18n="segunda_fase_desc">
+            Parabéns às candidatas classificadas para a segunda etapa da MFP 2026! Nesta página, você encontrará todas as informações e orientações para as próximas fases do processo seletivo.
           </p>
-          <!-- add link corretamente -->
-          <a href="#" id="link-comp" target="_blank" class="btn-inscricao" 
-            data-i18n="card_comp_btn" data-i18n-link="url_form_competidoras">
-            Inscrever como Competidora
-          </a>
+          <p class="section-desc" data-i18n="segunda_fase_desc2" style="margin-top: 0.5rem;">
+            A segunda fase acontecerá nos dias <strong>1 e 2 de agosto de 2026</strong>, no <strong>Instituto de Computação da Unicamp</strong>, reunindo participantes de diferentes regiões para mais uma etapa de aprendizado, desafios e integração.
+          </p>
+          <p class="section-desc" data-i18n="segunda_fase_desc3" style="margin-top: 0.5rem;">
+            Agradecemos a todas que participaram da primeira etapa e fizeram parte de mais uma edição da nossa comunidade. Para quem não avançou desta vez, esperamos reencontrá-las em futuras edições da MFP, que acontece anualmente. 💜
+          </p>
         </div>
 
-
-        <!-- Sedes Locais -->
-        <div class="inscricao-card">
-          <div class="ic-icon">📍</div>
-          <h3 data-i18n="card_sedes_titulo">Sedes Locais</h3>
-          <span class="inscricao-status encerrado" data-i18n="card_sedes_status">Prazo encerrado</span>
-          <p data-i18n="card_sedes_desc">
-            Que tal realizar a primeira etapa presencialmente no seu campus? Torne sua faculdade uma sede oficial inscrevendo-se agora!
-          </p>
-
-        <!-- add link corretamente -->
-          <a href="#" id="link-sedes" class="btn-inscricao btn-inscricao-disabled" aria-disabled="true" onclick="return false;"
-            data-i18n="card_sedes_btn">
-            Prazo encerrado
-          </a>
+        <div class="sedes-inscricao-banner segunda-fase-prazo" role="note" aria-labelledby="segunda-fase-prazo-title">
+          <div>
+            <h2 id="segunda-fase-prazo-title" data-i18n="segunda_fase_prazo_titulo">Prazo de confirmação</h2>
+            <p data-i18n="segunda_fase_prazo_desc">
+              O formulário de confirmação de interesse deve ser preenchido até [INSERIR DATA].
+            </p>
+          </div>
         </div>
 
-        <!-- Competidoras nas Sedes -->
-        <div class="inscricao-card">
-          <div class="ic-icon">🏫</div>
-          <h3 data-i18n="card_comp_sedes_titulo">Competidoras nas Sedes</h3>
-          <p data-i18n="card_comp_sedes_desc">
-            Vai fazer a 1ª fase presencialmente? Escolha a sede local mais próxima e garanta sua inscrição também na instituição.
-          </p>
-          <button type="button" class="btn-inscricao" onclick="showSection('sedes')" data-i18n="card_comp_sedes_btn">
-            Inscrever em uma Sede
-          </button>
+        <div class="segunda-fase-grid" aria-label="Documentos e ações da segunda fase">
+          <article class="primeira-fase-card segunda-fase-card">
+            <span class="primeira-fase-icon">01</span>
+            <h2 data-i18n="segunda_fase_classificadas_titulo">Classificadas para a segunda fase</h2>
+            <p data-i18n="segunda_fase_classificadas_desc">
+              Confira o documento oficial com a relação de candidatas classificadas para a segunda fase da MFP 2026.
+            </p>
+            <a href="LINK_DOCUMENTO_CLASSIFICADAS" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="segunda_fase_classificadas_btn">
+              Ver lista de classificadas
+            </a>
+          </article>
+
+          <article class="primeira-fase-card segunda-fase-card">
+            <span class="primeira-fase-icon">02</span>
+            <h2 data-i18n="segunda_fase_auxilios_titulo">Política de auxílios</h2>
+            <p data-i18n="segunda_fase_auxilios_desc">
+              Leia o edital com as regras, critérios e orientações sobre a política de auxílios.
+            </p>
+            <a href="LINK_EDITAL_AUXILIOS" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="segunda_fase_auxilios_btn">
+              Ler edital de auxílios
+            </a>
+          </article>
+
+          <article class="primeira-fase-card segunda-fase-card">
+            <span class="primeira-fase-icon">03</span>
+            <h2 data-i18n="segunda_fase_confirmacao_titulo">Confirmação de interesse</h2>
+            <p data-i18n="segunda_fase_confirmacao_desc">
+              As candidatas classificadas devem preencher o formulário para confirmar interesse em participar da próxima etapa.
+            </p>
+            <a href="LINK_FORMS_CONFIRMACAO" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="segunda_fase_confirmacao_btn">
+              Confirmar interesse
+            </a>
+          </article>
         </div>
       </div>
     </section>
-
-  </div><!-- /section-home -->
+  </div><!-- /section-segunda-fase -->
 
   <!-- ══════════════════════════════════════ -->
   <!-- SEÇÃO: EDIÇÃO ANTERIOR               -->
@@ -578,29 +512,29 @@
       <div class="sedes-wrapper">
         <div class="section-header">
           <div class="section-tag" data-i18n="sedes_tag">SEDES LOCAIS 2026</div>
-          <h2 class="section-title" data-i18n="sedes_titulo">Realize a 1ª fase perto de você!</h2>
+          <h2 class="section-title" data-i18n="sedes_titulo">Sedes que receberam a 1ª fase</h2>
           <p class="section-desc" data-i18n="sedes_desc">
-            Diversas universidades em toda a América Latina serão sedes oficiais da primeira fase da MFP 2026. Encontre a mais próxima de você! 
+            Diversas universidades em toda a América Latina foram sedes oficiais da primeira fase da MFP 2026.
           </p>
         </div>
 
         <div class="sedes-overview" id="sedes-overview" aria-live="polite"></div>
 
-        <div class="sedes-guide" aria-label="Como escolher sua sede">
+        <div class="sedes-guide" aria-label="Informações sobre as sedes locais">
           <div class="sedes-guide-step">
             <span class="sedes-guide-number">1</span>
-            <strong data-i18n="sedes_guia_1_titulo">Inscreva-se na prova da MFP</strong>
-            <p data-i18n="sedes_guia_1_desc">A inscrição geral da MFP é obrigatória para todas as participantes.</p>
+            <strong data-i18n="sedes_guia_1_titulo">Sedes registradas</strong>
+            <p data-i18n="sedes_guia_1_desc">As instituições listadas participaram como sedes locais da primeira fase.</p>
           </div>
           <div class="sedes-guide-step">
             <span class="sedes-guide-number">2</span>
-            <strong data-i18n="sedes_guia_2_titulo">Escolha uma sede local</strong>
-            <p data-i18n="sedes_guia_2_desc">Use os filtros para encontrar a instituição mais próxima de você.</p>
+            <strong data-i18n="sedes_guia_2_titulo">Consulte por região</strong>
+            <p data-i18n="sedes_guia_2_desc">Use os filtros para localizar instituições por nome, cidade, país ou região.</p>
           </div>
           <div class="sedes-guide-step">
             <span class="sedes-guide-number">3</span>
-            <strong data-i18n="sedes_guia_3_titulo">Faça a inscrição da sede</strong>
-            <p data-i18n="sedes_guia_3_desc">Quando houver formulário aberto, preencha também o link da instituição.</p>
+            <strong data-i18n="sedes_guia_3_titulo">Veja os contatos locais</strong>
+            <p data-i18n="sedes_guia_3_desc">Cada card apresenta a instituição, localização e contato da pessoa embaixadora.</p>
           </div>
         </div>
 
@@ -617,10 +551,6 @@
             <label for="filter-regiao" data-i18n="sedes_filtro_regiao">Região</label>
             <select id="filter-regiao" onchange="applySedeFilters()"></select>
           </div>
-          <label class="sedes-filter-toggle" for="filter-com-form">
-            <input id="filter-com-form" type="checkbox" onchange="applySedeFilters()">
-            <span data-i18n="sedes_filtro_com_form">Somente com inscrição aberta</span>
-          </label>
           <button type="button" class="btn-filter-reset" onclick="resetSedeFilters()" data-i18n="sedes_filtro_limpar">
             Limpar filtros
           </button>
@@ -633,7 +563,7 @@
             <div class="sedes-map-eyebrow" data-i18n="sedes_mapa_tag">Mapa interativo</div>
             <h3 class="sedes-map-title" data-i18n="sedes_mapa_titulo">Escolha uma sede no mapa</h3>
             <p class="sedes-map-text" data-i18n="sedes_mapa_desc">
-              Clique em um pin para ver a instituição, contato da embaixadora ou embaixador e link de inscrição.
+              Clique em um pin para ver a instituição, localização e contato da embaixadora ou embaixador.
             </p>
           </aside>
         </div>
@@ -655,17 +585,6 @@
     <!-- FOOTER duplicado opcional, ou pode deixar o footer global cobrir -->
   </div><!-- /section-sedes -->
 
-  <div class="sede-form-modal" id="sede-form-modal" role="dialog" aria-modal="true" aria-labelledby="sede-form-modal-title">
-    <div class="sede-form-modal-card">
-      <div class="sede-form-modal-icon">!</div>
-      <h3 id="sede-form-modal-title" data-i18n="sede_modal_titulo">Essa sede ainda não tem formulário de inscrição!</h3>
-      <p id="sede-form-modal-text" data-i18n="sede_modal_desc">
-        Em breve o link será divulgado. Enquanto isso, acompanhe as atualizações da MFP.
-      </p>
-      <button type="button" class="btn-modal-close" onclick="closeSedeFormModal()" data-i18n="sede_modal_btn">Entendi</button>
-    </div>
-  </div>
-
   <div class="sede-card-modal" id="sede-card-modal" role="dialog" aria-modal="true" aria-labelledby="sede-share-card-title">
     <div class="sede-card-modal-panel">
       <div class="sede-card-modal-header">
@@ -683,6 +602,16 @@
     </div>
   </div>
 
+  <div class="mfp-lightbox" id="mfp-lightbox" role="dialog" aria-modal="true" aria-label="Galeria de fotos" onclick="closePrimeiraFaseLightbox(event)">
+    <button class="mfp-lightbox-close" onclick="closePrimeiraFaseLightbox()" aria-label="Fechar">×</button>
+    <button class="mfp-lightbox-nav prev" onclick="navigatePrimeiraFaseLightbox(-1)" aria-label="Anterior">‹</button>
+    <button class="mfp-lightbox-nav next" onclick="navigatePrimeiraFaseLightbox(1)" aria-label="Próximo">›</button>
+    <div class="mfp-lightbox-content" onclick="event.stopPropagation()">
+      <img class="mfp-lightbox-img" id="mfp-lightbox-img" src="" alt="" />
+      <div class="mfp-lightbox-counter" id="mfp-lightbox-counter"></div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer>
     <div class="footer-logo">MF<span>P</span></div>
@@ -690,7 +619,7 @@
     <div class="footer-links">
       <a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a>
       <a href="#" onclick="showSection('home'); scrollToSection('primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a>
-      <a href="#" onclick="showSection('home'); scrollToSection('inscricao')" data-i18n="nav_inscricao">Inscrição</a>
+      <a href="/segunda-fase" onclick="event.preventDefault(); showSection('segunda-fase')" data-i18n="nav_segunda_fase">Segunda Fase</a>
       <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a>
       <a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a>
     </div>
@@ -703,6 +632,6 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="/main.js?v=20260506-sedes-mfp-glass"></script>
+  <script src="/main.js?v=20260603-segunda-fase"></script>
 </body>
 </html>

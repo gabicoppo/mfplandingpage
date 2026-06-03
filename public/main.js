@@ -1,3 +1,47 @@
+const primeiraFaseImages = [
+  'primeira-fase-galeria-1.jpg',
+  'primeira-fase-galeria-2.jpg',
+  'primeira-fase-galeria-3.jpg',
+  'primeira-fase-galeria-4.jpg'
+];
+
+let currentLightboxIndex = 0;
+
+function openPrimeiraFaseLightbox(index) {
+  currentLightboxIndex = index;
+  const lightbox = document.getElementById('mfp-lightbox');
+  const img = document.getElementById('mfp-lightbox-img');
+  const counter = document.getElementById('mfp-lightbox-counter');
+  if (!lightbox || !img) return;
+
+  img.src = primeiraFaseImages[index];
+  img.alt = 'Galeria MFP';
+  if (counter) counter.textContent = `${index + 1} / ${primeiraFaseImages.length}`;
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePrimeiraFaseLightbox(event) {
+  if (event && event.target !== event.currentTarget) return;
+  const lightbox = document.getElementById('mfp-lightbox');
+  if (!lightbox) return;
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function navigatePrimeiraFaseLightbox(direction) {
+  const newIndex = (currentLightboxIndex + direction + primeiraFaseImages.length) % primeiraFaseImages.length;
+  openPrimeiraFaseLightbox(newIndex);
+}
+
+document.addEventListener('keydown', event => {
+  const lightbox = document.getElementById('mfp-lightbox');
+  if (!lightbox || !lightbox.classList.contains('open')) return;
+  if (event.key === 'Escape') closePrimeiraFaseLightbox();
+  if (event.key === 'ArrowLeft') navigatePrimeiraFaseLightbox(-1);
+  if (event.key === 'ArrowRight') navigatePrimeiraFaseLightbox(1);
+});
+
 /* ─── PLACAR DATA (substitua pelos dados reais) ─── */
 const placarData = [
   { nome: "Thaís Say de Carvalho",              inst: "UTFPR",      pais: "🇧🇷"},
@@ -26,6 +70,67 @@ function navMobile(section, scroll) {
   document.getElementById('mobile-menu').classList.remove('open');
   showSection(section);
   if (scroll) scrollToSection(scroll);
+}
+
+let primeiraFaseGalleryIndex = 0;
+let primeiraFaseGalleryTimer = null;
+
+function renderPrimeiraFaseGallery() {
+  const gallery = document.getElementById('primeira-fase-gallery');
+  if (!gallery) return;
+
+  const slides = gallery.querySelectorAll('.primeira-fase-gallery-img');
+  const dots = gallery.querySelectorAll('.primeira-fase-gallery-dots button');
+  if (!slides.length) return;
+
+  primeiraFaseGalleryIndex = (primeiraFaseGalleryIndex + slides.length) % slides.length;
+
+  slides.forEach((slide, index) => {
+    slide.classList.toggle('active', index === primeiraFaseGalleryIndex);
+  });
+  dots.forEach((dot, index) => {
+    dot.classList.toggle('active', index === primeiraFaseGalleryIndex);
+    dot.setAttribute('aria-current', index === primeiraFaseGalleryIndex ? 'true' : 'false');
+  });
+}
+
+function setPrimeiraFaseGallerySlide(index) {
+  primeiraFaseGalleryIndex = index;
+  renderPrimeiraFaseGallery();
+  restartPrimeiraFaseGallery();
+}
+
+function changePrimeiraFaseGallery(direction) {
+  primeiraFaseGalleryIndex += direction;
+  renderPrimeiraFaseGallery();
+  restartPrimeiraFaseGallery();
+}
+
+function restartPrimeiraFaseGallery() {
+  if (primeiraFaseGalleryTimer) clearInterval(primeiraFaseGalleryTimer);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+
+  primeiraFaseGalleryTimer = setInterval(() => {
+    primeiraFaseGalleryIndex += 1;
+    renderPrimeiraFaseGallery();
+  }, 4800);
+}
+
+function initPrimeiraFaseGallery() {
+  const gallery = document.getElementById('primeira-fase-gallery');
+  if (!gallery) return;
+
+  renderPrimeiraFaseGallery();
+  restartPrimeiraFaseGallery();
+  gallery.addEventListener('mouseenter', () => {
+    if (primeiraFaseGalleryTimer) clearInterval(primeiraFaseGalleryTimer);
+  });
+  gallery.addEventListener('mouseleave', restartPrimeiraFaseGallery);
+  gallery.addEventListener('focusin', () => {
+    if (primeiraFaseGalleryTimer) clearInterval(primeiraFaseGalleryTimer);
+  });
+  gallery.addEventListener('focusout', restartPrimeiraFaseGallery);
 }
 
 function initCursorGlow() {
@@ -70,7 +175,6 @@ const sedesData = {
       cidade: "Campinas", estado: "SP",
       embaixadorNome: "Gabriela Coppo",
       embaixadorContato: "g167163@dac.unicamp.br",
-      linkInscricao: "https://forms.gle/whzCpBMApkG7Cbah7"
     },
     {
       logo: "/logos/ifce-campus-crato.png", emoji: "🎓",
@@ -79,7 +183,6 @@ const sedesData = {
       cidade: "Crato", estado: "CE",
       embaixadorNome: "João Vilian de Moraes Lima Marinus",
       embaixadorContato: "joao.vilian@ifce.edu.br",
-      linkInscricao: "https://forms.gle/cq2BmEo5zb3aiYKr6"
     },
     {
       logo: "", emoji: "🎓",
@@ -88,7 +191,6 @@ const sedesData = {
       cidade: "Foz do Iguaçu", estado: "PR",
       embaixadorNome: "Dyogo Romagna Bendo",
       embaixadorContato: "dyogoromagnabendo@gmail.com",
-      linkInscricao: "https://forms.gle/b5pVx4N5PEp2afzD7"
     },
     {
       logo: "", emoji: "🎓",
@@ -97,7 +199,6 @@ const sedesData = {
       cidade: "Parintins", estado: "AM",
       embaixadorNome: "Matheus Henrique Vieira Ramos Nobre",
       embaixadorContato: "2023009163@ifam.edu.br",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSctNqBXLAlREOysDyvt74DmsaNL_qjsZHTEqEUQoR9p7If4kg/viewform"
     },
     {
       logo: "", emoji: "🎓",
@@ -106,7 +207,6 @@ const sedesData = {
       cidade: "Chapecó", estado: "SC",
       embaixadorNome: "Andrei de Almeida Sampaio Braga",
       embaixadorContato: "andrei.braga@uffs.edu.br",
-      linkInscricao: "https://forms.gle/omQa7cDy3mnWCo746"
     },
     {
       logo: "", emoji: "🎓",
@@ -115,7 +215,6 @@ const sedesData = {
       cidade: "Santa Maria", estado: "RS",
       embaixadorNome: "Nathália de Almeida Zófoli",
       embaixadorContato: "nzofoli@inf.ufsm.br",
-      linkInscricao: "https://forms.gle/tosFHUTbxUyYTXQt8"
     },
     {
       logo: "", emoji: "🎓",
@@ -124,7 +223,6 @@ const sedesData = {
       cidade: "Campina Grande", estado: "PB",
       embaixadorNome: "Thais Denise Espinola Rocine de Almeida",
       embaixadorContato: "thais.almeidacc@gmail.com",
-      linkInscricao: "https://forms.gle/rDw1QNUbai3dXchw6"
     },
     {
       logo: "", emoji: "🎓",
@@ -133,7 +231,6 @@ const sedesData = {
       cidade: "Natal", estado: "RN",
       embaixadorNome: "Luana Souza",
       embaixadorContato: "luana.t@escolar.ifrn.edu.br",
-      linkInscricao: "https://forms.gle/fBruqxtgYCARtw3g8"
     },
     {
       logo: "", emoji: "🎓",
@@ -142,7 +239,6 @@ const sedesData = {
       cidade: "Curitiba", estado: "PR",
       embaixadorNome: "Antonio da Ressurreição Filho",
       embaixadorContato: "arf24@inf.ufpr.br",
-      linkInscricao: "https://docs.google.com/forms/d/1-EGn3ZK6mmD_kzmn3qRYK88zbExZltUbF0BHD_PpSRI/viewform?edit_requested=true"
     },
     {
       logo: "", emoji: "🎓",
@@ -151,7 +247,6 @@ const sedesData = {
       cidade: "Rio de Janeiro", estado: "RJ",
       embaixadorNome: "Nara Bobko",
       embaixadorContato: "nara.bobko@impatech.edu.br",
-      linkInscricao: "https://forms.gle/nF8EVBp6nNfNzasB9"
     },
     {
       logo: "", emoji: "🎓",
@@ -160,7 +255,6 @@ const sedesData = {
       cidade: "Patos", estado: "PB",
       embaixadorNome: "Rebeca Barbosa Lourenço",
       embaixadorContato: "rebeca.barbosa@servidor.uepb.edu.br",
-      linkInscricao: "https://forms.gle/Lh6Vktyt9srM2ccg9"
     },
     {
       logo: "", emoji: "🎓",
@@ -169,7 +263,6 @@ const sedesData = {
       cidade: "Quixadá", estado: "CE",
       embaixadorNome: "Maria Viviane de Menezes",
       embaixadorContato: "vivianemenezes@ufc.br",
-      linkInscricao: "https://forms.gle/aevE4iTc2rUKYzJk6"
     },
     {
       logo: "", emoji: "🎓",
@@ -178,7 +271,6 @@ const sedesData = {
       cidade: "São Paulo", estado: "SP",
       embaixadorNome: "Crishna Irion",
       embaixadorContato: "crishna.irion@prof.inteli.edu.br",
-      linkInscricao: "https://forms.gle/H2oHMWAfq5N1FNQ29"
     },
     {
       logo: "", emoji: "🎓",
@@ -187,7 +279,6 @@ const sedesData = {
       cidade: "Florianópolis", estado: "SC",
       embaixadorNome: "Maicon Rafael Zatelli",
       embaixadorContato: "maicon.zatelli@ufsc.br",
-      linkInscricao: "https://forms.gle/rK9SyxeocK3mP1cGA"
     },
     {
       logo: "/logos/inf-ufg.png", emoji: "🎓",
@@ -196,7 +287,6 @@ const sedesData = {
       cidade: "Goiânia", estado: "GO",
       embaixadorNome: "Erika Morais Martins Coelho",
       embaixadorContato: "erika_coelho@ufg.br",
-      linkInscricao: "https://forms.gle/4J23i2AYMkGsohLh7"
     },
     {
       logo: "", emoji: "🎓",
@@ -205,7 +295,6 @@ const sedesData = {
       cidade: "Propriá ", estado: "SE",
       embaixadorNome: "Paola Beatriz Muniz Gois",
       embaixadorContato: "paolamarllet@gmail.com",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSdGinp-JkOllG8QK-juk76RA0stLAt_pniYyaTvOnITGoGzlw/viewform"
     },
     {
       logo: "", emoji: "🎓",
@@ -214,7 +303,6 @@ const sedesData = {
       cidade: "Salvador", estado: "BA",
       embaixadorNome: "Sanval Ebert de Freitas Santos",
       embaixadorContato: "sanval.santos@fieb.org.br",
-      linkInscricao: "https://forms.gle/E5ZFKj5CpyFd2xP38"
     },
     {
       logo: "", emoji: "🎓",
@@ -223,7 +311,6 @@ const sedesData = {
       cidade: "Maceió", estado: "AL",
       embaixadorNome: "Beatriz Rodrigues Cavalcante",
       embaixadorContato: "brc@ic.ufal.br",
-      linkInscricao: "https://forms.gle/MgYi1aa2h3FGyK4h9"
     },
     {
       logo: "", emoji: "🎓",
@@ -232,7 +319,6 @@ const sedesData = {
       cidade: "Rio Branco", estado: "AC",
       embaixadorNome: "Manoel Limeira de Lima Júnior",
       embaixadorContato: "manoel.limeira@ufac.br",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSeASBQolJ7ksQGZPEi8Z90Xo5N62SsmCgBwkRA4LVJeWPlIvg/viewform"
     },
     {
       logo: "", emoji: "🎓",
@@ -241,7 +327,6 @@ const sedesData = {
       cidade: "Limeira", estado: "SP",
       embaixadorNome: "Jordana Santos",
       embaixadorContato: "j249265@dac.unicamp.br",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSd0im_A3dspm8vO9RUBdWJoh4lrvgFmo01xNoLvERMcgRQ7Rg/viewform"
     },
     {
       logo: "", emoji: "🎓",
@@ -250,7 +335,6 @@ const sedesData = {
       cidade: "Belo Horizonte", estado: "MG",
       embaixadorNome: "Guilherme de Castro Mendes Gomes",
       embaixadorContato: "gcm.gomes@dcc.ufmg.br",
-      linkInscricao: "https://forms.gle/xYV4PmEi9krU239G8"
     },
     {
       logo: "", emoji: "🎓",
@@ -259,7 +343,6 @@ const sedesData = {
       cidade: "Brasília", estado: "DF",
       embaixadorNome: "Laryssa de Oliveira Ferreira",
       embaixadorContato: "contato.laryssaf@gmail.com",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSesFWJLcf84v68KQ4VESrnY0brZOhrnjxE6yXWkWgS6Ra0NKA/viewform?usp=dialog"
     },
     {
       logo: "", emoji: "🎓",
@@ -268,7 +351,6 @@ const sedesData = {
       cidade: "Recife", estado: "PE",
       embaixadorNome: "Alany Vitória Borba de Siqueira",
       embaixadorContato: "avbs2@cin.ufpe.br",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLScIHvztrSSpZLBWtPT1vyu-D3q-Clr37W6emjJ-XEJgTD-5gA/viewform"
     },
     {
       logo: "", emoji: "🎓",
@@ -277,7 +359,6 @@ const sedesData = {
       cidade: "João Pessoa", estado: "PB",
       embaixadorNome: "Ana Cecília Bezerra Mota",
       embaixadorContato: "anaceciliabezerra10@gmail.com",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSd473TL31CT2S-_57qAKcvXcxtjICy1AsFJffUCaPdnD0Yjvw/viewform?usp=dialog"
     },
     {
       logo: "", emoji: "🎓",
@@ -286,7 +367,6 @@ const sedesData = {
       cidade: "Crateús", estado: "CE",
       embaixadorNome: "Rennan Ferreira Dantas",
       embaixadorContato: "rennan@crateus.ufc.br",
-      linkInscricao: "https://forms.gle/Q4QeP3dqArzSTpmUA"
     },
     {
       logo: "", emoji: "🎓",
@@ -295,7 +375,6 @@ const sedesData = {
       cidade: "Campo Grande", estado: "MS",
       embaixadorNome: "Letícia Batista Rocha",
       embaixadorContato: "batista.rocha@ufms.br",
-      linkInscricao: "https://forms.gle/4g3WVigesFnaCrN89"
     },
     {
       logo: "", emoji: "🎓",
@@ -304,7 +383,6 @@ const sedesData = {
       cidade: "Parnaíba", estado: "PI",
       embaixadorNome: "Maria Fernanda Rodrigues Costa",
       embaixadorContato: "mfernandarocosta@gmail.com",
-      linkInscricao: "https://forms.gle/9mVfkhPYELCJGXHC8"
     },
     {
       logo: "/logos/ifpi-campus-parnaiba.png", emoji: "🎓",
@@ -313,7 +391,6 @@ const sedesData = {
       cidade: "Angical do Piauí", estado: "PI",
       embaixadorNome: "Mike Christian de Sousa Araujo",
       embaixadorContato: "mike@ifpi.edu.br",
-      linkInscricao: ""
     },
     {
       logo: "", emoji: "🎓",
@@ -322,7 +399,6 @@ const sedesData = {
       cidade: "São Cristóvão", estado: "SE",
       embaixadorNome: "Mai Ly Vanessa Almeida Saucedo Faro",
       embaixadorContato: "maily@dcomp.ufs.br",
-      linkInscricao: "http://bit.ly/4cBRe5y"
     },
     {
       logo: "", emoji: "🎓",
@@ -331,7 +407,6 @@ const sedesData = {
       cidade: "Joaçaba", estado: "SC",
       embaixadorNome: "Kleyton Hoffmann",
       embaixadorContato: "kleyton.hoffmann@unoesc.edu.br",
-      linkInscricao: "https://forms.gle/yQM1xMupATMu4D4S6"
     },
     {
       logo: "", emoji: "🎓",
@@ -340,7 +415,6 @@ const sedesData = {
       cidade: "Rio de Janeiro", estado: "RJ",
       embaixadorNome: "Jefferson Elbert Simões",
       embaixadorContato: "eia@uniriotec.br",
-      linkInscricao: "https://forms.gle/7mEAFXbJ2yssebLC9"
     },
     {
       logo: "", emoji: "🎓",
@@ -349,7 +423,6 @@ const sedesData = {
       cidade: "Russas", estado: "CE",
       embaixadorNome: "Valéria Maria da Silva Pinheiro",
       embaixadorContato: "valeria.pinheiro@ufc.br",
-      linkInscricao: "https://forms.gle/4keVJtkRkWVvpPwa8"
     },
     {
       logo: "", emoji: "🎓",
@@ -358,7 +431,6 @@ const sedesData = {
       cidade: "Natal", estado: "RN",
       embaixadorNome: "Ian Gabriel Silva Dias",
       embaixadorContato: "ianeigor12@gmail.com",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSeK7L7BfKsJZHBgp0ZqG6EeVi6otel6hXsLHY96cKQUI-EzKw/viewform?usp=dialog"
     },
     {
       logo: "", emoji: "🎓",
@@ -367,7 +439,6 @@ const sedesData = {
       cidade: "Feira de Santana", estado: "BA",
       embaixadorNome: "Maria Alice Pimentel Costa de Oliveira",
       embaixadorContato: "mariaalicepco10@gmail.com",
-      linkInscricao: "https://forms.gle/5juuidDYK89yAM6H7"
     },
     {
       logo: "", emoji: "🎓",
@@ -376,7 +447,6 @@ const sedesData = {
       cidade: "Recife", estado: "PE",
       embaixadorNome: "Luis Carlos de Sousa Menezes",
       embaixadorContato: "lcsm@poli.br",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSeDwfi0NAvZWBWRFAUQUYQnIsIuvljPJUeTkS168FqEhwpHbA/viewform?usp=dialog"
     },
     {
       logo: "", emoji: "🎓",
@@ -385,7 +455,6 @@ const sedesData = {
       cidade: "São José dos Campos", estado: "SP",
       embaixadorNome: "Cauani Naiara França Carvalho de Araújo",
       embaixadorContato: "le9pontes@gmail.com",
-      linkInscricao: "https://forms.gle/cyoaKzbvoXCrZkMd8"
     },
     {
       logo: "", emoji: "🎓",
@@ -394,7 +463,6 @@ const sedesData = {
       cidade: "São Carlos", estado: "SP",
       embaixadorNome: "Dante Brito Lourenço",
       embaixadorContato: "danbrilou@gmail.com",
-      linkInscricao: "https://forms.gle/roFCnr8jyiYfvAbP7"
     },
     {
       logo: "", emoji: "🎓",
@@ -403,7 +471,6 @@ const sedesData = {
       cidade: "Teresina", estado: "PI",
       embaixadorNome: "Rosianni de Oliveira Cruz Fortes",
       embaixadorContato: "rosiannicruz@ufpi.edu.br",
-      linkInscricao: "https://forms.gle/u1QUutjyAfNKWDR97"
     },
     {
       logo: "", emoji: "🎓",
@@ -412,7 +479,6 @@ const sedesData = {
       cidade: "São Mateus", estado: "ES",
       embaixadorNome: "Ana Clara Sesana Moreira",
       embaixadorContato: "ana.s.moreira@edu.ufes.br",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSfzSlDlTrtZ50JOP1kDQlHOUCeZiorE1wj4N0TmoVfw1K1Gzw/viewform?usp=publish-editor"
     },
     {
       logo: "", emoji: "🎓",
@@ -421,7 +487,6 @@ const sedesData = {
       cidade: "Passo Fundo", estado: "RS",
       embaixadorNome: "Leonardo Deliyannis Constantin",
       embaixadorContato: "leonardoconstantin@ifsul.edu.br",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSc0ma88s_P14dOojFilY6uKAaJYMQRRzUZqXZJAWlps_0eHXg/viewform"
     },
     {
       logo: "", emoji: "🎓",
@@ -430,7 +495,6 @@ const sedesData = {
       cidade: "Alegrete", estado: "RS",
       embaixadorNome: "Mariana Rodrigues Padilha",
       embaixadorContato: "marianarp.aluno@unipampa.edu.br",
-      linkInscricao: "https://forms.gle/RcigZKV86WeQkLyF8"
     },
     {
       logo: "", emoji: "🎓",
@@ -439,7 +503,6 @@ const sedesData = {
       cidade: "Parauapebas", estado: "PA",
       embaixadorNome: "Alan Cloves Silva Barreto",
       embaixadorContato: "alan.barreto@uepa.br",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLScANcxe6qazwIt_0cytw1jFMSsA3yr-qTGqmKFFs2nr5ejfhg/viewform"
     },
     {
       logo: "/logos/escola-municipal-hermann-gneiner.png", emoji: "🎓",
@@ -448,7 +511,6 @@ const sedesData = {
       cidade: "Caicó", estado: "RN",
       embaixadorNome: "Julia Andrade de Medeiros",
       embaixadorContato: "juliaandradedemedeiros2011@gmail.com",
-      linkInscricao: ""
     },
     {
       logo: "", emoji: "🎓",
@@ -457,7 +519,6 @@ const sedesData = {
       cidade: "Iguatu", estado: "CE",
       embaixadorNome: "Rogerio Lopes Vieira Cesar",
       embaixadorContato: "rogerio.cesar@ifce.edu.br",
-      linkInscricao: ""
     },
     {
       logo: "/logos/fgv-rio.png", emoji: "🎓",
@@ -466,7 +527,6 @@ const sedesData = {
       cidade: "Rio de Janeiro", estado: "RJ",
       embaixadorNome: "Lucas Aguiar Pavanelli",
       embaixadorContato: "lucasapava@gmail.com",
-      linkInscricao: ""
     },
     {
       logo: "/logos/icomp-ufam.png", emoji: "🎓",
@@ -475,7 +535,6 @@ const sedesData = {
       cidade: "Manaus", estado: "AM",
       embaixadorNome: "Rosiane FR",
       embaixadorContato: "rosiane@icomp.ufam.edu.br",
-      linkInscricao: "https://forms.gle/2efup4vZ8V2XXjy3A"
     },
     {
       logo: "/logos/inf-ufg.png", emoji: "🎓",
@@ -484,7 +543,6 @@ const sedesData = {
       cidade: "Cidade Ocidental", estado: "GO",
       embaixadorNome: "Lucas de Almeida Ribeiro",
       embaixadorContato: "lucas.de@ufg.br",
-      linkInscricao: ""
     },
     
     // Adicione mais sedes aqui...
@@ -497,7 +555,6 @@ const sedesData = {
       cidade: "Coquimbo", estado: "Chile",
       embaixadorNome: "Eric Ross",
       embaixadorContato: "eross@ucn.cl",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLScctZM-jJx9EWOe2P7BNI6YNlRAjfhV--8t8VPCkUFztiH1lg/viewform"
     },
     {
       logo: "", emoji: "🎓",
@@ -506,7 +563,6 @@ const sedesData = {
       cidade: "Bariloche", estado: "Argentina",
       embaixadorNome: "Michel Romero",
       embaixadorContato: "michel.romero@ib.edu.ar",
-      linkInscricao: "https://forms.gle/ktfHSqnqHthvVzzF7"
     },
     {
       logo: "", emoji: "🎓",
@@ -515,7 +571,6 @@ const sedesData = {
       cidade: "Ciudad de México", estado: "México",
       embaixadorNome: "Jorge Alberto Solano Gálvez",
       embaixadorContato: "jorge.solano@ingenieria.unam.edu",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSedHepsFrScpk2R8xATHbMIzGBAPchK1KeitOsP8jEaONDjWQ/viewform"
     },
     {
       logo: "", emoji: "🎓",
@@ -524,7 +579,6 @@ const sedesData = {
       cidade: "Lima", estado: "Perú",
       embaixadorNome: "Rodolfo Mercado Gonzales",
       embaixadorContato: "tcsirome@upc.edu.pe",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSda84-QGM4TtCf1ZJHvotKm2PYVKiCdVuiFLMkY-LE23-vBFQ/viewform"
     },
     {
       logo: "", emoji: "🎓",
@@ -533,7 +587,6 @@ const sedesData = {
       cidade: "Lima", estado: "Perú",
       embaixadorNome: "Víctor Racsó Galván Oyola",
       embaixadorContato: "vgalvan@utec.edu.pe",
-      linkInscricao: "https://opi.utec.edu.pe/inscripciones/MFP2026"
     },
     {
       logo: "", emoji: "🎓",
@@ -542,7 +595,6 @@ const sedesData = {
       cidade: "Arequipa", estado: "Perú",
       embaixadorNome: "Julissa Giuliana Villanueva Llerena",
       embaixadorContato: "jgvillanueva@ucsp.edu.pe",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLScVGFJlyPFs8LoHvy1hFL5NARjoYVldZPQMQKLwHlBqvCISOw/viewform"
     },
     {
       logo: "", emoji: "🎓",
@@ -551,7 +603,6 @@ const sedesData = {
       cidade: "Río Cuarto", estado: "Argentina",
       embaixadorNome: "Francisco Bavera",
       embaixadorContato: "pancho@dc.exa.unrc.edu.ar",
-      linkInscricao: "https://forms.gle/DM23boqRSzC3xTXc9"
     },
     {
       logo: "", emoji: "🎓",
@@ -560,7 +611,6 @@ const sedesData = {
       cidade: "Tulcán", estado: "Ecuador",
       embaixadorNome: "Geovanny Basantes",
       embaixadorContato: "ggeta13basantes@gmail.com",
-      linkInscricao: ""
     },
     {
       logo: "", emoji: "🎓",
@@ -569,7 +619,6 @@ const sedesData = {
       cidade: "La Plata", estado: "Argentina",
       embaixadorNome: "Matías Miguel Fluxa",
       embaixadorContato: "mati.fluxa@icloud.com",
-      linkInscricao: "https://docs.google.com/forms/d/1IgXSz_xNGFeq40VIZMYWihYzh-mllfgs5_C3X5xMRy0/edit?chromeless=1"
     },
     {
       logo: "", emoji: "🎓",
@@ -578,7 +627,6 @@ const sedesData = {
       cidade: "Alajuela", estado: "Costa Rica",
       embaixadorNome: "Instituto Tecnológico de Costa Rica Centro Académico de Alajuela",
       embaixadorContato: "edramirez@itcr.ac.cr",
-      linkInscricao: "https://forms.gle/2WW3YNmpC8odxZpH6"
     },
     {
       logo: "", emoji: "🎓",
@@ -587,7 +635,6 @@ const sedesData = {
       cidade: "Valdivia", estado: "Chile",
       embaixadorNome: "Benjamín Letelier Lazo",
       embaixadorContato: "vletelier@udec.cl",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSdef9jETiUoqXCbDU5yu7FtH7tRyJ7mMwDtJe_vIe0lkEcjxA/viewform?usp=dialog"
     },
     {
       logo: "", emoji: "🎓",
@@ -596,7 +643,6 @@ const sedesData = {
       cidade: "Lima", estado: "Perú",
       embaixadorNome: "Aranthza Lineke Mendez Saavedra",
       embaixadorContato: "mendez.a@pucp.edu.pe",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSfpAzt4BepZfG3GW1ZgGMeZBJnNBnVcVclrtVwiBTB4F0dfsw/viewform?usp=publish-editor"
     },
     {
       logo: "", emoji: "🎓",
@@ -605,7 +651,6 @@ const sedesData = {
       cidade: "Santiago", estado: "Chile",
       embaixadorNome: "Dmitri Ramirez",
       embaixadorContato: "dmramire@dcc.uchile.cl",
-      linkInscricao: "https://forms.gle/sxRMqcCeHCdHBHRf7"
     },
     {
       logo: "", emoji: "🎓",
@@ -614,7 +659,6 @@ const sedesData = {
       cidade: "Quito", estado: "Ecuador",
       embaixadorNome: "Michael Javier Yánez Vela",
       embaixadorContato: "michael.yanez@epn.edu.ec",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSdHKLCJNhbzl8wdmkBJRsJkDMwXx4gSVtJS6dOPLRlk4mKHhg/viewform?usp=dialog"
     },
     {
       logo: "", emoji: "🎓",
@@ -623,7 +667,6 @@ const sedesData = {
       cidade: "Arequipa", estado: "Perú",
       embaixadorNome: "Juan Manuel Soto Begazo",
       embaixadorContato: "jsotobe@unsa.edu.pe",
-      linkInscricao: "https://forms.gle/Y4vHUpefSPgAdURW8"
     },
     {
       logo: "/logos/uaz-campus-siglo-xxi.svg", emoji: "🎓",
@@ -632,7 +675,6 @@ const sedesData = {
       cidade: "Zacatecas", estado: "México",
       embaixadorNome: "Roberto Solis Robles",
       embaixadorContato: "rsolis@uaz.edu.mx",
-      linkInscricao: "https://forms.gle/pgbhTh16f3wCCMjq7"
     },
     {
       logo: "/logos/unc-famaf.png", emoji: "🎓",
@@ -641,7 +683,6 @@ const sedesData = {
       cidade: "Córdoba", estado: "Argentina",
       embaixadorNome: "Sofia Martinelli",
       embaixadorContato: "sofia.martinelli@mi.unc.edu.ar",
-      linkInscricao: "https://docs.google.com/forms/d/e/1FAIpQLSf8BrglrkZqveU2n9djlFrY0DQ-LEF9s7Ic54_UUBqKyxoODg/viewform"
     },
     {
       logo: "/logos/umss-departamento-de-informatica-y-sistemas.png", emoji: "🎓",
@@ -651,7 +692,6 @@ const sedesData = {
       embaixadorNome: "Fabiola Vanessa Aliaga Salvatierra",
       embaixadorContato: "fabita.aliaga@gmail.com",
       logoBackground: "#151515",
-      linkInscricao: ""
     },
     {
       logo: "/logos/uatf.png", emoji: "🎓",
@@ -660,7 +700,6 @@ const sedesData = {
       cidade: "Potosí", estado: "Bolivia",
       embaixadorNome: "Jhaneth Cruz Menacho",
       embaixadorContato: "fabita.aliaga@gmail.com",
-      linkInscricao: ""
     },
 
     // Adicione mais sedes internacionais aqui...
@@ -811,7 +850,7 @@ let selectedSedeId = null;
 let currentSedeShareCardId = null;
 let sedeFiltersReady = false;
 let sedeUrlFocusHandled = false;
-const sedeFilters = { busca: '', pais: 'all', regiao: 'all', comForm: false };
+const sedeFilters = { busca: '', pais: 'all', regiao: 'all' };
 const sedesMarkers = new Map();
 const brazilRegions = {
   AC: 'Norte',
@@ -902,8 +941,7 @@ function getFilteredSedes() {
     const matchesBusca = !search || searchable.includes(search);
     const matchesPais = sedeFilters.pais === 'all' || sede.pais === sedeFilters.pais;
     const matchesRegiao = sedeFilters.regiao === 'all' || sede.regiao === sedeFilters.regiao;
-    const matchesForm = !sedeFilters.comForm || hasSedeForm(sede);
-    return matchesBusca && matchesPais && matchesRegiao && matchesForm;
+    return matchesBusca && matchesPais && matchesRegiao;
   });
 }
 
@@ -935,7 +973,6 @@ function populateSedeFilters() {
   const paisSelect = document.getElementById('filter-pais');
   const regiaoSelect = document.getElementById('filter-regiao');
   const buscaInput = document.getElementById('filter-busca');
-  const formInput = document.getElementById('filter-com-form');
   if (!paisSelect || !regiaoSelect) return;
 
   const lang = currentLang;
@@ -961,7 +998,6 @@ function populateSedeFilters() {
   paisSelect.value = sedeFilters.pais;
   regiaoSelect.value = sedeFilters.regiao;
   if (buscaInput) buscaInput.value = sedeFilters.busca;
-  if (formInput) formInput.checked = sedeFilters.comForm;
   sedeFiltersReady = true;
 }
 
@@ -971,19 +1007,16 @@ function renderSedeOverview() {
   const sedes = getAllSedes();
   const brasil = sedes.filter(sede => sede.group === 'brasil').length;
   const exterior = sedes.length - brasil;
-  const abertas = sedes.filter(hasSedeForm).length;
-
   const labels = currentLang === 'es'
-    ? { total: 'sedes confirmadas', brasil: 'en Brasil', exterior: 'fuera de Brasil', abertas: 'con inscripción abierta' }
+    ? { total: 'sedes participantes', brasil: 'en Brasil', exterior: 'fuera de Brasil' }
     : currentLang === 'en'
-      ? { total: 'confirmed sites', brasil: 'in Brazil', exterior: 'outside Brazil', abertas: 'with open registration' }
-      : { total: 'sedes confirmadas', brasil: 'no Brasil', exterior: 'fora do Brasil', abertas: 'com inscrição aberta' };
+      ? { total: 'participating sites', brasil: 'in Brazil', exterior: 'outside Brazil' }
+      : { total: 'sedes participantes', brasil: 'no Brasil', exterior: 'fora do Brasil' };
 
   overview.innerHTML = `
     <div><strong>${sedes.length}</strong><span>${labels.total}</span></div>
     <div><strong>${brasil}</strong><span>${labels.brasil}</span></div>
     <div><strong>${exterior}</strong><span>${labels.exterior}</span></div>
-    <div><strong>${abertas}</strong><span>${labels.abertas}</span></div>
   `;
 }
 
@@ -1004,11 +1037,9 @@ function applySedeFilters() {
   const paisSelect = document.getElementById('filter-pais');
   const regiaoSelect = document.getElementById('filter-regiao');
   const buscaInput = document.getElementById('filter-busca');
-  const formInput = document.getElementById('filter-com-form');
   if (buscaInput) sedeFilters.busca = buscaInput.value;
   if (paisSelect) sedeFilters.pais = paisSelect.value;
   if (regiaoSelect) sedeFilters.regiao = regiaoSelect.value;
-  if (formInput) sedeFilters.comForm = formInput.checked;
   selectedSedeId = null;
   renderSedes();
 }
@@ -1017,38 +1048,19 @@ function resetSedeFilters() {
   sedeFilters.busca = '';
   sedeFilters.pais = 'all';
   sedeFilters.regiao = 'all';
-  sedeFilters.comForm = false;
   selectedSedeId = null;
   renderSedes();
 }
 
-function hasSedeForm(sede) {
-  return /^https?:\/\//i.test(String(sede.linkInscricao || '').trim());
-}
-
-function getSedeStatusMeta(sede) {
-  const open = hasSedeForm(sede);
-  if (currentLang === 'es') return open
-    ? { label: 'Inscripción abierta', className: 'open' }
-    : { label: 'Próximamente', className: 'soon' };
-  if (currentLang === 'en') return open
-    ? { label: 'Registration open', className: 'open' }
-    : { label: 'Coming soon', className: 'soon' };
-  return open
-    ? { label: 'Inscrição aberta', className: 'open' }
-    : { label: 'Em breve', className: 'soon' };
+function getSedeStatusMeta() {
+  if (currentLang === 'es') return { label: 'Participó en la 1ª fase', className: 'soon' };
+  if (currentLang === 'en') return { label: 'Joined the first phase', className: 'soon' };
+  return { label: 'Participou da 1ª fase', className: 'soon' };
 }
 
 function getSedeStatusBadge(sede) {
   const status = getSedeStatusMeta(sede);
   return `<span class="sede-status-badge ${status.className}">${status.label}</span>`;
-}
-
-function getSedeSignupButton(sede, label, className = 'btn-sede') {
-  if (hasSedeForm(sede)) {
-    return `<a href="${escapeHTML(sede.linkInscricao)}" target="_blank" rel="noopener" class="${className}">${label}</a>`;
-  }
-  return `<button type="button" class="${className}" onclick="openSedeFormModal('${escapeHTML(sede.id)}')">${label}</button>`;
 }
 
 function getSedeShareUrl(sede) {
@@ -1104,26 +1116,6 @@ function showSedeActionFeedback(sedeId, message) {
   });
 }
 
-function openSedeFormModal(sedeId) {
-  const modal = document.getElementById('sede-form-modal');
-  if (!modal) return;
-  const sede = getSedeById(sedeId);
-  const text = document.getElementById('sede-form-modal-text');
-  if (text && sede) {
-    text.textContent = currentLang === 'es'
-      ? `${sede.nome} aún no tiene formulario de inscripción. Pronto divulgaremos el enlace.`
-      : currentLang === 'en'
-        ? `${sede.nome} does not have a registration form yet. We will publish the link soon.`
-        : `${sede.nome} ainda não tem formulário de inscrição. Em breve divulgaremos o link.`;
-  }
-  modal.classList.add('open');
-}
-
-function closeSedeFormModal() {
-  const modal = document.getElementById('sede-form-modal');
-  if (modal) modal.classList.remove('open');
-}
-
 function getSedeCardLabels() {
   if (currentLang === 'es') {
     return {
@@ -1133,7 +1125,7 @@ function getSedeCardLabels() {
       postTitle: 'Mi sede en la primera fase',
       title: 'Card para compartir',
       ambassador: 'Embajadora(o)',
-      signup: 'Inscríbete en MFP 2026',
+      signup: 'Sede participante de MFP 2026',
       fallback: 'Ver sede en el sitio',
       copy: 'Copiar enlace',
       share: 'Compartir',
@@ -1151,7 +1143,7 @@ function getSedeCardLabels() {
       postTitle: 'My first-round site',
       title: 'Shareable card',
       ambassador: 'Ambassador',
-      signup: 'Register for MFP 2026',
+      signup: 'Participating site in MFP 2026',
       fallback: 'See site page',
       copy: 'Copy link',
       share: 'Share',
@@ -1168,7 +1160,7 @@ function getSedeCardLabels() {
     postTitle: 'Minha sede na 1ª fase',
     title: 'Card para compartilhar',
     ambassador: 'Embaixadora(o)',
-    signup: 'Inscreva-se na MFP 2026',
+    signup: 'Sede participante da MFP 2026',
     fallback: 'Ver sede no site',
     copy: 'Copiar link',
     share: 'Compartilhar',
@@ -1649,14 +1641,12 @@ function copyCurrentSedeCardLink(event) {
 }
 
 function getSedePopup(sede, lang) {
-  const btnLabel = lang === 'es' ? 'Inscribirse' : lang === 'en' ? 'Register' : 'Inscrever';
   return `
     <div class="sede-popup">
       <strong>${escapeHTML(sede.nome)}</strong>
       ${getSedeStatusBadge(sede)}
       <div>${escapeHTML(sede.cidade)}, ${escapeHTML(sede.estado)}</div>
       <div>${escapeHTML(sede.nomeCompleto)}</div>
-      ${getSedeSignupButton(sede, btnLabel, '')}
     </div>`;
 }
 
@@ -1724,7 +1714,6 @@ function renderSedeMapDetails(sede) {
 
   const lang = currentLang;
   const localLabel = lang === 'es' ? 'Embajadora(o)' : lang === 'en' ? 'Ambassador' : 'Embaixadora(o)';
-  const btnLabel = lang === 'es' ? 'Inscribirse en esta sede' : lang === 'en' ? 'Register at this site' : 'Inscrever nesta sede';
   const groupLabel = sede.group === 'brasil'
     ? (lang === 'es' ? 'Sede en Brasil' : lang === 'en' ? 'Site in Brazil' : 'Sede no Brasil')
     : (lang === 'es' ? 'Sede fuera de Brasil' : lang === 'en' ? 'Site outside Brazil' : 'Sede fora do Brasil');
@@ -1747,7 +1736,6 @@ function renderSedeMapDetails(sede) {
       <button type="button" class="btn-sede-secondary" onclick="openSedeShareCardModal('${escapeHTML(sede.id)}', event)">${cardLabel}</button>
     </div>
     <span class="sede-action-feedback" data-sede-feedback="${escapeHTML(sede.id)}"></span>
-    ${getSedeSignupButton(sede, btnLabel)}
   `;
 }
 
@@ -1837,9 +1825,7 @@ function initSedesMap() {
 }
 
 function renderSedeCard(sede, lang) {
-  const t = translations[lang];
   const localLabel = lang === 'es' ? 'Embajadora(o)' : lang === 'en' ? 'Ambassador' : 'Embaixadora(o)';
-  const btnLabel = lang === 'es' ? 'Inscribirse en esta sede' : lang === 'en' ? 'Register at this site' : 'Inscrever nesta sede';
   const copyLabel = lang === 'es' ? 'Copiar contacto' : lang === 'en' ? 'Copy contact' : 'Copiar contato';
   const shareLabel = lang === 'es' ? 'Compartir sede' : lang === 'en' ? 'Share site' : 'Compartilhar sede';
   const cardLabel = lang === 'es' ? 'Generar card' : lang === 'en' ? 'Generate card' : 'Gerar card';
@@ -1861,7 +1847,6 @@ function renderSedeCard(sede, lang) {
         <button type="button" class="btn-sede-secondary" onclick="openSedeShareCardModal('${escapeHTML(sede.id)}', event)">${cardLabel}</button>
       </div>
       <span class="sede-action-feedback" data-sede-feedback="${escapeHTML(sede.id)}"></span>
-      ${getSedeSignupButton(sede, btnLabel)}
     </div>`;
 }
 
@@ -1957,11 +1942,46 @@ function renderPlacar() {
 renderPlacar();
 
 /* ─── SECTION NAVIGATION ─── */
-function showSection(id) {
+const sectionRoutes = {
+  home: '/',
+  edicao: '/edicao-anterior',
+  sedes: '/sedes',
+  'segunda-fase': '/segunda-fase'
+};
+
+let segundaFaseCelebrationFired = false;
+
+function triggerSegundaFaseCelebration() {
+  if (segundaFaseCelebrationFired) return;
+  segundaFaseCelebrationFired = true;
+  const container = document.getElementById('segunda-fase-celebration');
+  if (!container || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const medals = ['🥇', '🥈', '🥉', '💜', '🩷', '💗'];
+  for (let i = 0; i < 40; i += 1) {
+    const el = document.createElement('span');
+    el.textContent = medals[Math.floor(Math.random() * medals.length)];
+    el.style.setProperty('--medal-size', `${1 + Math.random() * 1.5}rem`);
+    el.style.setProperty('--medal-duration', `${2.5 + Math.random() * 3}s`);
+    el.style.setProperty('--medal-delay', `${Math.random() * 2}s`);
+    el.style.setProperty('--medal-rotation', `${Math.random() * 720 - 360}deg`);
+    el.style.left = `${Math.random() * 100}%`;
+    container.appendChild(el);
+    el.addEventListener('animationend', () => el.remove(), { once: true });
+  }
+}
+
+function showSection(id, updateUrl = true) {
+  const section = document.getElementById('section-' + id);
+  if (!section) return;
   document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-  document.getElementById('section-' + id).classList.add('active');
+  section.classList.add('active');
+  if (updateUrl && sectionRoutes[id] && window.location.pathname !== sectionRoutes[id]) {
+    history.pushState({ section: id }, '', sectionRoutes[id]);
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  if (id === 'sedes') renderSedes(); // ← adicione esta linha
+  if (id === 'sedes') renderSedes();
+  if (id === 'segunda-fase') triggerSegundaFaseCelebration();
 }
 
 function scrollToSection(sectionId) {
@@ -1982,15 +2002,16 @@ const translations = {
     idioma: "Idioma:",
     nav_sobre: "Sobre",
     nav_primeira_fase: "Primeira Fase",
-    nav_inscricao: "Inscrição",
+    nav_segunda_fase: "Segunda Fase",
     nav_placar: "Edição Anterior",
     hero_badge: "4ª Edição · América Latina",
     hero_title_pre: "Maratona",
     hero_title_accent: "Feminina de",
     hero_title_pos: "Programação",
     hero_sub: "Um espaço para mulheres e meninas da América Latina resolverem desafios e aprenderem juntas.",
-    hero_cta1: "Inscreva-se agora",
+    hero_cta1: "Ver primeira fase",
     hero_cta2: "Ver edição anterior",
+    hero_cta3: "Ver segunda fase",
     stat1: "Edição", stat2: "América Latina", stat3: "Categorias",
 
     partners_tag: "PARCEIROS E PATROCINADORES",
@@ -2011,15 +2032,18 @@ const translations = {
 
     // Novas adições: Fases da MFP
     fases_titulo: "As fases da MFP 2026",
-    fases_p1: "A Maratona Feminina de Programação é dividida em duas etapas estratégicas. A <strong>primeira fase ocorrerá no dia 23/05/2026 de forma online</strong>, mas com um diferencial importante: diversas universidades em todo o país atuarão como sedes locais. Isso permite que as competidoras vivam a experiência presencial na instituição mais próxima, fortalecendo a comunidade regional antes mesmo da final. Em breve, divulgaremos a lista completa de sedes confirmadas.",
+    fases_p1: "A Maratona Feminina de Programação é dividida em duas etapas estratégicas. A <strong>primeira fase ocorreu no dia 23/05/2026 de forma online</strong>, com um diferencial importante: diversas universidades em todo o país atuaram como sedes locais. Isso permitiu que as competidoras vivessem a experiência presencial na instituição mais próxima, fortalecendo a comunidade regional antes mesmo da final.",
     fases_p2: "A <strong>grande final será realizada nos dias 1 e 2 de agosto, presencialmente, no Instituto de Computação da Unicamp</strong>. As 130 competidoras classificadas terão a oportunidade de mergulhar em uma imersão tecnológica com dinâmicas exclusivas, networking e palestras de empresas patrocinadoras.",
     fases_p3: "<strong>Atenção:</strong> Como forma de incentivo à integração regional, metade das vagas da final será destinada especificamente às participantes que realizarem a primeira fase de forma presencial em uma sede local.",
 
-    primeira_fase_tag: "PRIMEIRA FASE",
+    primeira_fase_tag: "MFP 2026",
     primeira_fase_titulo: "Primeira Fase",
-    primeira_fase_desc: "A etapa inicial da MFP 2026 acontece online, com a possibilidade de participação presencial em sedes locais oficiais.",
+    primeira_fase_desc: "A etapa inicial da MFP 2026 aconteceu online, com a possibilidade de participação presencial em sedes locais oficiais.",
+    primeira_fase_p1: "A etapa inicial da MFP 2026 aconteceu online, com a possibilidade de participação presencial em sedes locais oficiais.",
+    primeira_fase_p2: "A primeira fase foi realizada em 23/05/2026 e reuniu participantes de toda a América Latina em uma experiência gratuita, acolhedora e colaborativa.",
+    primeira_fase_p3: "As sedes locais aproximaram a comunidade e ajudaram a fortalecer a experiência regional da MFP antes da próxima etapa.",
     primeira_fase_card1_titulo: "Data da prova",
-    primeira_fase_card1_desc: "A primeira fase será realizada em 23/05/2026.",
+    primeira_fase_card1_desc: "A primeira fase foi realizada em 23/05/2026.",
     primeira_fase_card2_titulo: "Formato",
     primeira_fase_card2_desc: "A prova é online, e participantes podem se reunir presencialmente em uma sede local.",
     primeira_fase_card3_titulo: "Sedes locais",
@@ -2028,50 +2052,31 @@ const translations = {
     primeira_fase_btn_instrucoes_es: "Instruções da prova (Espanhol)",
     primeira_fase_btn_codeforces: "Tutorial Codeforces",
     primeira_fase_btn_codeforces_es: "Tutorial Codeforces (Espanhol)",
-    primeira_fase_btn_wallpaper: "Wallpaper",
-    primeira_fase_btn_wallpaper_es: "Wallpaper (Espanhol)",
     primeira_fase_btn_sedes: "Ver sedes locais",
-    primeira_fase_btn_inscricao: "Fazer inscrição",
-    cronograma_12_titulo: "Abertura e Palestras",
-    cronograma_12_sub: "Apertura y Conferencias",
-    cronograma_1230_titulo: "Intervalo",
-    cronograma_1230_sub: "Descanso",
-    cronograma_13_titulo: "Warm-up",
-    cronograma_13_sub: "Warm-up",
-    cronograma_15_titulo: "Intervalo Técnico",
-    cronograma_15_sub: "Pausa Técnica",
-    cronograma_1530_titulo: "Prova Oficial",
-    cronograma_1530_sub: "Prueba Oficial",
-    cronograma_1830_titulo: "Encerramento Geral",
-    cronograma_1830_sub: "Cierre General",
-    cronograma_timezone: "Horários no fuso de Brasília (BRT).",
-
+    segunda_fase_tag: "MFP 2026",
+    segunda_fase_titulo: "Segunda fase",
+    segunda_fase_desc: "Parabéns às candidatas classificadas para a segunda etapa da MFP 2026! Nesta página, você encontrará todas as informações e orientações para as próximas fases do processo seletivo.",
+    segunda_fase_desc2: "A segunda fase acontecerá nos dias <strong>1 e 2 de agosto de 2026</strong>, no <strong>Instituto de Computação da Unicamp</strong>, reunindo participantes de diferentes regiões para mais uma etapa de aprendizado, desafios e integração.",
+    segunda_fase_desc3: "Agradecemos a todas que participaram da primeira etapa e fizeram parte de mais uma edição da nossa comunidade. Para quem não avançou desta vez, esperamos reencontrá-las em futuras edições da MFP, que acontece anualmente. 💜",
+    segunda_fase_prazo_titulo: "Prazo de confirmação",
+    segunda_fase_prazo_desc: "O formulário de confirmação de interesse deve ser preenchido até [INSERIR DATA].",
+    segunda_fase_classificadas_titulo: "Classificadas para a segunda fase",
+    segunda_fase_classificadas_desc: "Confira o documento oficial com a relação de candidatas classificadas para a segunda fase da MFP 2026.",
+    segunda_fase_classificadas_btn: "Ver lista de classificadas",
+    segunda_fase_auxilios_titulo: "Política de auxílios",
+    segunda_fase_auxilios_desc: "Leia o edital com as regras, critérios e orientações sobre a política de auxílios.",
+    segunda_fase_auxilios_btn: "Ler edital de auxílios",
+    segunda_fase_confirmacao_titulo: "Confirmação de interesse",
+    segunda_fase_confirmacao_desc: "As candidatas classificadas devem preencher o formulário para confirmar interesse em participar da próxima etapa.",
+    segunda_fase_confirmacao_btn: "Confirmar interesse",
     como_tag: "COMO FUNCIONA",
     como_titulo: "Acolhedor e Inspirador.",
     como_desc: "Veja o passo a passo para participar da maior maratona feminina de programação da América Latina.",
     step1_titulo:"Escolha sua categoria", step1_desc:"Treineira (ensino médio/técnico) ou Competidora (graduação/pós-graduação). Cada uma tem seu próprio espaço na competição.",
-    step2_titulo:"Inscreva-se", step2_desc:"Preencha o formulário com seus dados. A inscrição é gratuita e aberta a participantes de toda a América Latina.",
+    step2_titulo:"Participe da comunidade", step2_desc:"A primeira fase reuniu participantes de toda a América Latina em uma experiência gratuita, acolhedora e colaborativa.",
     step3_titulo:"Programe e vença", step3_desc:"No dia da competição, resolva o maior número de problemas no menor tempo possível. Boa sorte!",
-    insc_tag:"INSCRIÇÕES ABERTAS", insc_titulo:"Faça parte da 4ª edição!", insc_desc:"Escolha sua categoria e preencha o formulário de inscrição.",
-    
-    card_treineira_titulo:"Treineira", card_treineira_desc:"Para meninas que ainda não ingressaram na graduação. Ensino médio, técnico ou equivalente. Venha aprender e se inspirar!",
-    card_treineira_btn:"Inscrever como Treineira",
-    url_form_treineira: "https://forms.gle/Z8Pqm4fiYLVbmHAq7",
-
     btn_edital: "Ver Edital Completo",
     url_edital: "pt_edital.pdf", // O nome real do arquivo no servidor
-
-    card_comp_titulo:"Competidora", card_comp_desc:"Para universitárias e pós-graduandas. Demonstre suas habilidades e compete com as melhores da América Latina!",
-    card_comp_btn:"Inscrever como Competidora",
-    url_form_competidoras: "https://forms.gle/TWb2ZfRkNrEPUcqD8",
-
-    card_sedes_titulo: "Sedes Locais", card_sedes_status: "Prazo encerrado", card_sedes_desc:"O cadastro de novas sedes locais para a MFP 2026 foi encerrado. Acompanhe a lista de sedes confirmadas para participar presencialmente da primeira fase.",
-    card_sedes_btn: "Prazo encerrado",
-    url_form_sedes: "https://forms.gle/yqBhrRMnohgGLihx9", // link p forms
-    card_comp_sedes_titulo: "Competidoras nas Sedes",
-    card_comp_sedes_desc: "Vai fazer a 1ª fase presencialmente? Escolha a sede local mais próxima e garanta sua inscrição também na instituição.",
-    card_comp_sedes_btn: "Inscrever em uma Sede",
-
 
     placar_tag:"3ª EDIÇÃO · RESULTADOS", placar_titulo:"Placar Individual", placar_desc:"Confira o desempenho das participantes na edição anterior da MFP.",
     th_pos:"#", th_medal:"Medalha", th_nome:"Nome", th_inst:"Instituição", th_pais:"País",
@@ -2082,47 +2087,43 @@ const translations = {
     footer_copy:"© 2026 MFP — Todos os direitos reservados.",
 
     sedes_tag: "SEDES LOCAIS 2026",
-    sedes_titulo: "Realize a 1ª fase perto de você!",
-    sedes_desc: "Diversas universidades em toda a América Latina serão sedes oficiais da primeira fase da MFP 2026. Encontre a mais próxima de você!",
-    sedes_banner_titulo: "Celebramos 1000 inscritas novamente!",
-    sedes_banner_desc: "<span class=\"banner-line banner-celebration-kicker\">A comunidade MFP cresceu de novo.</span><span class=\"banner-line banner-closing\">Mais de 1000 pessoas já se inscreveram para aprender, competir e construir esse movimento com a gente.</span>",
-    sedes_banner_btn: "Inscreva-se também",
+    sedes_titulo: "Sedes que receberam a 1ª fase",
+    sedes_desc: "Diversas universidades em toda a América Latina foram sedes oficiais da primeira fase da MFP 2026.",
+    sedes_banner_titulo: "Classificadas para a segunda fase",
+    sedes_banner_desc: "<span class=\"banner-line banner-celebration-kicker\">A lista oficial está disponível.</span><span class=\"banner-line banner-closing\">Confira as informações da segunda fase da MFP 2026.</span>",
+    sedes_banner_btn: "Ver segunda fase",
     sedes_brasil: "🇧🇷 Sedes no Brasil",
     sedes_exterior: "🌎 Sedes fora do Brasil",
-    sedes_em_breve: "Em breve! Novas sedes serão anunciadas.",
     sedes_mapa_tag: "Mapa interativo",
     sedes_mapa_titulo: "Escolha uma sede no mapa",
-    sedes_mapa_desc: "Clique em um pin para ver a instituição, contato da embaixadora ou embaixador e link de inscrição.",
+    sedes_mapa_desc: "Clique em um pin para ver a instituição, localização e contato da embaixadora ou embaixador.",
     sedes_filtro_busca: "Buscar sede",
     sedes_filtro_busca_placeholder: "Nome, cidade, instituição ou embaixadora(o)",
     sedes_filtro_pais: "País",
     sedes_filtro_regiao: "Região",
-    sedes_filtro_com_form: "Somente com inscrição aberta",
     sedes_filtro_limpar: "Limpar filtros",
-    sedes_guia_1_titulo: "Inscreva-se na prova da MFP",
-    sedes_guia_1_desc: "A inscrição geral da MFP é obrigatória para todas as participantes.",
-    sedes_guia_2_titulo: "Escolha uma sede local",
-    sedes_guia_2_desc: "Use os filtros para encontrar a instituição mais próxima de você.",
-    sedes_guia_3_titulo: "Faça a inscrição da sede",
-    sedes_guia_3_desc: "Quando houver formulário aberto, preencha também o link da instituição.",
-    sede_modal_titulo: "Essa sede ainda não tem formulário de inscrição!",
-    sede_modal_desc: "Em breve o link será divulgado. Enquanto isso, acompanhe as atualizações da MFP.",
-    sede_modal_btn: "Entendi",
+    sedes_guia_1_titulo: "Sedes registradas",
+    sedes_guia_1_desc: "As instituições listadas participaram como sedes locais da primeira fase.",
+    sedes_guia_2_titulo: "Consulte por região",
+    sedes_guia_2_desc: "Use os filtros para localizar instituições por nome, cidade, país ou região.",
+    sedes_guia_3_titulo: "Veja os contatos locais",
+    sedes_guia_3_desc: "Cada card apresenta a instituição, localização e contato da pessoa embaixadora.",
     nav_sedes: "Sedes Locais",
   },
   es: {
     idioma: "Idioma:",
     nav_sobre: "Sobre",
     nav_primeira_fase: "Primera Fase",
-    nav_inscricao: "Inscripción",
+    nav_segunda_fase: "Segunda Fase",
     nav_placar: "Edición Anterior",
     hero_badge: "4ª Edición · América Latina",
     hero_title_pre: "Maratón",
     hero_title_accent: "Femenina de",
     hero_title_pos: "Programación",
     hero_sub: "Un espacio para que mujeres y niñas de América Latina resuelvan desafíos y aprendan juntas.",
-    hero_cta1: "Inscríbete ahora",
+    hero_cta1: "Ver primera fase",
     hero_cta2: "Ver edición anterior",
+    hero_cta3: "Ver segunda fase",
     stat1: "Edición", stat2: "América Latina", stat3: "Categorías",
 
     partners_tag: "ALIADOS Y PATROCINADORES",
@@ -2143,15 +2144,18 @@ const translations = {
 
     // Nuevas adiciones: Fases de la MFP
     fases_titulo: "Las fases de la MFP 2026",
-    fases_p1: "La Maratón Femenina de Programación se divide en dos etapas estratégicas. La <strong>primera fase se llevará a cabo el 23/05/2026 de forma online</strong>, pero con un diferencial importante: diversas universidades de todo el país actuarán como sedes locales. Esto permite que las competidoras vivan la experiencia presencial en la institución más cercana, fortaleciendo la comunidad regional incluso antes de la final. Pronto publicaremos la lista completa de sedes confirmadas.",
+    fases_p1: "La Maratón Femenina de Programación se divide en dos etapas estratégicas. La <strong>primera fase se realizó el 23/05/2026 de forma online</strong>, con un diferencial importante: diversas universidades de todo el país actuaron como sedes locales. Esto permitió que las competidoras vivieran la experiencia presencial en la institución más cercana, fortaleciendo la comunidad regional incluso antes de la final.",
     fases_p2: "La gran <strong>final se realizará los días 1 y 2 de agosto, de forma presencial, en el Instituto de Computación de la Unicamp</strong>. Las 130 competidoras clasificadas tendrán la oportunidad de sumergirse en una inmersión tecnológica con dinámicas exclusivas, networking y charlas de empresas patrocinadoras.",
     fases_p3: "<strong>Atención:</strong> Como forma de incentivo a la integración regional, la mitad de los cupos de la final se destinará específicamente a las participantes que realicen la primera fase de forma presencial en una sede local.",
 
-    primeira_fase_tag: "PRIMERA FASE",
-    primeira_fase_titulo: "Primera Fase",
-    primeira_fase_desc: "La etapa inicial de MFP 2026 se realiza online, con la posibilidad de participar presencialmente en sedes locales oficiales.",
+    primeira_fase_tag: "MFP 2026",
+    primeira_fase_titulo: "Primera fase",
+    primeira_fase_desc: "La etapa inicial de MFP 2026 se realizó online, con la posibilidad de participar presencialmente en sedes locales oficiales.",
+    primeira_fase_p1: "La etapa inicial de MFP 2026 se realizó online, con la posibilidad de participar presencialmente en sedes locales oficiales.",
+    primeira_fase_p2: "La primera fase se realizó el 23/05/2026 y reunió a participantes de toda América Latina en una experiencia gratuita, acogedora y colaborativa.",
+    primeira_fase_p3: "Las sedes locales acercaron a la comunidad y ayudaron a fortalecer la experiencia regional de MFP antes de la próxima etapa.",
     primeira_fase_card1_titulo: "Fecha de la prueba",
-    primeira_fase_card1_desc: "La primera fase se realizará el 23/05/2026.",
+    primeira_fase_card1_desc: "La primera fase se realizó el 23/05/2026.",
     primeira_fase_card2_titulo: "Formato",
     primeira_fase_card2_desc: "La prueba es online, y las participantes pueden reunirse presencialmente en una sede local.",
     primeira_fase_card3_titulo: "Sedes locales",
@@ -2160,49 +2164,31 @@ const translations = {
     primeira_fase_btn_instrucoes_es: "Instrucciones de la prueba (Español)",
     primeira_fase_btn_codeforces: "Tutorial Codeforces",
     primeira_fase_btn_codeforces_es: "Tutorial Codeforces (Español)",
-    primeira_fase_btn_wallpaper: "Wallpaper",
-    primeira_fase_btn_wallpaper_es: "Wallpaper (Espanhol)",
     primeira_fase_btn_sedes: "Ver sedes locales",
-    primeira_fase_btn_inscricao: "Inscribirse",
-    cronograma_12_titulo: "Apertura y Conferencias",
-    cronograma_12_sub: "Abertura e Palestras",
-    cronograma_1230_titulo: "Descanso",
-    cronograma_1230_sub: "Intervalo",
-    cronograma_13_titulo: "Warm-up",
-    cronograma_13_sub: "Warm-up",
-    cronograma_15_titulo: "Pausa Técnica",
-    cronograma_15_sub: "Intervalo Técnico",
-    cronograma_1530_titulo: "Prueba Oficial",
-    cronograma_1530_sub: "Prova Oficial",
-    cronograma_1830_titulo: "Cierre General",
-    cronograma_1830_sub: "Encerramento Geral",
-    cronograma_timezone: "Horarios en el huso de Brasilia (BRT).",
-
+    segunda_fase_tag: "MFP 2026",
+    segunda_fase_titulo: "Segunda fase",
+    segunda_fase_desc: "¡Felicitaciones a las candidatas clasificadas para la segunda etapa de MFP 2026! En esta página encontrarán toda la información y orientaciones para las próximas fases del proceso selectivo.",
+    segunda_fase_desc2: "La segunda fase se realizará los días <strong>1 y 2 de agosto de 2026</strong>, en el <strong>Instituto de Computación de la Unicamp</strong>, reuniendo a participantes de diferentes regiones para una etapa más de aprendizaje, desafíos e integración.",
+    segunda_fase_desc3: "Agradecemos a todas las que participaron en la primera etapa y fueron parte de una edición más de nuestra comunidad. Para quienes no avanzaron esta vez, esperamos reencontrarlas en futuras ediciones de MFP, que ocurre anualmente. 💜",
+    segunda_fase_prazo_titulo: "Plazo de confirmación",
+    segunda_fase_prazo_desc: "El formulario de confirmación de interés debe completarse hasta [INSERIR DATA].",
+    segunda_fase_classificadas_titulo: "Clasificadas para la segunda fase",
+    segunda_fase_classificadas_desc: "Consulta el documento oficial con la relación de candidatas clasificadas para la segunda fase de MFP 2026.",
+    segunda_fase_classificadas_btn: "Ver lista de clasificadas",
+    segunda_fase_auxilios_titulo: "Política de ayudas",
+    segunda_fase_auxilios_desc: "Lee la convocatoria con las reglas, criterios y orientaciones sobre la política de ayudas.",
+    segunda_fase_auxilios_btn: "Leer convocatoria de ayudas",
+    segunda_fase_confirmacao_titulo: "Confirmación de interés",
+    segunda_fase_confirmacao_desc: "Las candidatas clasificadas deben completar el formulario para confirmar su interés en participar en la próxima etapa.",
+    segunda_fase_confirmacao_btn: "Confirmar interés",
     como_tag: "CÓMO FUNCIONA",
     como_titulo: "Acogedor y Inspirador.",
     como_desc: "Conoce el paso a paso para participar en la mayor maratón femenina de programación de América Latina.",
     step1_titulo:"Elige tu categoría", step1_desc:"Aprendiz (secundaria/técnico) o Competidora (universitaria/posgrado). Cada una tiene su propio espacio en la competición.",
-    step2_titulo:"Inscríbete", step2_desc:"Completa el formulario con tus datos. La inscripción es gratuita y está abierta a participantes de toda América Latina.",
+    step2_titulo:"Participa en la comunidad", step2_desc:"La primera fase reunió a participantes de toda América Latina en una experiencia gratuita, acogedora y colaborativa.",
     step3_titulo:"Programa y gana", step3_desc:"El día de la competición, resuelve el mayor número de problemas en el menor tiempo posible. ¡Buena suerte!",
-    insc_tag:"INSCRIPCIONES ABIERTAS", insc_titulo:"¡Sé parte de la 4ª edición!", insc_desc:"Elige tu categoría y completa el formulario de inscripción.",
-    
-    card_treineira_titulo:"Aprendiz", card_treineira_desc:"Para chicas que aún no han ingresado a la universidad. Secundaria, técnico o equivalente. ¡Ven a aprender e inspirarte!",
-    card_treineira_btn:"Inscribirse como Aprendiz",
-    url_form_treineira: "https://forms.gle/YPfAt5tRoWhhdEiv8",
-
     btn_edital: "Ver Convocatoria Completa",
     url_edital: "es_edital.pdf", // O nome real do arquivo no servidor
-
-    card_comp_titulo:"Competidora", card_comp_desc:"Para universitarias y estudiantes de posgrado. ¡Demuestra tus habilidades y compite con las mejores de América Latina!",
-    card_comp_btn:"Inscribirse como Competidora",
-    url_form_competidoras: "https://forms.gle/eoQqo1TnztUkMX6b6",
-
-    card_sedes_titulo: "Sedes Locales", card_sedes_status: "Plazo cerrado", card_sedes_desc:"El registro de nuevas sedes locales para MFP 2026 está cerrado. Consulta la lista de sedes confirmadas para participar presencialmente en la primera fase.",
-    card_sedes_btn: "Plazo cerrado",
-    url_form_sedes: "https://forms.gle/f4Ba4udcntEp7Dav8", // link p forms
-    card_comp_sedes_titulo: "Competidoras en Sedes",
-    card_comp_sedes_desc: "¿Harás la 1ª fase presencialmente? Elige la sede local más cercana y garantiza también tu inscripción en la institución.",
-    card_comp_sedes_btn: "Inscribirse en una Sede",
 
     placar_tag:"3ª EDICIÓN · RESULTADOS", placar_titulo:"Tabla de Posiciones", placar_desc:"Consulta el desempeño de las participantes en la edición anterior de la MFP.",
     th_pos:"#", th_medal:"Medalla", th_nome:"Nombre", th_inst:"Institución", th_pais:"País",
@@ -2213,47 +2199,43 @@ const translations = {
     footer_copy:"© 2026 MFP — Todos los derechos reservados.",
 
     sedes_tag: "SEDES LOCALES 2026",
-    sedes_titulo: "¡Realiza la 1ª fase cerca de ti!",
-    sedes_desc: "Diversas universidades de toda América Latina serán sedes oficiales de la primera fase de la MFP 2026. ¡Encuentra la más cercana a ti!",
-    sedes_banner_titulo: "¡Celebramos 1000 inscritas nuevamente!",
-    sedes_banner_desc: "<span class=\"banner-line banner-celebration-kicker\">La comunidad MFP volvió a crecer.</span><span class=\"banner-line banner-closing\">Más de 1000 personas ya se inscribieron para aprender, competir y construir este movimiento con nosotras.</span>",
-    sedes_banner_btn: "Inscríbete también",
+    sedes_titulo: "Sedes que recibieron la 1ª fase",
+    sedes_desc: "Diversas universidades de toda América Latina fueron sedes oficiales de la primera fase de MFP 2026.",
+    sedes_banner_titulo: "Clasificadas para la segunda fase",
+    sedes_banner_desc: "<span class=\"banner-line banner-celebration-kicker\">La lista oficial está disponible.</span><span class=\"banner-line banner-closing\">Consulta la información de la segunda fase de MFP 2026.</span>",
+    sedes_banner_btn: "Ver segunda fase",
     sedes_brasil: "🇧🇷 Sedes en Brasil",
     sedes_exterior: "🌎 Sedes fuera de Brasil",
-    sedes_em_breve: "¡Próximamente! Se anunciarán más sedes.",
     sedes_mapa_tag: "Mapa interactivo",
     sedes_mapa_titulo: "Elige una sede en el mapa",
-    sedes_mapa_desc: "Haz clic en un pin para ver la institución, contacto de la embajadora o embajador y enlace de inscripción.",
+    sedes_mapa_desc: "Haz clic en un pin para ver la institución, ubicación y contacto de la embajadora o embajador.",
     sedes_filtro_busca: "Buscar sede",
     sedes_filtro_busca_placeholder: "Nombre, ciudad, institución o embajadora(o)",
     sedes_filtro_pais: "País",
     sedes_filtro_regiao: "Región",
-    sedes_filtro_com_form: "Solo con inscripción abierta",
     sedes_filtro_limpar: "Limpiar filtros",
-    sedes_guia_1_titulo: "Inscríbete en la prueba de la MFP",
-    sedes_guia_1_desc: "La inscripción general de la MFP es obligatoria para todas las participantes.",
-    sedes_guia_2_titulo: "Elige una sede local",
-    sedes_guia_2_desc: "Usa los filtros para encontrar la institución más cercana a ti.",
-    sedes_guia_3_titulo: "Inscríbete en la sede",
-    sedes_guia_3_desc: "Cuando haya formulario abierto, completa también el enlace de la institución.",
-    sede_modal_titulo: "¡Esta sede aún no tiene formulario de inscripción!",
-    sede_modal_desc: "Pronto se publicará el enlace. Mientras tanto, sigue las actualizaciones de la MFP.",
-    sede_modal_btn: "Entendido",
+    sedes_guia_1_titulo: "Sedes registradas",
+    sedes_guia_1_desc: "Las instituciones listadas participaron como sedes locales de la primera fase.",
+    sedes_guia_2_titulo: "Consulta por región",
+    sedes_guia_2_desc: "Usa los filtros para localizar instituciones por nombre, ciudad, país o región.",
+    sedes_guia_3_titulo: "Consulta los contactos locales",
+    sedes_guia_3_desc: "Cada tarjeta presenta la institución, ubicación y contacto de la persona embajadora.",
     nav_sedes: "Sedes Locales",
   },
   en: {
     idioma: "Language:",
     nav_sobre: "About",
     nav_primeira_fase: "First Phase",
-    nav_inscricao: "Registration",
+    nav_segunda_fase: "Second Phase",
     nav_placar: "Previous Edition",
     hero_badge: "4th Edition · Latin America",
     hero_title_pre: "Women's",
     hero_title_accent: "Programming",
     hero_title_pos: "Marathon",
     hero_sub: "A space for women and girls from Latin America to solve challenges and learn together.",
-    hero_cta1: "Register now",
+    hero_cta1: "View first phase",
     hero_cta2: "See previous edition",
+    hero_cta3: "View second phase",
     stat1: "Edition", stat2: "Latin America", stat3: "Categories",
 
     partners_tag: "PARTNERS AND SPONSORS",
@@ -2272,15 +2254,18 @@ const translations = {
     pill1:"🇧🇷 Brazil", pill2:"🌎 Latin America", pill3:"Algorithms", pill4:"Collaboration", pill5:"Community",
 
     fases_titulo: "MFP 2026 phases",
-    fases_p1: "The Women's Programming Marathon is divided into two strategic phases. The <strong>first phase will take place on 05/23/2026 online</strong>, with an important difference: several universities will act as local sites. This allows competitors to experience the event in person at the nearest institution, strengthening the regional community even before the final. We will soon publish the full list of confirmed sites.",
+    fases_p1: "The Women's Programming Marathon is divided into two strategic phases. The <strong>first phase took place on 05/23/2026 online</strong>, with an important difference: several universities acted as local sites. This allowed competitors to experience the event in person at the nearest institution, strengthening the regional community even before the final.",
     fases_p2: "The <strong>grand final will take place on August 1 and 2, in person, at Unicamp's Institute of Computing</strong>. The 130 qualified competitors will have the opportunity to dive into a technology immersion with exclusive activities, networking and talks from sponsor companies.",
     fases_p3: "<strong>Attention:</strong> As an incentive for regional integration, half of the final spots will be reserved specifically for participants who complete the first phase in person at a local site.",
 
-    primeira_fase_tag: "FIRST PHASE",
-    primeira_fase_titulo: "First Phase",
-    primeira_fase_desc: "The opening stage of MFP 2026 takes place online, with the option to participate in person at official local sites.",
+    primeira_fase_tag: "MFP 2026",
+    primeira_fase_titulo: "First phase",
+    primeira_fase_desc: "The opening stage of MFP 2026 took place online, with the option to participate in person at official local sites.",
+    primeira_fase_p1: "The opening stage of MFP 2026 took place online, with the option to participate in person at official local sites.",
+    primeira_fase_p2: "The first phase took place on 05/23/2026 and brought together participants from across Latin America in a free, welcoming and collaborative experience.",
+    primeira_fase_p3: "Local sites brought the community closer and helped strengthen MFP's regional experience before the next stage.",
     primeira_fase_card1_titulo: "Contest date",
-    primeira_fase_card1_desc: "The first phase will take place on 05/23/2026.",
+    primeira_fase_card1_desc: "The first phase took place on 05/23/2026.",
     primeira_fase_card2_titulo: "Format",
     primeira_fase_card2_desc: "The contest is online, and participants may gather in person at a local site.",
     primeira_fase_card3_titulo: "Local sites",
@@ -2289,49 +2274,31 @@ const translations = {
     primeira_fase_btn_instrucoes_es: "Contest instructions (Spanish)",
     primeira_fase_btn_codeforces: "Codeforces tutorial",
     primeira_fase_btn_codeforces_es: "Codeforces tutorial (Spanish)",
-    primeira_fase_btn_wallpaper: "Wallpaper",
-    primeira_fase_btn_wallpaper_es: "Wallpaper (Espanhol)",
     primeira_fase_btn_sedes: "View local sites",
-    primeira_fase_btn_inscricao: "Register",
-    cronograma_12_titulo: "Opening and Talks",
-    cronograma_12_sub: "Abertura e Palestras / Apertura y Conferencias",
-    cronograma_1230_titulo: "Break",
-    cronograma_1230_sub: "Intervalo / Descanso",
-    cronograma_13_titulo: "Warm-up",
-    cronograma_13_sub: "Warm-up",
-    cronograma_15_titulo: "Technical Break",
-    cronograma_15_sub: "Intervalo Técnico / Pausa Técnica",
-    cronograma_1530_titulo: "Official Contest",
-    cronograma_1530_sub: "Prova Oficial / Prueba Oficial",
-    cronograma_1830_titulo: "Closing",
-    cronograma_1830_sub: "Encerramento Geral / Cierre General",
-    cronograma_timezone: "Times are shown in Brasilia time (BRT).",
-
+    segunda_fase_tag: "MFP 2026",
+    segunda_fase_titulo: "Second phase",
+    segunda_fase_desc: "Congratulations to the candidates qualified for the second stage of MFP 2026! On this page you will find all the information and guidance for the next phases of the selection process.",
+    segunda_fase_desc2: "The second phase will take place on <strong>August 1 and 2, 2026</strong>, at the <strong>Institute of Computing - Unicamp</strong>, bringing together participants from different regions for another stage of learning, challenges and integration.",
+    segunda_fase_desc3: "We thank everyone who participated in the first stage and were part of yet another edition of our community. For those who did not advance this time, we hope to see you again in future editions of MFP, which takes place annually. 💜",
+    segunda_fase_prazo_titulo: "Confirmation deadline",
+    segunda_fase_prazo_desc: "The interest confirmation form must be completed by [INSERIR DATA].",
+    segunda_fase_classificadas_titulo: "Qualified for the second phase",
+    segunda_fase_classificadas_desc: "Check the official document with the list of candidates qualified for the second phase of MFP 2026.",
+    segunda_fase_classificadas_btn: "View qualified list",
+    segunda_fase_auxilios_titulo: "Aid policy",
+    segunda_fase_auxilios_desc: "Read the notice with the rules, criteria and guidance about the aid policy.",
+    segunda_fase_auxilios_btn: "Read aid notice",
+    segunda_fase_confirmacao_titulo: "Interest confirmation",
+    segunda_fase_confirmacao_desc: "Qualified candidates must complete the form to confirm their interest in joining the next stage.",
+    segunda_fase_confirmacao_btn: "Confirm interest",
     como_tag: "HOW IT WORKS",
     como_titulo: "Welcoming and Inspiring.",
     como_desc: "See the steps to join the largest women's programming marathon in Latin America.",
     step1_titulo:"Choose your category", step1_desc:"Trainee (high school/technical education) or Competitor (undergraduate/graduate). Each category has its own place in the contest.",
-    step2_titulo:"Register", step2_desc:"Fill out the form with your information. Registration is free and open to participants from all Latin America.",
+    step2_titulo:"Join the community", step2_desc:"The first phase brought together participants from across Latin America in a free, welcoming and collaborative experience.",
     step3_titulo:"Code and win", step3_desc:"On contest day, solve as many problems as possible in the shortest time. Good luck!",
-    insc_tag:"REGISTRATION OPEN", insc_titulo:"Join the 4th edition!", insc_desc:"Choose your category and fill out the registration form.",
-    
-    card_treineira_titulo:"Trainee", card_treineira_desc:"For girls who have not yet started undergraduate studies. High school, technical education or equivalent. Come learn and get inspired!",
-    card_treineira_btn:"Register as Trainee",
-    url_form_treineira: "https://forms.gle/YPfAt5tRoWhhdEiv8",
-
     btn_edital: "See Full Rules",
     url_edital: "es_edital.pdf",
-
-    card_comp_titulo:"Competitor", card_comp_desc:"For undergraduate and graduate students. Show your skills and compete with the best in Latin America!",
-    card_comp_btn:"Register as Competitor",
-    url_form_competidoras: "https://forms.gle/eoQqo1TnztUkMX6b6",
-
-    card_sedes_titulo: "Local Sites", card_sedes_status: "Deadline closed", card_sedes_desc:"Registration for new MFP 2026 local sites is closed. Check the confirmed site list to participate in person during the first phase.",
-    card_sedes_btn: "Deadline closed",
-    url_form_sedes: "https://forms.gle/f4Ba4udcntEp7Dav8",
-    card_comp_sedes_titulo: "Competitors at Local Sites",
-    card_comp_sedes_desc: "Will you take the 1st phase in person? Choose the nearest local site and also secure your registration with that institution.",
-    card_comp_sedes_btn: "Register at a Site",
 
     placar_tag:"3rd EDITION · RESULTS", placar_titulo:"Individual Standings", placar_desc:"Check participants' performance in the previous MFP edition.",
     th_pos:"#", th_medal:"Medal", th_nome:"Name", th_inst:"Institution", th_pais:"Country",
@@ -2342,32 +2309,27 @@ const translations = {
     footer_copy:"© 2026 MFP — All rights reserved.",
 
     sedes_tag: "LOCAL SITES 2026",
-    sedes_titulo: "Take the 1st phase near you!",
-    sedes_desc: "Several universities across Latin America will be official sites for the first phase of MFP 2026. Find the closest one to you!",
-    sedes_banner_titulo: "Celebrating 1000 registrations again!",
-    sedes_banner_desc: "<span class=\"banner-line banner-celebration-kicker\">The MFP community keeps growing.</span><span class=\"banner-line banner-closing\">More than 1000 people have already registered to learn, compete, and build this movement with us.</span>",
-    sedes_banner_btn: "Register too",
+    sedes_titulo: "Sites that hosted the first phase",
+    sedes_desc: "Several universities across Latin America were official sites for the first phase of MFP 2026.",
+    sedes_banner_titulo: "Qualified for the second phase",
+    sedes_banner_desc: "<span class=\"banner-line banner-celebration-kicker\">The official list is available.</span><span class=\"banner-line banner-closing\">Check the information for the second phase of MFP 2026.</span>",
+    sedes_banner_btn: "View second phase",
     sedes_brasil: "🇧🇷 Sites in Brazil",
     sedes_exterior: "🌎 Sites outside Brazil",
-    sedes_em_breve: "Coming soon! More sites will be announced.",
     sedes_mapa_tag: "Interactive map",
     sedes_mapa_titulo: "Choose a site on the map",
-    sedes_mapa_desc: "Click a pin to see the institution, ambassador contact and registration link.",
+    sedes_mapa_desc: "Click a pin to see the institution, location and ambassador contact.",
     sedes_filtro_busca: "Search site",
     sedes_filtro_busca_placeholder: "Name, city, institution or ambassador",
     sedes_filtro_pais: "Country",
     sedes_filtro_regiao: "Region",
-    sedes_filtro_com_form: "Only open registrations",
     sedes_filtro_limpar: "Clear filters",
-    sedes_guia_1_titulo: "Register for the MFP contest",
-    sedes_guia_1_desc: "The main MFP registration is required for every participant.",
-    sedes_guia_2_titulo: "Choose a local site",
-    sedes_guia_2_desc: "Use the filters to find the closest institution to you.",
-    sedes_guia_3_titulo: "Register at the site",
-    sedes_guia_3_desc: "When a form is available, also complete the institution's registration link.",
-    sede_modal_titulo: "This site does not have a registration form yet!",
-    sede_modal_desc: "The link will be published soon. Meanwhile, follow MFP updates.",
-    sede_modal_btn: "Got it",
+    sedes_guia_1_titulo: "Registered sites",
+    sedes_guia_1_desc: "The listed institutions participated as local sites in the first phase.",
+    sedes_guia_2_titulo: "Browse by region",
+    sedes_guia_2_desc: "Use the filters to find institutions by name, city, country or region.",
+    sedes_guia_3_titulo: "View local contacts",
+    sedes_guia_3_desc: "Each card presents the institution, location and ambassador contact.",
     nav_sedes: "Local Sites",
   }
 };
@@ -2421,7 +2383,7 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.step-card, .inscricao-card, .gallery-item, .primeira-fase-card, .cronograma-item').forEach(el => {
+document.querySelectorAll('.step-card, .gallery-item, .primeira-fase-card, .segunda-fase-prazo').forEach(el => {
   el.style.opacity = '0';
   el.style.transform = 'translateY(24px)';
   el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
@@ -2445,17 +2407,23 @@ window.addEventListener('DOMContentLoaded', () => {
   
   // Chama a função que você criou para aplicar a tradução e os links
   setLang(savedLang);
-  if (new URLSearchParams(window.location.search).has('sede')) {
-    showSection('sedes');
+  const params = new URLSearchParams(window.location.search);
+  const page = params.get('page');
+  if (window.location.pathname === '/segunda-fase') {
+    showSection('segunda-fase', false);
+  }
+  if (page === 'segunda-fase') {
+    showSection('segunda-fase', false);
+  }
+  if (window.location.pathname === '/sedes' || params.has('sede')) {
+    showSection('sedes', false);
+  }
+  if (window.location.pathname === '/edicao-anterior') {
+    showSection('edicao', false);
   }
   initCursorGlow();
   initCelebrationBannerConfetti();
-  const sedeModal = document.getElementById('sede-form-modal');
-  if (sedeModal) {
-    sedeModal.addEventListener('click', event => {
-      if (event.target === sedeModal) closeSedeFormModal();
-    });
-  }
+  initPrimeiraFaseGallery();
   const sedeCardModal = document.getElementById('sede-card-modal');
   if (sedeCardModal) {
     sedeCardModal.addEventListener('click', event => {
@@ -2464,9 +2432,20 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+window.addEventListener('popstate', () => {
+  if (window.location.pathname === '/segunda-fase') {
+    showSection('segunda-fase', false);
+  } else if (window.location.pathname === '/sedes') {
+    showSection('sedes', false);
+  } else if (window.location.pathname === '/edicao-anterior') {
+    showSection('edicao', false);
+  } else {
+    showSection('home', false);
+  }
+});
+
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
-    closeSedeFormModal();
     closeSedeShareCardModal();
   }
 });
