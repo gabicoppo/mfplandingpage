@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1600" role="img" aria-labelledby="title desc">
+  <title id="title">Mapa geral roxo do campus da Unicamp</title>
+  <desc id="desc">Mapa esquemático do campus da Unicamp com referências numeradas em roxo.</desc>
+  <defs>
+    <style>
+      .bg { fill: #fff5f9; }
+      .veil { fill: #efe1f3; opacity: .42; }
+      .outside { fill: none; stroke: #d8bedc; stroke-width: 2; opacity: .44; }
+      .parcel { fill: #eadcf2; stroke: #c58bd6; stroke-width: 4; stroke-linejoin: round; opacity: .83; }
+      .parcel2 { fill: #f3e9f7; stroke: #c58bd6; stroke-width: 4; stroke-linejoin: round; opacity: .76; }
+      .road { fill: none; stroke: #c58bd6; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .96; }
+      .road-soft { fill: none; stroke: #d8bedc; stroke-width: 2; stroke-linecap: round; opacity: .44; }
+      .circle-soft { fill: #f8eef8; stroke: #d8bedc; stroke-width: 3; }
+      .label { font: 800 34px Arial, sans-serif; fill: #9700b8; stroke: #fff; stroke-width: 8; paint-order: stroke; dominant-baseline: middle; text-anchor: middle; }
+      .small { font-size: 30px; }
+    </style>
+  </defs>
+  <rect class="bg" width="1240" height="1600"/>
+  <rect class="veil" width="1240" height="1600"/>
+  <g>
+    <path class="outside" d="M0 120 L330 480M0 205 L305 525M0 292 L278 570M0 392 L244 632M0 488 L202 694M0 590 L160 755M0 696 L122 815M34 0 L322 322M118 0 L356 274M202 0 L400 230"/>
+    <path class="outside" d="M0 1120 L320 986M0 1010 L268 925M0 900 L214 862M0 790 L168 808"/>
+  </g>
+  <g>
+    <path class="parcel" d="M120 78 L258 76 L330 138 L320 230 L184 214 L120 150 Z"/>
+    <path class="parcel" d="M250 80 L440 32 L470 54 L430 120 L334 138 Z"/>
+    <path class="parcel" d="M560 80 L688 78 L720 150 L668 220 L560 196 Z"/>
+    <path class="parcel2" d="M730 110 L884 115 L880 220 L748 232 Z"/>
+    <path class="parcel2" d="M896 110 L1048 126 L1190 96 L1162 164 L1044 244 L914 222 Z"/>
+    <path class="parcel" d="M205 230 L320 230 L320 365 L218 360 L158 304 Z"/>
+    <path class="parcel" d="M320 230 L450 205 L510 312 L440 422 L320 365 Z"/>
+    <path class="parcel" d="M510 210 L665 222 L700 360 L558 366 L510 312 Z"/>
+    <path class="parcel" d="M700 230 L850 218 L866 362 L705 365 Z"/>
+    <path class="parcel" d="M870 230 L1040 246 L1030 376 L874 364 Z"/>
+    <path class="parcel" d="M1048 254 L1150 230 L1126 390 L1036 374 Z"/>
+    <path class="parcel2" d="M226 370 L320 372 L320 520 L222 520 Z"/>
+    <path class="parcel" d="M320 372 L438 428 L390 570 L292 552 L320 520 Z"/>
+    <path class="parcel" d="M438 430 L558 372 L638 478 L560 612 L390 570 Z"/>
+    <path class="parcel2" d="M640 372 L704 368 L760 505 L690 612 L560 612 L638 478 Z"/>
+    <path class="parcel" d="M760 374 L1030 382 L1000 620 L790 590 L700 512 Z"/>
+    <path class="parcel2" d="M1040 386 L1134 394 L1084 622 L1008 620 Z"/>
+    <path class="parcel" d="M255 560 L390 575 L420 690 L320 780 L242 705 Z"/>
+    <path class="parcel" d="M420 575 L558 618 L510 790 L382 760 Z"/>
+    <path class="parcel" d="M560 618 L700 622 L780 790 L648 868 L510 790 Z"/>
+    <path class="parcel" d="M790 604 L1000 632 L1030 790 L850 900 L780 790 Z"/>
+    <path class="parcel2" d="M382 770 L510 800 L520 950 L390 940 L320 846 Z"/>
+    <path class="parcel" d="M530 808 L648 878 L642 1038 L500 1010 L520 950 Z"/>
+    <path class="parcel2" d="M656 882 L850 910 L850 1120 L665 1050 L642 1038 Z"/>
+    <path class="parcel" d="M330 955 L500 1020 L528 1235 L350 1190 L300 1035 Z"/>
+    <path class="parcel" d="M532 1030 L665 1062 L702 1248 L560 1338 L528 1235 Z"/>
+    <path class="parcel2" d="M704 1064 L852 1130 L885 1320 L735 1368 L702 1248 Z"/>
+    <path class="parcel" d="M560 1348 L735 1380 L800 1508 L642 1448 Z"/>
+    <path class="parcel" d="M820 1348 L1032 1542 L1120 1504 L1048 1130 L905 1325 Z"/>
+  </g>
+  <g>
+    <circle class="circle-soft" cx="320" cy="312" r="138"/>
+    <circle class="road" cx="320" cy="312" r="132"/>
+    <path class="road" d="M320 180 L320 444M188 312 L452 312M226 218 L414 406M416 216 L226 408"/>
+    <path class="road" d="M120 150 C170 210 155 324 130 410"/>
+    <path class="road" d="M430 120 C560 130 650 160 728 110"/>
+    <path class="road" d="M450 205 C545 260 600 320 705 365"/>
+    <path class="road" d="M450 430 C548 430 620 430 704 430"/>
+    <path class="road" d="M320 520 C392 540 450 585 558 618"/>
+    <path class="road" d="M390 570 C472 626 508 720 520 950"/>
+    <path class="road" d="M510 790 C620 760 705 720 780 790"/>
+    <path class="road" d="M648 868 C730 895 810 940 850 1120"/>
+    <path class="road" d="M560 1338 C640 1290 730 1280 885 1320"/>
+    <path class="road" d="M850 218 C860 420 840 610 790 790 C760 880 780 1040 852 1130"/>
+    <path class="road" d="M1040 246 C1020 470 1015 650 1030 790 C1040 950 1055 1160 1120 1504"/>
+    <path class="road-soft" d="M930 32 L950 130L1010 118L990 0"/>
+    <path class="road-soft" d="M250 1430 C388 1348 450 1342 560 1348"/>
+  </g>
+  <g>
+    <text class="label" x="484" y="864">1 - REITORIA</text>
+    <text class="label" x="595" y="1024">3 - HC/CAISM</text>
+    <text class="label" x="595" y="832">4 - FCF</text>
+    <text class="label" x="670" y="784">6 - CT/RA</text>
+    <text class="label" x="843" y="896">7 - CEMIB/DMA</text>
+    <text class="label" x="446" y="592">9 - FEA</text>
+    <text class="label" x="484" y="464">10 - IQ</text>
+    <text class="label" x="471" y="400">11 - IFGW</text>
+    <text class="label" x="446" y="272">13 - IMECC</text>
+    <text class="label" x="434" y="224">14 - IFCH</text>
+    <text class="label" x="161" y="384">17 - GMU/BC/RU</text>
+    <text class="label" x="186" y="528">18 - SIARQ/DCE</text>
+    <text class="label" x="360" y="624">20 - IB</text>
+    <text class="label" x="87" y="192">22 - FEF</text>
+    <text class="label" x="620" y="304">23 - FE/IA</text>
+    <text class="label" x="583" y="192">24 - IE</text>
+    <text class="label" x="930" y="640">25 - CBMEG</text>
+    <text class="label" x="732" y="256">27 - DETIC</text>
+    <text class="label" x="806" y="528">28 - FEAGRI</text>
+    <text class="label" x="645" y="656">29 - FEQ</text>
+    <text class="label" x="744" y="928">30 - HC</text>
+    <text class="label" x="682" y="1168">31 - CECOM</text>
+    <text class="label" x="310" y="128">34 - CORREIOS</text>
+    <text class="label" x="409" y="64">35 - CASA LAGO</text>
+    <text class="label" x="583" y="512">36 - FEM</text>
+    <text class="label" x="484" y="720">37 - PRAÇA PAZ</text>
+    <text class="label" x="645" y="96">38 - ADUNICAMP</text>
+    <text class="label" x="831" y="1120">39 - DEDIC</text>
+    <text class="label" x="719" y="1280">40 - FCM</text>
+    <text class="label" x="893" y="1328">41 - FCM/PrefDM</text>
+    <text class="label" x="1017" y="1408">42 -</text>
+    <text class="label" x="843" y="352">43 - FEC</text>
+    <text class="label" x="818" y="176">44 - RS/IC</text>
+    <text class="label" x="967" y="1184">46 - CV</text>
+    <text class="label" x="818" y="688">49 - GGUS</text>
+    <text class="label" x="1042" y="352">51 -</text>
+    <text class="label" x="1054" y="240">52 - MUSEU</text>
+    <text class="label small" x="1141" y="160">53 - CEPAGRI</text>
+    <text class="label" x="893" y="64">54 - INOVA</text>
+  </g>
+  <rect x="4" y="4" width="1232" height="1592" rx="12" fill="none" stroke="#9700b8" stroke-width="8"/>
+</svg>

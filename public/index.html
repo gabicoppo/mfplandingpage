@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Arial:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20260801-map-polish" />
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;">
@@ -40,6 +40,7 @@
       <a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a>
       <a href="#" onclick="showSection('home'); scrollToSection('primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a>
       <a href="/segunda-fase" onclick="event.preventDefault(); showSection('segunda-fase')" data-i18n="nav_segunda_fase">Segunda Fase</a>
+      <a href="/manual-internacional" onclick="event.preventDefault(); showSection('manual')" data-i18n="nav_manual">Manual</a>
       <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a>
       <a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a>
     </nav>
@@ -59,6 +60,7 @@
     <a href="#" onclick="navMobile('home','sobre')"     data-i18n="nav_sobre">Sobre</a>
     <a href="#" onclick="navMobile('home','primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a>
     <a href="/segunda-fase" onclick="event.preventDefault(); navMobile('segunda-fase',null)" data-i18n="nav_segunda_fase">Segunda Fase</a>
+    <a href="/manual-internacional" onclick="event.preventDefault(); navMobile('manual',null)" data-i18n="nav_manual">Manual</a>
     <a href="#" onclick="navMobile('sedes',null)"       data-i18n="nav_sedes">Sedes Locais</a>
     <a href="#" onclick="navMobile('edicao',null)"      data-i18n="nav_placar">Edição Anterior</a>
   </div>
@@ -70,6 +72,7 @@
       <li><a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a></li>
       <li><a href="#" onclick="showSection('home'); scrollToSection('primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a></li>
       <li><a href="/segunda-fase" onclick="event.preventDefault(); showSection('segunda-fase')" data-i18n="nav_segunda_fase">Segunda Fase</a></li>
+      <li><a href="/manual-internacional" onclick="event.preventDefault(); showSection('manual')" data-i18n="nav_manual">Manual</a></li>
       <li><a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a></li>
       <li><a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a></li>
     </ul>
@@ -384,9 +387,9 @@
 
         <div class="sedes-inscricao-banner segunda-fase-prazo" role="note" aria-labelledby="segunda-fase-prazo-title">
           <div>
-            <h2 id="segunda-fase-prazo-title" data-i18n="segunda_fase_prazo_titulo">Prazo de confirmação</h2>
+            <h2 id="segunda-fase-prazo-title" data-i18n="segunda_fase_prazo_titulo">Confirmação encerrada</h2>
             <p data-i18n="segunda_fase_prazo_desc">
-              O formulário de confirmação de interesse deve ser preenchido até 20/06/2026.
+              O prazo para preencher o formulário de confirmação de interesse encerrou em 20/06/2026.
             </p>
           </div>
         </div>
@@ -431,16 +434,59 @@
             <span class="primeira-fase-icon">03</span>
             <h2 data-i18n="segunda_fase_confirmacao_titulo">Confirmação de interesse</h2>
             <p data-i18n="segunda_fase_confirmacao_desc">
-              As candidatas classificadas devem preencher o formulário para confirmar interesse em participar da próxima etapa.
+              O formulário de confirmação de interesse ficou disponível até 20/06/2026. O prazo já encerrou.
             </p>
-            <a href="https://forms.gle/8c663QQV83FL12xd8" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="segunda_fase_confirmacao_btn">
-              Confirmar interesse
-            </a>
+            <button type="button" class="btn-primary btn-outline-roxo btn-disabled" data-i18n="segunda_fase_confirmacao_btn" disabled>
+              Formulário encerrado
+            </button>
           </article>
         </div>
       </div>
     </section>
   </div><!-- /section-segunda-fase -->
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- SEÇÃO: MANUAL INTERNACIONAL           -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="section-manual" class="page-section">
+    <section id="manual-section" class="manual-section">
+      <div class="container">
+        <div class="section-header manual-header">
+          <div class="section-tag" data-i18n="manual_tag">MFP 2026 · FINAL</div>
+          <h1 class="section-title" data-i18n="manual_title">Manual internacional</h1>
+          <p class="section-desc" data-i18n="manual_desc">
+            Guia para participantes classificadas: chegada a Campinas, sobrevivência no Brasil e orientações da fase final.
+          </p>
+        </div>
+
+        <div class="manual-toolbar" aria-label="Manual internacional MFP 2026">
+          <div class="manual-language-switch" role="group" aria-label="Idioma do manual">
+            <span data-i18n="manual_language_label">Idioma do manual</span>
+            <button type="button" class="manual-lang-btn active" data-manual-lang="pt" onclick="setManualLang('pt')">PT</button>
+            <button type="button" class="manual-lang-btn" data-manual-lang="es" onclick="setManualLang('es')">ES</button>
+          </div>
+          <div class="manual-downloads">
+            <a href="manual-internacional-mfp-2026-pt.pdf" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="manual_download_pt">
+              Baixar PDF em português
+            </a>
+            <a href="manual-internacional-mfp-2026-es.pdf" target="_blank" rel="noopener" class="btn-primary btn-outline-roxo" data-i18n="manual_download_es">
+              Baixar PDF em espanhol
+            </a>
+          </div>
+        </div>
+
+        <div class="manual-quick-grid" id="manual-quick-grid" aria-live="polite"></div>
+
+        <div class="manual-layout">
+          <aside class="manual-toc" aria-label="Conteúdo do manual">
+            <div class="manual-toc-title" data-i18n="manual_toc_title">Neste manual</div>
+            <div class="manual-toc-list" id="manual-toc-list"></div>
+          </aside>
+          <div class="manual-content" id="manual-content"></div>
+        </div>
+      </div>
+    </section>
+  </div><!-- /section-manual -->
 
   <!-- ══════════════════════════════════════ -->
   <!-- SEÇÃO: EDIÇÃO ANTERIOR               -->
@@ -633,6 +679,7 @@
       <a href="#" onclick="showSection('home'); scrollToSection('sobre')" data-i18n="nav_sobre">Sobre</a>
       <a href="#" onclick="showSection('home'); scrollToSection('primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a>
       <a href="/segunda-fase" onclick="event.preventDefault(); showSection('segunda-fase')" data-i18n="nav_segunda_fase">Segunda Fase</a>
+      <a href="/manual-internacional" onclick="event.preventDefault(); showSection('manual')" data-i18n="nav_manual">Manual</a>
       <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a>
       <a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a>
     </div>
@@ -645,6 +692,7 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="/main.js?v=20260603-segunda-fase"></script>
+  <script src="/manual-content.js?v=20260801-map-polish"></script>
+  <script src="/main.js?v=20260801-map-polish"></script>
 </body>
 </html>

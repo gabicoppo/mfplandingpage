@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1600" role="img" aria-labelledby="title desc">
+  <title id="title">Mapa geral com pontos principais do evento</title>
+  <desc id="desc">O mesmo mapa geral do campus da Unicamp, com os cinco pontos principais do evento destacados.</desc>
+  <defs>
+    <style>
+      .marker { fill: #9120a7; }
+      .marker-active { fill: #ef5b8a; }
+      .marker-halo { fill: white; opacity: .95; }
+      .marker-text { font: 900 44px Arial, sans-serif; fill: white; dominant-baseline: middle; text-anchor: middle; }
+      .legend-bg { fill: #fff7fb; stroke: #9120a7; stroke-width: 8; }
+      .legend-title { font: 900 76px Arial, sans-serif; fill: #9120a7; }
+      .legend-text { font: 400 76px Arial, sans-serif; fill: #333; }
+      .legend-code { fill: #9120a7; }
+    </style>
+  </defs>
+  <image href="campus-map-geral-rosa.svg" x="0" y="0" width="1240" height="1600" preserveAspectRatio="xMidYMid meet"/>
+  <g>
+    <g transform="translate(118 400)">
+      <rect class="marker-halo" x="-43" y="-36" width="86" height="72" rx="14"/>
+      <rect class="marker marker-active" x="-38" y="-31" width="76" height="62" rx="9"/>
+      <text class="marker-text" x="0" y="5">01</text>
+    </g>
+    <g transform="translate(223 352)">
+      <rect class="marker-halo" x="-43" y="-36" width="86" height="72" rx="14"/>
+      <rect class="marker" x="-38" y="-31" width="76" height="62" rx="9"/>
+      <text class="marker-text" x="0" y="5">02</text>
+    </g>
+    <g transform="translate(781 112)">
+      <rect class="marker-halo" x="-43" y="-36" width="86" height="72" rx="14"/>
+      <rect class="marker" x="-38" y="-31" width="76" height="62" rx="9"/>
+      <text class="marker-text" x="0" y="5">03</text>
+    </g>
+    <g transform="translate(756 288)">
+      <rect class="marker-halo" x="-43" y="-36" width="86" height="72" rx="14"/>
+      <rect class="marker" x="-38" y="-31" width="76" height="62" rx="9"/>
+      <text class="marker-text" x="0" y="5">04</text>
+    </g>
+    <g transform="translate(459 128)">
+      <rect class="marker-halo" x="-43" y="-36" width="86" height="72" rx="14"/>
+      <rect class="marker" x="-38" y="-31" width="76" height="62" rx="9"/>
+      <text class="marker-text" x="0" y="5">05</text>
+    </g>
+  </g>
+</svg>

@@ -1941,12 +1941,285 @@ function renderPlacar() {
 }
 renderPlacar();
 
+/* ─── MANUAL INTERNACIONAL ─── */
+let manualLang = 'pt';
+
+function getManualContent() {
+  const content = window.manualContent || {};
+  return content[manualLang] || content.pt || content.es || null;
+}
+
+function renderManualList(block, ordered = false) {
+  const tag = ordered ? 'ol' : 'ul';
+  const items = Array.isArray(block.items) ? block.items : [];
+  return `
+    <div class="manual-list-block">
+      ${block.title ? `<h4>${escapeHTML(block.title)}</h4>` : ''}
+      <${tag}>
+        ${items.map(item => `<li>${escapeHTML(item)}</li>`).join('')}
+      </${tag}>
+    </div>`;
+}
+
+function renderManualBlock(block) {
+  if (!block || !block.type) return '';
+
+  if (block.type === 'subheading') {
+    return `<h3 class="manual-subheading">${escapeHTML(block.text)}</h3>`;
+  }
+
+  if (block.type === 'p') {
+    return `<p>${escapeHTML(block.text)}</p>`;
+  }
+
+  if (block.type === 'list') {
+    return renderManualList(block);
+  }
+
+  if (block.type === 'steps') {
+    return renderManualList(block, true);
+  }
+
+  if (block.type === 'note') {
+    return `
+      <aside class="manual-note">
+        ${block.title ? `<strong>${escapeHTML(block.title)}</strong>` : ''}
+        <p>${escapeHTML(block.text)}</p>
+      </aside>`;
+  }
+
+  if (block.type === 'schedule') {
+    const items = Array.isArray(block.items) ? block.items : [];
+    return `
+      <div class="manual-schedule">
+        ${block.title ? `<h3 class="manual-subheading">${escapeHTML(block.title)}</h3>` : ''}
+        ${items.map(item => `
+          <div class="manual-schedule-row">
+            <time>${escapeHTML(item.time)}</time>
+            <span>${escapeHTML(item.text)}</span>
+          </div>
+        `).join('')}
+      </div>`;
+  }
+
+  if (block.type === 'campus-maps') {
+    return renderManualCampusMaps(block);
+  }
+
+  return '';
+}
+
+function renderManualCampusPoint(point, mode, selected = false) {
+  const title = mode === 'general' ? point.label : `${point.id} - ${point.title}`;
+  const label = mode === 'general'
+    ? `<span>${escapeHTML(point.label)}</span>`
+    : `<strong>${escapeHTML(point.id)}</strong><span>${escapeHTML(point.title)}</span>`;
+
+  return `
+    <button
+      type="button"
+      class="manual-campus-point ${mode === 'general' ? 'general-point' : 'event-point'}${selected ? ' selected' : ''}"
+      style="--x:${Number(point.x) || 50}%;--y:${Number(point.y) || 50}%;"
+      data-title="${escapeHTML(title)}"
+      data-description="${escapeHTML(point.description)}"
+      data-map-url="${escapeHTML(point.mapUrl)}"
+      onclick="selectManualCampusPoint(this)">
+      ${label}
+    </button>`;
+}
+
+function renderManualCampusHotspot(point, mode, selected = false) {
+  const title = mode === 'general' ? point.label : `${point.id} - ${point.title}`;
+  const label = mode === 'event'
+    ? `<strong>${escapeHTML(point.id)}</strong><span>${escapeHTML(point.title)}</span>`
+    : `<span>${escapeHTML(title)}</span>`;
+
+  return `
+    <button
+      type="button"
+      class="manual-campus-hotspot ${mode === 'general' ? 'general-hotspot' : 'event-hotspot'}${selected ? ' selected' : ''}"
+      style="--x:${Number(point.x) || 50}%;--y:${Number(point.y) || 50}%;"
+      data-title="${escapeHTML(title)}"
+      data-description="${escapeHTML(point.description)}"
+      data-map-url="${escapeHTML(point.mapUrl)}"
+      aria-label="${escapeHTML(title)}"
+      onclick="selectManualCampusPoint(this)">
+      ${label}
+    </button>`;
+}
+
+function getManualCampusMapPoints(map, generalPoints, eventPoints) {
+  return map.pointSource === 'event' ? eventPoints : generalPoints;
+}
+
+function renderManualCampusMaps(block) {
+  const generalPoints = Array.isArray(block.generalPoints) ? block.generalPoints : [];
+  const eventPoints = Array.isArray(block.eventPoints) ? block.eventPoints : [];
+  const maps = Array.isArray(block.maps) && block.maps.length
+    ? block.maps
+    : [
+      { id: 'general', label: block.tabs?.general || 'Mapa geral', pointSource: 'general' },
+      { id: 'event', label: block.tabs?.event || 'Pontos do evento', pointSource: 'event', defaultActive: true }
+    ];
+  const activeMap = maps.find(map => map.defaultActive) || maps[0] || {};
+  const selectedPoints = getManualCampusMapPoints(activeMap, generalPoints, eventPoints);
+  const selectedPoint = selectedPoints[0] || eventPoints[0] || generalPoints[0] || {};
+
+  return `
+    <div class="manual-campus-maps" data-campus-maps>
+      <div class="manual-campus-tabs" role="group" aria-label="Mapas do campus">
+        ${maps.map(map => `
+          <button type="button" class="manual-campus-tab${map === activeMap ? ' active' : ''}" data-map-tab="${escapeHTML(map.id)}" onclick="setManualCampusTab(this)">
+            ${escapeHTML(map.label)}
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="manual-campus-grid">
+        <div class="manual-campus-frame">
+          ${maps.map(map => {
+            const mode = map.pointSource === 'event' ? 'event' : 'general';
+            const points = getManualCampusMapPoints(map, generalPoints, eventPoints);
+            const active = map === activeMap;
+            return `
+              <div class="manual-campus-canvas ${mode}-map${active ? ' active' : ''}" data-campus-panel="${escapeHTML(map.id)}">
+                ${map.asset
+                  ? `<img class="manual-campus-image" src="${escapeHTML(map.asset)}" alt="${escapeHTML(map.alt || map.label)}" loading="lazy" decoding="async">`
+                  : '<div class="manual-campus-network" aria-hidden="true"></div>'}
+                ${points.map((point, index) => map.asset
+                  ? renderManualCampusHotspot(point, mode, active && index === 0)
+                  : renderManualCampusPoint(point, mode, active && index === 0)).join('')}
+              </div>`;
+          }).join('')}
+        </div>
+
+        <aside class="manual-campus-detail" aria-live="polite">
+          <div class="manual-campus-detail-label">${escapeHTML(block.detailTitle || 'Local selecionado')}</div>
+          <h3 class="manual-campus-detail-title">${escapeHTML(selectedPoint.id ? `${selectedPoint.id} - ${selectedPoint.title}` : selectedPoint.label || '')}</h3>
+          <p class="manual-campus-detail-text">${escapeHTML(selectedPoint.description || '')}</p>
+          <a class="manual-campus-detail-link" href="${escapeHTML(selectedPoint.mapUrl || '#')}" target="_blank" rel="noopener">
+            ${escapeHTML(block.openMapLabel || 'Abrir no Google Maps')}
+          </a>
+        </aside>
+      </div>
+
+      <div class="manual-campus-legend">
+        ${eventPoints.map(point => `
+          <button type="button" class="manual-campus-legend-item" data-point-id="${escapeHTML(point.id)}" onclick="selectManualCampusLegendPoint(this)">
+            <span>${escapeHTML(point.id)}</span>
+            <strong>${escapeHTML(point.title)}</strong>
+          </button>
+        `).join('')}
+      </div>
+    </div>`;
+}
+
+function selectManualCampusPoint(button) {
+  const wrapper = button.closest('[data-campus-maps]');
+  if (!wrapper) return;
+
+  wrapper.querySelectorAll('.manual-campus-point, .manual-campus-hotspot').forEach(point => point.classList.remove('selected'));
+  button.classList.add('selected');
+
+  const title = button.dataset.title || '';
+  const description = button.dataset.description || '';
+  const mapUrl = button.dataset.mapUrl || '#';
+  const titleEl = wrapper.querySelector('.manual-campus-detail-title');
+  const textEl = wrapper.querySelector('.manual-campus-detail-text');
+  const linkEl = wrapper.querySelector('.manual-campus-detail-link');
+  if (titleEl) titleEl.textContent = title;
+  if (textEl) textEl.textContent = description;
+  if (linkEl) {
+    linkEl.href = mapUrl;
+    linkEl.toggleAttribute('hidden', !mapUrl || mapUrl === '#');
+  }
+}
+
+function setManualCampusTab(button) {
+  const wrapper = button.closest('[data-campus-maps]');
+  if (!wrapper) return;
+
+  const tab = button.dataset.mapTab;
+  wrapper.querySelectorAll('.manual-campus-tab').forEach(item => item.classList.toggle('active', item === button));
+  wrapper.querySelectorAll('.manual-campus-canvas').forEach(panel => {
+    panel.classList.toggle('active', panel.dataset.campusPanel === tab);
+  });
+
+  const nextPoint = wrapper.querySelector(`.manual-campus-canvas[data-campus-panel="${tab}"] .manual-campus-point, .manual-campus-canvas[data-campus-panel="${tab}"] .manual-campus-hotspot`);
+  if (nextPoint) selectManualCampusPoint(nextPoint);
+}
+
+function selectManualCampusLegendPoint(button) {
+  const wrapper = button.closest('[data-campus-maps]');
+  if (!wrapper) return;
+
+  const eventTab = wrapper.querySelector('.manual-campus-tab[data-map-tab="event"]');
+  if (eventTab) setManualCampusTab(eventTab);
+
+  const point = wrapper.querySelector(`.manual-campus-canvas[data-campus-panel="event"] .manual-campus-point[data-title^="${button.dataset.pointId} -"], .manual-campus-canvas[data-campus-panel="event"] .manual-campus-hotspot[data-title^="${button.dataset.pointId} -"]`);
+  if (point) selectManualCampusPoint(point);
+}
+
+function renderManual() {
+  const content = getManualContent();
+  const quickGrid = document.getElementById('manual-quick-grid');
+  const tocList = document.getElementById('manual-toc-list');
+  const contentEl = document.getElementById('manual-content');
+  if (!content || !quickGrid || !tocList || !contentEl) return;
+
+  document.querySelectorAll('.manual-lang-btn').forEach(button => {
+    const active = button.dataset.manualLang === manualLang;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+
+  quickGrid.innerHTML = content.quick.map((item, index) => `
+    <article class="manual-quick-card">
+      <span class="manual-quick-number">${String(index + 1).padStart(2, '0')}</span>
+      <div>
+        <h2>${escapeHTML(item.label)}</h2>
+        <strong>${escapeHTML(item.value)}</strong>
+        <p>${escapeHTML(item.text)}</p>
+      </div>
+    </article>
+  `).join('');
+
+  tocList.innerHTML = content.sections.map(section => `
+    <a href="#manual-${escapeHTML(section.id)}">
+      <span>${escapeHTML(section.eyebrow)}</span>
+      ${escapeHTML(section.title)}
+    </a>
+  `).join('');
+
+  contentEl.innerHTML = content.sections.map(section => `
+    <article class="manual-section-card" id="manual-${escapeHTML(section.id)}">
+      <div class="manual-section-card-top">
+        <span class="manual-section-number">${escapeHTML(section.eyebrow)}</span>
+        <div>
+          <h2>${escapeHTML(section.title)}</h2>
+          <p>${escapeHTML(section.summary)}</p>
+        </div>
+      </div>
+      <div class="manual-section-body">
+        ${section.blocks.map(renderManualBlock).join('')}
+      </div>
+    </article>
+  `).join('');
+}
+
+function setManualLang(lang) {
+  if (!window.manualContent || !window.manualContent[lang]) return;
+  manualLang = lang;
+  renderManual();
+}
+
 /* ─── SECTION NAVIGATION ─── */
 const sectionRoutes = {
   home: '/',
   edicao: '/edicao-anterior',
   sedes: '/sedes',
-  'segunda-fase': '/segunda-fase'
+  'segunda-fase': '/segunda-fase',
+  manual: '/manual-internacional'
 };
 
 let segundaFaseCelebrationFired = false;
@@ -1982,6 +2255,7 @@ function showSection(id, updateUrl = true) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (id === 'sedes') renderSedes();
   if (id === 'segunda-fase') triggerSegundaFaseCelebration();
+  if (id === 'manual') renderManual();
 }
 
 function scrollToSection(sectionId) {
@@ -2003,6 +2277,7 @@ const translations = {
     nav_sobre: "Sobre",
     nav_primeira_fase: "Primeira Fase",
     nav_segunda_fase: "Segunda Fase",
+    nav_manual: "Manual",
     nav_placar: "Edição Anterior",
     hero_badge: "4ª Edição · América Latina",
     hero_title_pre: "Maratona",
@@ -2058,8 +2333,8 @@ const translations = {
     segunda_fase_desc: "Parabéns às candidatas classificadas para a segunda etapa da MFP 2026! Nesta página, você encontrará todas as informações e orientações para as próximas fases do processo seletivo.",
     segunda_fase_desc2: "A segunda fase acontecerá nos dias <strong>1 e 2 de agosto de 2026</strong>, no <strong>Instituto de Computação da Unicamp</strong>, reunindo participantes de diferentes regiões para mais uma etapa de aprendizado, desafios e integração.",
     segunda_fase_desc3: "Agradecemos a todas que participaram da primeira etapa e fizeram parte de mais uma edição da nossa comunidade. Para quem não avançou desta vez, esperamos reencontrá-las em futuras edições da MFP, que acontece anualmente. 💜",
-    segunda_fase_prazo_titulo: "Prazo de confirmação",
-    segunda_fase_prazo_desc: "O formulário de confirmação de interesse deve ser preenchido até 20/06/2026.",
+    segunda_fase_prazo_titulo: "Confirmação encerrada",
+    segunda_fase_prazo_desc: "O prazo para preencher o formulário de confirmação de interesse encerrou em 20/06/2026.",
     segunda_fase_classificadas_titulo: "Classificadas para a segunda fase",
     segunda_fase_classificadas_desc: "Confira o documento oficial com a relação de candidatas classificadas para a segunda fase da MFP 2026.",
     segunda_fase_classificadas_btn: "Ver lista de classificadas",
@@ -2071,8 +2346,15 @@ const translations = {
     segunda_fase_auxilios_btn_pt: "Política de auxílios (Português)",
     segunda_fase_auxilios_btn_es: "Política de apoyo (Espanhol)",
     segunda_fase_confirmacao_titulo: "Confirmação de interesse",
-    segunda_fase_confirmacao_desc: "As candidatas classificadas devem preencher o formulário para confirmar interesse em participar da próxima etapa.",
-    segunda_fase_confirmacao_btn: "Confirmar interesse",
+    segunda_fase_confirmacao_desc: "O formulário de confirmação de interesse ficou disponível até 20/06/2026. O prazo já encerrou.",
+    segunda_fase_confirmacao_btn: "Formulário encerrado",
+    manual_tag: "MFP 2026 · FINAL",
+    manual_title: "Manual internacional",
+    manual_desc: "Guia para participantes classificadas: chegada a Campinas, sobrevivência no Brasil e orientações da fase final.",
+    manual_language_label: "Idioma do manual",
+    manual_download_pt: "Baixar PDF em português",
+    manual_download_es: "Baixar PDF em espanhol",
+    manual_toc_title: "Neste manual",
     como_tag: "COMO FUNCIONA",
     como_titulo: "Acolhedor e Inspirador.",
     como_desc: "Veja o passo a passo para participar da maior maratona feminina de programação da América Latina.",
@@ -2119,6 +2401,7 @@ const translations = {
     nav_sobre: "Sobre",
     nav_primeira_fase: "Primera Fase",
     nav_segunda_fase: "Segunda Fase",
+    nav_manual: "Manual",
     nav_placar: "Edición Anterior",
     hero_badge: "4ª Edición · América Latina",
     hero_title_pre: "Maratón",
@@ -2174,8 +2457,8 @@ const translations = {
     segunda_fase_desc: "¡Felicitaciones a las candidatas clasificadas para la segunda etapa de MFP 2026! En esta página encontrarán toda la información y orientaciones para las próximas fases del proceso selectivo.",
     segunda_fase_desc2: "La segunda fase se realizará los días <strong>1 y 2 de agosto de 2026</strong>, en el <strong>Instituto de Computación de la Unicamp</strong>, reuniendo a participantes de diferentes regiones para una etapa más de aprendizaje, desafíos e integración.",
     segunda_fase_desc3: "Agradecemos a todas las que participaron en la primera etapa y fueron parte de una edición más de nuestra comunidad. Para quienes no avanzaron esta vez, esperamos reencontrarlas en futuras ediciones de MFP, que ocurre anualmente. 💜",
-    segunda_fase_prazo_titulo: "Plazo de confirmación",
-    segunda_fase_prazo_desc: "El formulario de confirmación de interés debe completarse hasta 20/06/2026.",
+    segunda_fase_prazo_titulo: "Confirmación cerrada",
+    segunda_fase_prazo_desc: "El plazo para completar el formulario de confirmación de interés cerró el 20/06/2026.",
     segunda_fase_classificadas_titulo: "Clasificadas para la segunda fase",
     segunda_fase_classificadas_desc: "Consulta el documento oficial con la relación de candidatas clasificadas para la segunda fase de MFP 2026.",
     segunda_fase_classificadas_btn: "Ver lista de clasificadas",
@@ -2187,8 +2470,15 @@ const translations = {
     segunda_fase_auxilios_btn_pt: "Política de auxílios (Portugués)",
     segunda_fase_auxilios_btn_es: "Política de apoyo (Español)",
     segunda_fase_confirmacao_titulo: "Confirmación de interés",
-    segunda_fase_confirmacao_desc: "Las candidatas clasificadas deben completar el formulario para confirmar su interés en participar en la próxima etapa.",
-    segunda_fase_confirmacao_btn: "Confirmar interés",
+    segunda_fase_confirmacao_desc: "El formulario de confirmación de interés estuvo disponible hasta el 20/06/2026. El plazo ya cerró.",
+    segunda_fase_confirmacao_btn: "Formulario cerrado",
+    manual_tag: "MFP 2026 · FINAL",
+    manual_title: "Manual internacional",
+    manual_desc: "Guía para participantes clasificadas: llegada a Campinas, supervivencia en Brasil y orientaciones de la fase final.",
+    manual_language_label: "Idioma del manual",
+    manual_download_pt: "Descargar PDF en portugués",
+    manual_download_es: "Descargar PDF en español",
+    manual_toc_title: "En este manual",
     como_tag: "CÓMO FUNCIONA",
     como_titulo: "Acogedor y Inspirador.",
     como_desc: "Conoce el paso a paso para participar en la mayor maratón femenina de programación de América Latina.",
@@ -2235,6 +2525,7 @@ const translations = {
     nav_sobre: "About",
     nav_primeira_fase: "First Phase",
     nav_segunda_fase: "Second Phase",
+    nav_manual: "Manual",
     nav_placar: "Previous Edition",
     hero_badge: "4th Edition · Latin America",
     hero_title_pre: "Women's",
@@ -2288,8 +2579,8 @@ const translations = {
     segunda_fase_desc: "Congratulations to the candidates qualified for the second stage of MFP 2026! On this page you will find all the information and guidance for the next phases of the selection process.",
     segunda_fase_desc2: "The second phase will take place on <strong>August 1 and 2, 2026</strong>, at the <strong>Institute of Computing - Unicamp</strong>, bringing together participants from different regions for another stage of learning, challenges and integration.",
     segunda_fase_desc3: "We thank everyone who participated in the first stage and were part of yet another edition of our community. For those who did not advance this time, we hope to see you again in future editions of MFP, which takes place annually. 💜",
-    segunda_fase_prazo_titulo: "Confirmation deadline",
-    segunda_fase_prazo_desc: "The interest confirmation form must be completed by 20/06/2026.",
+    segunda_fase_prazo_titulo: "Confirmation closed",
+    segunda_fase_prazo_desc: "The deadline to complete the interest confirmation form ended on 20/06/2026.",
     segunda_fase_classificadas_titulo: "Qualified for the second phase",
     segunda_fase_classificadas_desc: "Check the official document with the list of candidates qualified for the second phase of MFP 2026.",
     segunda_fase_classificadas_btn: "View qualified list",
@@ -2301,8 +2592,15 @@ const translations = {
     segunda_fase_auxilios_btn_pt: "Aid policy (Portuguese)",
     segunda_fase_auxilios_btn_es: "Aid policy (Spanish)",
     segunda_fase_confirmacao_titulo: "Interest confirmation",
-    segunda_fase_confirmacao_desc: "Qualified candidates must complete the form to confirm their interest in joining the next stage.",
-    segunda_fase_confirmacao_btn: "Confirm interest",
+    segunda_fase_confirmacao_desc: "The interest confirmation form was available until 20/06/2026. The deadline has passed.",
+    segunda_fase_confirmacao_btn: "Form closed",
+    manual_tag: "MFP 2026 · FINAL",
+    manual_title: "International manual",
+    manual_desc: "Guide for qualified participants: arriving in Campinas, practical life in Brazil and final phase guidance.",
+    manual_language_label: "Manual language",
+    manual_download_pt: "Download PDF in Portuguese",
+    manual_download_es: "Download PDF in Spanish",
+    manual_toc_title: "In this manual",
     como_tag: "HOW IT WORKS",
     como_titulo: "Welcoming and Inspiring.",
     como_desc: "See the steps to join the largest women's programming marathon in Latin America.",
@@ -2379,9 +2677,18 @@ function setLang(lang) {
 
   renderPlacar();
 
+  if (lang === 'pt' || lang === 'es') {
+    manualLang = lang;
+  }
+
   const sedesSection = document.getElementById('section-sedes');
   if (sedesSection && sedesSection.classList.contains('active')) {
     renderSedes();
+  }
+
+  const manualSection = document.getElementById('section-manual');
+  if (manualSection && manualSection.classList.contains('active')) {
+    renderManual();
   }
 }
 
@@ -2395,7 +2702,7 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.step-card, .gallery-item, .primeira-fase-card, .segunda-fase-prazo').forEach(el => {
+document.querySelectorAll('.step-card, .gallery-item, .primeira-fase-card, .segunda-fase-prazo, .manual-quick-card, .manual-section-card').forEach(el => {
   el.style.opacity = '0';
   el.style.transform = 'translateY(24px)';
   el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
@@ -2421,16 +2728,13 @@ window.addEventListener('DOMContentLoaded', () => {
   setLang(savedLang);
   const params = new URLSearchParams(window.location.search);
   const page = params.get('page');
-  if (window.location.pathname === '/segunda-fase') {
+  if (window.location.pathname === '/manual-internacional' || page === 'manual') {
+    showSection('manual', false);
+  } else if (window.location.pathname === '/segunda-fase' || page === 'segunda-fase') {
     showSection('segunda-fase', false);
-  }
-  if (page === 'segunda-fase') {
-    showSection('segunda-fase', false);
-  }
-  if (window.location.pathname === '/sedes' || params.has('sede')) {
+  } else if (window.location.pathname === '/sedes' || params.has('sede')) {
     showSection('sedes', false);
-  }
-  if (window.location.pathname === '/edicao-anterior') {
+  } else if (window.location.pathname === '/edicao-anterior') {
     showSection('edicao', false);
   }
   initCursorGlow();
@@ -2445,7 +2749,9 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 window.addEventListener('popstate', () => {
-  if (window.location.pathname === '/segunda-fase') {
+  if (window.location.pathname === '/manual-internacional') {
+    showSection('manual', false);
+  } else if (window.location.pathname === '/segunda-fase') {
     showSection('segunda-fase', false);
   } else if (window.location.pathname === '/sedes') {
     showSection('sedes', false);
