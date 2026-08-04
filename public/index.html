@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Arial:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20260801-map-polish" />
+  <link rel="stylesheet" href="styles.css?v=20260804-gallery-banner" />
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;">
@@ -85,15 +85,15 @@
     <div class="sedes-inscricao-banner home-sedes-banner celebration-banner" id="celebration-banner">
       <div class="celebration-confetti" id="celebration-confetti" aria-hidden="true"></div>
       <div>
-        <h3 data-i18n="sedes_banner_titulo">Classificadas para a segunda fase</h3>
+        <h3 data-i18n="sedes_banner_titulo">As fotos da MFP 2026 já estão disponíveis!</h3>
         <p class="sedes-banner-copy" data-i18n="sedes_banner_desc">
-          <span class="banner-line banner-celebration-kicker">A lista oficial está disponível.</span>
-          <span class="banner-line banner-closing">Confira as informações da segunda fase da MFP 2026.</span>
+          <span class="banner-line banner-celebration-kicker">Corre para dar uma olhada.</span>
+          <span class="banner-line banner-closing">E não se esqueça de marcar a gente 💜🦜</span>
         </p>
       </div>
-      <button type="button" class="btn-sedes-banner" onclick="showSection('segunda-fase')" data-i18n="sedes_banner_btn">
-        Ver segunda fase
-      </button>
+      <a class="btn-sedes-banner" href="https://drive.google.com/drive/folders/1i1Dk4wMs0-cjrAcgSd8KqeIN4aKOvjZK?hl=pt-br" target="_blank" rel="noopener" data-i18n="sedes_banner_btn">
+        Ver fotos
+      </a>
     </div>
 
     <!-- HERO -->
@@ -186,7 +186,34 @@
           </a>
         </div>
 
-        <h3 class="sponsors-title" data-i18n="sponsors_title">Empresas que já patrocinaram a MFP</h3>
+        <div class="sponsors-current" aria-label="Patrocinadores da MFP 2026">
+          <h3 class="sponsors-title" data-i18n="sponsors_2026_title">Patrocinadores MFP 2026</h3>
+          <p class="sponsors-current-desc" data-i18n="sponsors_2026_desc">
+            Empresas que estão apoiando a 4ª edição da maratona.
+          </p>
+          <div class="sponsor-marquee sponsors-current-marquee" aria-label="Patrocinadores da MFP 2026">
+            <div class="sponsor-track">
+              <a class="sponsor-logo-card" href="https://www.btgpactual.com/" target="_blank" rel="noopener" aria-label="BTG Pactual"><span class="sponsor-wordmark btg">BTG Pactual</span></a>
+              <a class="sponsor-logo-card" href="https://www.morganstanley.com/" target="_blank" rel="noopener" aria-label="Morgan Stanley"><span class="sponsor-wordmark morgan">Morgan Stanley</span></a>
+              <a class="sponsor-logo-card" href="https://www.bosch.com.br/" target="_blank" rel="noopener" aria-label="Bosch"><span class="sponsor-wordmark bosch">BOSCH</span></a>
+              <a class="sponsor-logo-card" href="https://www.incognia.com/" target="_blank" rel="noopener" aria-label="Incognia"><span class="sponsor-wordmark incognia">Incognia</span></a>
+              <a class="sponsor-logo-card" href="https://www.griaule.com/" target="_blank" rel="noopener" aria-label="Griaule"><span class="sponsor-wordmark griaule">Griaule</span></a>
+              <a class="sponsor-logo-card" href="https://www.venturus.org.br/" target="_blank" rel="noopener" aria-label="Venturus"><span class="sponsor-wordmark venturus">Venturus</span></a>
+              <a class="sponsor-logo-card" href="https://getenter.ai/" target="_blank" rel="noopener" aria-label="Enter"><span class="sponsor-wordmark enter">Enter</span></a>
+              <a class="sponsor-logo-card" href="https://www.neospace.ai/" target="_blank" rel="noopener" aria-label="NeoSpace"><span class="sponsor-wordmark neospace">NeoSpace</span></a>
+              <a class="sponsor-logo-card" href="https://www.btgpactual.com/" target="_blank" rel="noopener" aria-label="BTG Pactual"><span class="sponsor-wordmark btg">BTG Pactual</span></a>
+              <a class="sponsor-logo-card" href="https://www.morganstanley.com/" target="_blank" rel="noopener" aria-label="Morgan Stanley"><span class="sponsor-wordmark morgan">Morgan Stanley</span></a>
+              <a class="sponsor-logo-card" href="https://www.bosch.com.br/" target="_blank" rel="noopener" aria-label="Bosch"><span class="sponsor-wordmark bosch">BOSCH</span></a>
+              <a class="sponsor-logo-card" href="https://www.incognia.com/" target="_blank" rel="noopener" aria-label="Incognia"><span class="sponsor-wordmark incognia">Incognia</span></a>
+              <a class="sponsor-logo-card" href="https://www.griaule.com/" target="_blank" rel="noopener" aria-label="Griaule"><span class="sponsor-wordmark griaule">Griaule</span></a>
+              <a class="sponsor-logo-card" href="https://www.venturus.org.br/" target="_blank" rel="noopener" aria-label="Venturus"><span class="sponsor-wordmark venturus">Venturus</span></a>
+              <a class="sponsor-logo-card" href="https://getenter.ai/" target="_blank" rel="noopener" aria-label="Enter"><span class="sponsor-wordmark enter">Enter</span></a>
+              <a class="sponsor-logo-card" href="https://www.neospace.ai/" target="_blank" rel="noopener" aria-label="NeoSpace"><span class="sponsor-wordmark neospace">NeoSpace</span></a>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sponsors-title" data-i18n="sponsors_title">Patrocinadores anteriores</h3>
         <div class="sponsor-marquee" aria-label="Patrocinadores da MFP">
           <div class="sponsor-track">
             <a class="sponsor-logo-card" href="https://www.morganstanley.com/" target="_blank" rel="noopener" aria-label="Morgan Stanley"><span class="sponsor-wordmark morgan">Morgan Stanley</span></a>
@@ -692,7 +719,7 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="/manual-content.js?v=20260801-map-polish"></script>
-  <script src="/main.js?v=20260801-map-polish"></script>
+  <script src="/manual-content.js?v=20260804-gallery-banner"></script>
+  <script src="/main.js?v=20260804-gallery-banner"></script>
 </body>
 </html>

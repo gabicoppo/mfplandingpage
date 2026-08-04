@@ -532,6 +532,27 @@ nav { display: none; }
   margin-bottom: 1.2rem;
 }
 
+.sponsors-current {
+  margin: 0 0 3rem;
+}
+
+.sponsors-current .sponsors-title {
+  margin-bottom: 0.45rem;
+}
+
+.sponsors-current-desc {
+  color: var(--cinza-medio);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  text-align: center;
+  margin: 0 auto 1.2rem;
+  max-width: 520px;
+}
+
+.sponsors-current-marquee {
+  margin-top: 0.2rem;
+}
+
 .sponsor-marquee {
   width: 100%;
   overflow: hidden;
@@ -614,6 +635,10 @@ nav { display: none; }
 .sponsor-wordmark.google .l { color: #34a853; }
 .sponsor-wordmark.google .e { color: #ea4335; }
 .sponsor-wordmark.incognia { color: #2f2a85; font-size: 1.1rem; }
+.sponsor-wordmark.btg { color: #071d49; font-size: 1.04rem; }
+.sponsor-wordmark.venturus { color: #035c67; font-size: 1.08rem; }
+.sponsor-wordmark.enter { color: #161616; font-size: 1.2rem; }
+.sponsor-wordmark.neospace { color: #234c8c; font-size: 1.08rem; }
 
 @keyframes sponsorScroll {
   from { transform: translateX(0); }
@@ -1156,6 +1181,7 @@ nav { display: none; }
   cursor: pointer;
   transition: var(--transition);
   text-align: center;
+  text-decoration: none;
   white-space: nowrap;
 }
 
