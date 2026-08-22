@@ -174,7 +174,7 @@ const sedesData = {
       nomeCompleto: "Universidade Estadual de Campinas",
       cidade: "Campinas", estado: "SP",
       embaixadorNome: "Gabriela Coppo",
-      embaixadorContato: "g167163@dac.unicamp.br",
+      embaixadorContato: "ZzE2NzE2M0BkYWMudW5pY2FtcC5icg==",
     },
     {
       logo: "/logos/ifce-campus-crato.png", emoji: "🎓",
@@ -182,7 +182,7 @@ const sedesData = {
       nomeCompleto: "Instituto Federal de Educação, Ciência e Tecnologia do Ceará",
       cidade: "Crato", estado: "CE",
       embaixadorNome: "João Vilian de Moraes Lima Marinus",
-      embaixadorContato: "joao.vilian@ifce.edu.br",
+      embaixadorContato: "am9hby52aWxpYW5AaWZjZS5lZHUuYnI=",
     },
     {
       logo: "", emoji: "🎓",
@@ -190,7 +190,7 @@ const sedesData = {
       nomeCompleto: "Universidade Estadual do Oeste do Paraná",
       cidade: "Foz do Iguaçu", estado: "PR",
       embaixadorNome: "Dyogo Romagna Bendo",
-      embaixadorContato: "dyogoromagnabendo@gmail.com",
+      embaixadorContato: "ZHlvZ29yb21hZ25hYmVuZG9AZ21haWwuY29t",
     },
     {
       logo: "", emoji: "🎓",
@@ -198,7 +198,7 @@ const sedesData = {
       nomeCompleto: "Instituto Federal de Educação, Ciência e Tecnologia do Amazonas - Campus Parintins",
       cidade: "Parintins", estado: "AM",
       embaixadorNome: "Matheus Henrique Vieira Ramos Nobre",
-      embaixadorContato: "2023009163@ifam.edu.br",
+      embaixadorContato: "MjAyMzAwOTE2M0BpZmFtLmVkdS5icg==",
     },
     {
       logo: "", emoji: "🎓",
@@ -206,7 +206,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal da Fronteira Sul (UFFS) - Campus Chapecó/SC",
       cidade: "Chapecó", estado: "SC",
       embaixadorNome: "Andrei de Almeida Sampaio Braga",
-      embaixadorContato: "andrei.braga@uffs.edu.br",
+      embaixadorContato: "YW5kcmVpLmJyYWdhQHVmZnMuZWR1LmJy",
     },
     {
       logo: "", emoji: "🎓",
@@ -214,7 +214,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal de Santa Maria - Campus Camobi",
       cidade: "Santa Maria", estado: "RS",
       embaixadorNome: "Nathália de Almeida Zófoli",
-      embaixadorContato: "nzofoli@inf.ufsm.br",
+      embaixadorContato: "bnpvZm9saUBpbmYudWZzbS5icg==",
     },
     {
       logo: "", emoji: "🎓",
@@ -222,7 +222,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal de Campina Grande",
       cidade: "Campina Grande", estado: "PB",
       embaixadorNome: "Thais Denise Espinola Rocine de Almeida",
-      embaixadorContato: "thais.almeidacc@gmail.com",
+      embaixadorContato: "dGhhaXMuYWxtZWlkYWNjQGdtYWlsLmNvbQ==",
     },
     {
       logo: "", emoji: "🎓",
@@ -230,7 +230,7 @@ const sedesData = {
       nomeCompleto: "Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte",
       cidade: "Natal", estado: "RN",
       embaixadorNome: "Luana Souza",
-      embaixadorContato: "luana.t@escolar.ifrn.edu.br",
+      embaixadorContato: "bHVhbmEudEBlc2NvbGFyLmlmcm4uZWR1LmJy",
     },
     {
       logo: "", emoji: "🎓",
@@ -238,7 +238,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal do Paraná - Campus Politécnico, Departamento de Informática",
       cidade: "Curitiba", estado: "PR",
       embaixadorNome: "Antonio da Ressurreição Filho",
-      embaixadorContato: "arf24@inf.ufpr.br",
+      embaixadorContato: "YXJmMjRAaW5mLnVmcHIuYnI=",
     },
     {
       logo: "", emoji: "🎓",
@@ -246,7 +246,7 @@ const sedesData = {
       nomeCompleto: "Instituto de Matemática Pura e Aplicada e Tecnologia",
       cidade: "Rio de Janeiro", estado: "RJ",
       embaixadorNome: "Nara Bobko",
-      embaixadorContato: "nara.bobko@impatech.edu.br",
+      embaixadorContato: "bmFyYS5ib2Jrb0BpbXBhdGVjaC5lZHUuYnI=",
     },
     {
       logo: "", emoji: "🎓",
@@ -254,7 +254,7 @@ const sedesData = {
       nomeCompleto: "Universidade Estadual da Paraíba - Campus Patos",
       cidade: "Patos", estado: "PB",
       embaixadorNome: "Rebeca Barbosa Lourenço",
-      embaixadorContato: "rebeca.barbosa@servidor.uepb.edu.br",
+      embaixadorContato: "cmViZWNhLmJhcmJvc2FAc2Vydmlkb3IudWVwYi5lZHUuYnI=",
     },
     {
       logo: "", emoji: "🎓",
@@ -262,7 +262,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal do Ceará - Campus Quixadá",
       cidade: "Quixadá", estado: "CE",
       embaixadorNome: "Maria Viviane de Menezes",
-      embaixadorContato: "vivianemenezes@ufc.br",
+      embaixadorContato: "dml2aWFuZW1lbmV6ZXNAdWZjLmJy",
     },
     {
       logo: "", emoji: "🎓",
@@ -270,7 +270,7 @@ const sedesData = {
       nomeCompleto: "Instituto de Tecnologia e Liderança",
       cidade: "São Paulo", estado: "SP",
       embaixadorNome: "Crishna Irion",
-      embaixadorContato: "crishna.irion@prof.inteli.edu.br",
+      embaixadorContato: "Y3Jpc2huYS5pcmlvbkBwcm9mLmludGVsaS5lZHUuYnI=",
     },
     {
       logo: "", emoji: "🎓",
@@ -278,7 +278,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal de Santa Catarina - Campus Trindade/Centro Tecnológico (CTC)/Departamento de Informática e Estatística (INE)",
       cidade: "Florianópolis", estado: "SC",
       embaixadorNome: "Maicon Rafael Zatelli",
-      embaixadorContato: "maicon.zatelli@ufsc.br",
+      embaixadorContato: "bWFpY29uLnphdGVsbGlAdWZzYy5icg==",
     },
     {
       logo: "/logos/inf-ufg.png", emoji: "🎓",
@@ -286,7 +286,7 @@ const sedesData = {
       nomeCompleto: "Instituto de Informática - Universidade Federal de Goiás",
       cidade: "Goiânia", estado: "GO",
       embaixadorNome: "Erika Morais Martins Coelho",
-      embaixadorContato: "erika_coelho@ufg.br",
+      embaixadorContato: "ZXJpa2FfY29lbGhvQHVmZy5icg==",
     },
     {
       logo: "", emoji: "🎓",
@@ -294,7 +294,7 @@ const sedesData = {
       nomeCompleto: "Instituto Federal de Sergipe",
       cidade: "Propriá ", estado: "SE",
       embaixadorNome: "Paola Beatriz Muniz Gois",
-      embaixadorContato: "paolamarllet@gmail.com",
+      embaixadorContato: "cGFvbGFtYXJsbGV0QGdtYWlsLmNvbQ==",
     },
     {
       logo: "", emoji: "🎓",
@@ -302,7 +302,7 @@ const sedesData = {
       nomeCompleto: "Universidade Senai Cimatec",
       cidade: "Salvador", estado: "BA",
       embaixadorNome: "Sanval Ebert de Freitas Santos",
-      embaixadorContato: "sanval.santos@fieb.org.br",
+      embaixadorContato: "c2FudmFsLnNhbnRvc0BmaWViLm9yZy5icg==",
     },
     {
       logo: "", emoji: "🎓",
@@ -310,7 +310,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal de Alagoas - Campus A C Simões/Instituto da Computação",
       cidade: "Maceió", estado: "AL",
       embaixadorNome: "Beatriz Rodrigues Cavalcante",
-      embaixadorContato: "brc@ic.ufal.br",
+      embaixadorContato: "YnJjQGljLnVmYWwuYnI=",
     },
     {
       logo: "", emoji: "🎓",
@@ -318,7 +318,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal do Acre",
       cidade: "Rio Branco", estado: "AC",
       embaixadorNome: "Manoel Limeira de Lima Júnior",
-      embaixadorContato: "manoel.limeira@ufac.br",
+      embaixadorContato: "bWFub2VsLmxpbWVpcmFAdWZhYy5icg==",
     },
     {
       logo: "", emoji: "🎓",
@@ -326,7 +326,7 @@ const sedesData = {
       nomeCompleto: "Universidade Estadual de Campinas - Campus Limeira",
       cidade: "Limeira", estado: "SP",
       embaixadorNome: "Jordana Santos",
-      embaixadorContato: "j249265@dac.unicamp.br",
+      embaixadorContato: "ajI0OTI2NUBkYWMudW5pY2FtcC5icg==",
     },
     {
       logo: "", emoji: "🎓",
@@ -334,7 +334,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal de Minas Gerais",
       cidade: "Belo Horizonte", estado: "MG",
       embaixadorNome: "Guilherme de Castro Mendes Gomes",
-      embaixadorContato: "gcm.gomes@dcc.ufmg.br",
+      embaixadorContato: "Z2NtLmdvbWVzQGRjYy51Zm1nLmJy",
     },
     {
       logo: "", emoji: "🎓",
@@ -342,7 +342,7 @@ const sedesData = {
       nomeCompleto: "Universidade de Brasília",
       cidade: "Brasília", estado: "DF",
       embaixadorNome: "Laryssa de Oliveira Ferreira",
-      embaixadorContato: "contato.laryssaf@gmail.com",
+      embaixadorContato: "Y29udGF0by5sYXJ5c3NhZkBnbWFpbC5jb20=",
     },
     {
       logo: "", emoji: "🎓",
@@ -350,7 +350,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal de Pernambuco - Centro de Informática",
       cidade: "Recife", estado: "PE",
       embaixadorNome: "Alany Vitória Borba de Siqueira",
-      embaixadorContato: "avbs2@cin.ufpe.br",
+      embaixadorContato: "YXZiczJAY2luLnVmcGUuYnI=",
     },
     {
       logo: "", emoji: "🎓",
@@ -358,7 +358,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal da Paraíba - Campus I (Unidade de Mangabeira)",
       cidade: "João Pessoa", estado: "PB",
       embaixadorNome: "Ana Cecília Bezerra Mota",
-      embaixadorContato: "anaceciliabezerra10@gmail.com",
+      embaixadorContato: "YW5hY2VjaWxpYWJlemVycmExMEBnbWFpbC5jb20=",
     },
     {
       logo: "", emoji: "🎓",
@@ -366,7 +366,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal do Ceará - Campus de Crateús",
       cidade: "Crateús", estado: "CE",
       embaixadorNome: "Rennan Ferreira Dantas",
-      embaixadorContato: "rennan@crateus.ufc.br",
+      embaixadorContato: "cmVubmFuQGNyYXRldXMudWZjLmJy",
     },
     {
       logo: "", emoji: "🎓",
@@ -374,7 +374,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal de Mato Grosso do Sul",
       cidade: "Campo Grande", estado: "MS",
       embaixadorNome: "Letícia Batista Rocha",
-      embaixadorContato: "batista.rocha@ufms.br",
+      embaixadorContato: "YmF0aXN0YS5yb2NoYUB1Zm1zLmJy",
     },
     {
       logo: "", emoji: "🎓",
@@ -382,7 +382,7 @@ const sedesData = {
       nomeCompleto: "Instituto Federal do Piauí - Campus Parnaíba",
       cidade: "Parnaíba", estado: "PI",
       embaixadorNome: "Maria Fernanda Rodrigues Costa",
-      embaixadorContato: "mfernandarocosta@gmail.com",
+      embaixadorContato: "bWZlcm5hbmRhcm9jb3N0YUBnbWFpbC5jb20=",
     },
     {
       logo: "/logos/ifpi-campus-parnaiba.png", emoji: "🎓",
@@ -390,7 +390,7 @@ const sedesData = {
       nomeCompleto: "Instituto Federal do Piauí - Campus Angical",
       cidade: "Angical do Piauí", estado: "PI",
       embaixadorNome: "Mike Christian de Sousa Araujo",
-      embaixadorContato: "mike@ifpi.edu.br",
+      embaixadorContato: "bWlrZUBpZnBpLmVkdS5icg==",
     },
     {
       logo: "", emoji: "🎓",
@@ -398,7 +398,7 @@ const sedesData = {
       nomeCompleto: "Departamento de Computação - Universidade Federal de Sergipe",
       cidade: "São Cristóvão", estado: "SE",
       embaixadorNome: "Mai Ly Vanessa Almeida Saucedo Faro",
-      embaixadorContato: "maily@dcomp.ufs.br",
+      embaixadorContato: "bWFpbHlAZGNvbXAudWZzLmJy",
     },
     {
       logo: "", emoji: "🎓",
@@ -406,7 +406,7 @@ const sedesData = {
       nomeCompleto: "Universidade do Oeste de Santa Catarina - Campus Joaçaba",
       cidade: "Joaçaba", estado: "SC",
       embaixadorNome: "Kleyton Hoffmann",
-      embaixadorContato: "kleyton.hoffmann@unoesc.edu.br",
+      embaixadorContato: "a2xleXRvbi5ob2ZmbWFubkB1bm9lc2MuZWR1LmJy",
     },
     {
       logo: "", emoji: "🎓",
@@ -414,7 +414,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal do Estado do Rio de Janeiro",
       cidade: "Rio de Janeiro", estado: "RJ",
       embaixadorNome: "Jefferson Elbert Simões",
-      embaixadorContato: "eia@uniriotec.br",
+      embaixadorContato: "ZWlhQHVuaXJpb3RlYy5icg==",
     },
     {
       logo: "", emoji: "🎓",
@@ -422,7 +422,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal do Ceará - Campus Russas",
       cidade: "Russas", estado: "CE",
       embaixadorNome: "Valéria Maria da Silva Pinheiro",
-      embaixadorContato: "valeria.pinheiro@ufc.br",
+      embaixadorContato: "dmFsZXJpYS5waW5oZWlyb0B1ZmMuYnI=",
     },
     {
       logo: "", emoji: "🎓",
@@ -430,7 +430,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal do Rio Grande do Norte - Instituto Metrópole Digital",
       cidade: "Natal", estado: "RN",
       embaixadorNome: "Ian Gabriel Silva Dias",
-      embaixadorContato: "ianeigor12@gmail.com",
+      embaixadorContato: "aWFuZWlnb3IxMkBnbWFpbC5jb20=",
     },
     {
       logo: "", emoji: "🎓",
@@ -438,7 +438,7 @@ const sedesData = {
       nomeCompleto: "Instituto Federal da Bahia - Campus Feira de Santana",
       cidade: "Feira de Santana", estado: "BA",
       embaixadorNome: "Maria Alice Pimentel Costa de Oliveira",
-      embaixadorContato: "mariaalicepco10@gmail.com",
+      embaixadorContato: "bWFyaWFhbGljZXBjbzEwQGdtYWlsLmNvbQ==",
     },
     {
       logo: "", emoji: "🎓",
@@ -446,7 +446,7 @@ const sedesData = {
       nomeCompleto: "Universidade de Pernambuco - Escola Politécnica de Pernambuco",
       cidade: "Recife", estado: "PE",
       embaixadorNome: "Luis Carlos de Sousa Menezes",
-      embaixadorContato: "lcsm@poli.br",
+      embaixadorContato: "bGNzbUBwb2xpLmJy",
     },
     {
       logo: "", emoji: "🎓",
@@ -454,7 +454,7 @@ const sedesData = {
       nomeCompleto: "Instituto Tecnológico da Aeronáutica",
       cidade: "São José dos Campos", estado: "SP",
       embaixadorNome: "Cauani Naiara França Carvalho de Araújo",
-      embaixadorContato: "le9pontes@gmail.com",
+      embaixadorContato: "bGU5cG9udGVzQGdtYWlsLmNvbQ==",
     },
     {
       logo: "", emoji: "🎓",
@@ -462,7 +462,7 @@ const sedesData = {
       nomeCompleto: "Instituto de Ciências Matemáticas e de Computação - Universidade de São Paulo",
       cidade: "São Carlos", estado: "SP",
       embaixadorNome: "Dante Brito Lourenço",
-      embaixadorContato: "danbrilou@gmail.com",
+      embaixadorContato: "ZGFuYnJpbG91QGdtYWlsLmNvbQ==",
     },
     {
       logo: "", emoji: "🎓",
@@ -470,7 +470,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal do Piauí - Campus Ministro Petrônio Portella",
       cidade: "Teresina", estado: "PI",
       embaixadorNome: "Rosianni de Oliveira Cruz Fortes",
-      embaixadorContato: "rosiannicruz@ufpi.edu.br",
+      embaixadorContato: "cm9zaWFubmljcnV6QHVmcGkuZWR1LmJy",
     },
     {
       logo: "", emoji: "🎓",
@@ -478,7 +478,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal do Espírito Santo - Campus São Mateus",
       cidade: "São Mateus", estado: "ES",
       embaixadorNome: "Ana Clara Sesana Moreira",
-      embaixadorContato: "ana.s.moreira@edu.ufes.br",
+      embaixadorContato: "YW5hLnMubW9yZWlyYUBlZHUudWZlcy5icg==",
     },
     {
       logo: "", emoji: "🎓",
@@ -486,7 +486,7 @@ const sedesData = {
       nomeCompleto: "Instituto Federal Sul-rio-grandense - Câmpus Passo Fundo",
       cidade: "Passo Fundo", estado: "RS",
       embaixadorNome: "Leonardo Deliyannis Constantin",
-      embaixadorContato: "leonardoconstantin@ifsul.edu.br",
+      embaixadorContato: "bGVvbmFyZG9jb25zdGFudGluQGlmc3VsLmVkdS5icg==",
     },
     {
       logo: "", emoji: "🎓",
@@ -494,7 +494,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal do Pampa - Campus Alegrete",
       cidade: "Alegrete", estado: "RS",
       embaixadorNome: "Mariana Rodrigues Padilha",
-      embaixadorContato: "marianarp.aluno@unipampa.edu.br",
+      embaixadorContato: "bWFyaWFuYXJwLmFsdW5vQHVuaXBhbXBhLmVkdS5icg==",
     },
     {
       logo: "", emoji: "🎓",
@@ -502,7 +502,7 @@ const sedesData = {
       nomeCompleto: "Universidade do Estado do Pará - Campus XXIII Parauapebas",
       cidade: "Parauapebas", estado: "PA",
       embaixadorNome: "Alan Cloves Silva Barreto",
-      embaixadorContato: "alan.barreto@uepa.br",
+      embaixadorContato: "YWxhbi5iYXJyZXRvQHVlcGEuYnI=",
     },
     {
       logo: "/logos/escola-municipal-hermann-gneiner.png", emoji: "🎓",
@@ -510,7 +510,7 @@ const sedesData = {
       nomeCompleto: "Escola Municipal Hermann Gneiner",
       cidade: "Caicó", estado: "RN",
       embaixadorNome: "Julia Andrade de Medeiros",
-      embaixadorContato: "juliaandradedemedeiros2011@gmail.com",
+      embaixadorContato: "anVsaWFhbmRyYWRlZGVtZWRlaXJvczIwMTFAZ21haWwuY29t",
     },
     {
       logo: "", emoji: "🎓",
@@ -518,7 +518,7 @@ const sedesData = {
       nomeCompleto: "Instituto Federal de Educação, Ciência e Tecnologia do Ceará - Campus Iguatu",
       cidade: "Iguatu", estado: "CE",
       embaixadorNome: "Rogerio Lopes Vieira Cesar",
-      embaixadorContato: "rogerio.cesar@ifce.edu.br",
+      embaixadorContato: "cm9nZXJpby5jZXNhckBpZmNlLmVkdS5icg==",
     },
     {
       logo: "/logos/fgv-rio.png", emoji: "🎓",
@@ -526,7 +526,7 @@ const sedesData = {
       nomeCompleto: "Fundação Getúlio Vargas",
       cidade: "Rio de Janeiro", estado: "RJ",
       embaixadorNome: "Lucas Aguiar Pavanelli",
-      embaixadorContato: "lucasapava@gmail.com",
+      embaixadorContato: "bHVjYXNhcGF2YUBnbWFpbC5jb20=",
     },
     {
       logo: "/logos/icomp-ufam.png", emoji: "🎓",
@@ -534,7 +534,7 @@ const sedesData = {
       nomeCompleto: "Instituto de Computação - Universidade Federal do Amazonas",
       cidade: "Manaus", estado: "AM",
       embaixadorNome: "Rosiane FR",
-      embaixadorContato: "rosiane@icomp.ufam.edu.br",
+      embaixadorContato: "cm9zaWFuZUBpY29tcC51ZmFtLmVkdS5icg==",
     },
     {
       logo: "/logos/inf-ufg.png", emoji: "🎓",
@@ -542,7 +542,7 @@ const sedesData = {
       nomeCompleto: "Universidade Federal de Goiás - Instituto de Gestão em Inovação",
       cidade: "Cidade Ocidental", estado: "GO",
       embaixadorNome: "Lucas de Almeida Ribeiro",
-      embaixadorContato: "lucas.de@ufg.br",
+      embaixadorContato: "bHVjYXMuZGVAdWZnLmJy",
     },
     
     // Adicione mais sedes aqui...
@@ -554,7 +554,7 @@ const sedesData = {
       nomeCompleto: "Universidad Católica del Norte - Sede Coquimbo",
       cidade: "Coquimbo", estado: "Chile",
       embaixadorNome: "Eric Ross",
-      embaixadorContato: "eross@ucn.cl",
+      embaixadorContato: "ZXJvc3NAdWNuLmNs",
     },
     {
       logo: "", emoji: "🎓",
@@ -562,7 +562,7 @@ const sedesData = {
       nomeCompleto: "Instituto Balseiro",
       cidade: "Bariloche", estado: "Argentina",
       embaixadorNome: "Michel Romero",
-      embaixadorContato: "michel.romero@ib.edu.ar",
+      embaixadorContato: "bWljaGVsLnJvbWVyb0BpYi5lZHUuYXI=",
     },
     {
       logo: "", emoji: "🎓",
@@ -570,7 +570,7 @@ const sedesData = {
       nomeCompleto: "Facultad de Ingeniería UNAM - Campus Ciudad Universitaria",
       cidade: "Ciudad de México", estado: "México",
       embaixadorNome: "Jorge Alberto Solano Gálvez",
-      embaixadorContato: "jorge.solano@ingenieria.unam.edu",
+      embaixadorContato: "am9yZ2Uuc29sYW5vQGluZ2VuaWVyaWEudW5hbS5lZHU=",
     },
     {
       logo: "", emoji: "🎓",
@@ -578,7 +578,7 @@ const sedesData = {
       nomeCompleto: "Universidad Peruana de Ciencias Aplicadas - Campus Monterrico",
       cidade: "Lima", estado: "Perú",
       embaixadorNome: "Rodolfo Mercado Gonzales",
-      embaixadorContato: "tcsirome@upc.edu.pe",
+      embaixadorContato: "dGNzaXJvbWVAdXBjLmVkdS5wZQ==",
     },
     {
       logo: "", emoji: "🎓",
@@ -586,7 +586,7 @@ const sedesData = {
       nomeCompleto: "Universidad de Ingeniería y Tecnología",
       cidade: "Lima", estado: "Perú",
       embaixadorNome: "Víctor Racsó Galván Oyola",
-      embaixadorContato: "vgalvan@utec.edu.pe",
+      embaixadorContato: "dmdhbHZhbkB1dGVjLmVkdS5wZQ==",
     },
     {
       logo: "", emoji: "🎓",
@@ -594,7 +594,7 @@ const sedesData = {
       nomeCompleto: "Universidad Católica San Pablo - Departamento de Computación",
       cidade: "Arequipa", estado: "Perú",
       embaixadorNome: "Julissa Giuliana Villanueva Llerena",
-      embaixadorContato: "jgvillanueva@ucsp.edu.pe",
+      embaixadorContato: "amd2aWxsYW51ZXZhQHVjc3AuZWR1LnBl",
     },
     {
       logo: "", emoji: "🎓",
@@ -602,7 +602,7 @@ const sedesData = {
       nomeCompleto: "Universidad Nacional de Río Cuarto",
       cidade: "Río Cuarto", estado: "Argentina",
       embaixadorNome: "Francisco Bavera",
-      embaixadorContato: "pancho@dc.exa.unrc.edu.ar",
+      embaixadorContato: "cGFuY2hvQGRjLmV4YS51bnJjLmVkdS5hcg==",
     },
     {
       logo: "", emoji: "🎓",
@@ -610,7 +610,7 @@ const sedesData = {
       nomeCompleto: "Universidad Politécnica Estatal del Carchi",
       cidade: "Tulcán", estado: "Ecuador",
       embaixadorNome: "Geovanny Basantes",
-      embaixadorContato: "ggeta13basantes@gmail.com",
+      embaixadorContato: "Z2dldGExM2Jhc2FudGVzQGdtYWlsLmNvbQ==",
     },
     {
       logo: "", emoji: "🎓",
@@ -618,7 +618,7 @@ const sedesData = {
       nomeCompleto: "Facultad de Informática - Universidad Nacional de La Plata",
       cidade: "La Plata", estado: "Argentina",
       embaixadorNome: "Matías Miguel Fluxa",
-      embaixadorContato: "mati.fluxa@icloud.com",
+      embaixadorContato: "bWF0aS5mbHV4YUBpY2xvdWQuY29t",
     },
     {
       logo: "", emoji: "🎓",
@@ -626,7 +626,7 @@ const sedesData = {
       nomeCompleto: "Centro Académico de Alajuela - Instituto Tecnológico de Costa Rica",
       cidade: "Alajuela", estado: "Costa Rica",
       embaixadorNome: "Instituto Tecnológico de Costa Rica Centro Académico de Alajuela",
-      embaixadorContato: "edramirez@itcr.ac.cr",
+      embaixadorContato: "ZWRyYW1pcmV6QGl0Y3IuYWMuY3I=",
     },
     {
       logo: "", emoji: "🎓",
@@ -634,7 +634,7 @@ const sedesData = {
       nomeCompleto: "Universidad Austral de Chile - Campus Miraflores",
       cidade: "Valdivia", estado: "Chile",
       embaixadorNome: "Benjamín Letelier Lazo",
-      embaixadorContato: "vletelier@udec.cl",
+      embaixadorContato: "dmxldGVsaWVyQHVkZWMuY2w=",
     },
     {
       logo: "", emoji: "🎓",
@@ -642,7 +642,7 @@ const sedesData = {
       nomeCompleto: "Pontificia Universidad Católica del Perú",
       cidade: "Lima", estado: "Perú",
       embaixadorNome: "Aranthza Lineke Mendez Saavedra",
-      embaixadorContato: "mendez.a@pucp.edu.pe",
+      embaixadorContato: "bWVuZGV6LmFAcHVjcC5lZHUucGU=",
     },
     {
       logo: "", emoji: "🎓",
@@ -650,7 +650,7 @@ const sedesData = {
       nomeCompleto: "Universidad de Chile - Facultad de Ciencias Físicas y Matemáticas",
       cidade: "Santiago", estado: "Chile",
       embaixadorNome: "Dmitri Ramirez",
-      embaixadorContato: "dmramire@dcc.uchile.cl",
+      embaixadorContato: "ZG1yYW1pcmVAZGNjLnVjaGlsZS5jbA==",
     },
     {
       logo: "", emoji: "🎓",
@@ -658,7 +658,7 @@ const sedesData = {
       nomeCompleto: "Escuela Politécnica Nacional",
       cidade: "Quito", estado: "Ecuador",
       embaixadorNome: "Michael Javier Yánez Vela",
-      embaixadorContato: "michael.yanez@epn.edu.ec",
+      embaixadorContato: "bWljaGFlbC55YW5lekBlcG4uZWR1LmVj",
     },
     {
       logo: "", emoji: "🎓",
@@ -666,7 +666,7 @@ const sedesData = {
       nomeCompleto: "Universidad Nacional San Agustín de Arequipa",
       cidade: "Arequipa", estado: "Perú",
       embaixadorNome: "Juan Manuel Soto Begazo",
-      embaixadorContato: "jsotobe@unsa.edu.pe",
+      embaixadorContato: "anNvdG9iZUB1bnNhLmVkdS5wZQ==",
     },
     {
       logo: "/logos/uaz-campus-siglo-xxi.svg", emoji: "🎓",
@@ -674,7 +674,7 @@ const sedesData = {
       nomeCompleto: "Universidad Autónoma de Zacatecas - Campus Siglo XXI, Unidad Académica de Ingeniería Eléctrica",
       cidade: "Zacatecas", estado: "México",
       embaixadorNome: "Roberto Solis Robles",
-      embaixadorContato: "rsolis@uaz.edu.mx",
+      embaixadorContato: "cnNvbGlzQHVhei5lZHUubXg=",
     },
     {
       logo: "/logos/unc-famaf.png", emoji: "🎓",
@@ -682,7 +682,7 @@ const sedesData = {
       nomeCompleto: "Facultad de Matemática, Astronomía, Física y Computación",
       cidade: "Córdoba", estado: "Argentina",
       embaixadorNome: "Sofia Martinelli",
-      embaixadorContato: "sofia.martinelli@mi.unc.edu.ar",
+      embaixadorContato: "c29maWEubWFydGluZWxsaUBtaS51bmMuZWR1LmFy",
     },
     {
       logo: "/logos/umss-departamento-de-informatica-y-sistemas.png", emoji: "🎓",
@@ -690,7 +690,7 @@ const sedesData = {
       nomeCompleto: "Universidad Mayor de San Simón - Departamento de Informática y Sistemas",
       cidade: "Cochabamba", estado: "Bolivia",
       embaixadorNome: "Fabiola Vanessa Aliaga Salvatierra",
-      embaixadorContato: "fabita.aliaga@gmail.com",
+      embaixadorContato: "ZmFiaXRhLmFsaWFnYUBnbWFpbC5jb20=",
       logoBackground: "#151515",
     },
     {
@@ -699,7 +699,7 @@ const sedesData = {
       nomeCompleto: "Universidad Autónoma Tomás Frías",
       cidade: "Potosí", estado: "Bolivia",
       embaixadorNome: "Jhaneth Cruz Menacho",
-      embaixadorContato: "fabita.aliaga@gmail.com",
+      embaixadorContato: "ZmFiaXRhLmFsaWFnYUBnbWFpbC5jb20=",
     },
 
     // Adicione mais sedes internacionais aqui...
@@ -894,6 +894,17 @@ function escapeHTML(value) {
   }[char]));
 }
 
+// Contatos das pessoas embaixadoras ficam em base64 no codigo-fonte
+// para nao expor os emails em texto puro no repositorio publico.
+// A funcionalidade de copiar contato continua igual para quem visita o site.
+function decodeContato(value) {
+  try {
+    return atob(String(value || ''));
+  } catch (e) {
+    return String(value || '');
+  }
+}
+
 function getAllSedes() {
   return [
     ...sedesData.brasil.map((sede, index) => ({
@@ -936,7 +947,7 @@ function getFilteredSedes() {
       sede.pais,
       sede.regiao,
       sede.embaixadorNome,
-      sede.embaixadorContato
+      decodeContato(sede.embaixadorContato)
     ].join(' '));
     const matchesBusca = !search || searchable.includes(search);
     const matchesPais = sedeFilters.pais === 'all' || sede.pais === sedeFilters.pais;
@@ -1096,7 +1107,8 @@ function copySedeContact(sedeId, event) {
   if (event) event.stopPropagation();
   const sede = getSedeById(sedeId);
   if (!sede) return;
-  copyTextToClipboard(sede.embaixadorContato).then(() => showSedeActionFeedback(sedeId, `${getCopyFeedback('contact')}: ${sede.embaixadorContato}`));
+  const contatoDecodificado = decodeContato(sede.embaixadorContato);
+  copyTextToClipboard(contatoDecodificado).then(() => showSedeActionFeedback(sedeId, `${getCopyFeedback('contact')}: ${contatoDecodificado}`));
 }
 
 function copySedeShareLink(sedeId, event) {
