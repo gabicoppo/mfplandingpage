@@ -42,8 +42,20 @@ document.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight') navigatePrimeiraFaseLightbox(1);
 });
 
-/* ─── PLACAR DATA (substitua pelos dados reais) ─── */
-const placarData = [
+/* ─── PLACAR DATA ─── */
+const placarData2026 = [
+  { nome: "Bianca Vicente",                     inst: "UBA",               pais: "🇦🇷"},
+  { nome: "Iasmim de Queiroz Freitas",          inst: "UnB",               pais: "🇧🇷"},
+  { nome: "Camila de Almeida Ribeiro",          inst: "UFMG",              pais: "🇧🇷"},
+  { nome: "Rosangel Alexandra Bullon Linares",  inst: "UNICAMP",           pais: "🇧🇷"},
+  { nome: "Ana Margarida Diniz Silva Borges",   inst: "UNICAMP",           pais: "🇧🇷"},
+  { nome: "Romina Nájera Fuentes",              inst: "Tec de Monterrey",  pais: "🇲🇽"},
+  { nome: "Catalina Díaz Cofré",                inst: "UTFSM",             pais: "🇨🇱"},
+  { nome: "Gabriela Andrade Taniguchi",         inst: "UNICAMP",           pais: "🇧🇷"},
+  { nome: "Letícia Pontes de Sousa Viana",      inst: "ITA",               pais: "🇧🇷"},
+];
+
+const placarData2025 = [
   { nome: "Thaís Say de Carvalho",              inst: "UTFPR",      pais: "🇧🇷"},
   { nome: "Sarah Leitão Melo",                  inst: "UFPE",       pais: "🇧🇷"},
   { nome: "Ana Margarida Diniz Silva Borges",   inst: "UNICAMP",    pais: "🇧🇷"},
@@ -1936,9 +1948,29 @@ function focusSedeFromUrl() {
   setTimeout(() => focusSedeOnMap(sede.id), 120);
 }
 
+const placarByYear = { 2026: placarData2026, 2025: placarData2025 };
+let placarYear = 2026;
+
+function setPlacarYear(year) {
+  if (!placarByYear[year]) return;
+  placarYear = year;
+  renderPlacar();
+}
+
 function renderPlacar() {
+  const t = translations[currentLang] || translations.pt;
+  const tag = document.getElementById('placar-tag');
+  const desc = document.getElementById('placar-desc');
+  if (tag) tag.innerHTML = t[`placar_tag_${placarYear}`];
+  if (desc) desc.innerHTML = t[`placar_desc_${placarYear}`];
+  document.querySelectorAll('.placar-year-btn').forEach(btn => {
+    const active = Number(btn.dataset.year) === placarYear;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+
   const tbody = document.getElementById('placar-body');
-  tbody.innerHTML = placarData.map((p, i) => {
+  tbody.innerHTML = placarByYear[placarYear].map((p, i) => {
     const rank = i + 1;
     const medal = getMedal(rank);
     return `
@@ -1951,7 +1983,6 @@ function renderPlacar() {
       </tr>`;
   }).join('');
 }
-renderPlacar();
 
 /* ─── MANUAL INTERNACIONAL ─── */
 let manualLang = 'pt';
@@ -2290,14 +2321,14 @@ const translations = {
     nav_primeira_fase: "Primeira Fase",
     nav_segunda_fase: "Segunda Fase",
     nav_manual: "Manual",
-    nav_placar: "Edição Anterior",
+    nav_placar: "Edições Anteriores",
     hero_badge: "4ª Edição · América Latina",
     hero_title_pre: "Maratona",
     hero_title_accent: "Feminina de",
     hero_title_pos: "Programação",
     hero_sub: "Um espaço para mulheres e meninas da América Latina resolverem desafios e aprenderem juntas.",
     hero_cta1: "Ver primeira fase",
-    hero_cta2: "Ver edição anterior",
+    hero_cta2: "Ver edições anteriores",
     hero_cta3: "Ver segunda fase",
     stat1: "Edição", stat2: "América Latina", stat3: "Categorias",
 
@@ -2378,10 +2409,10 @@ const translations = {
     btn_edital: "Ver Edital Completo",
     url_edital: "pt_edital.pdf", // O nome real do arquivo no servidor
 
-    placar_tag:"3ª EDIÇÃO · RESULTADOS", placar_titulo:"Placar Individual", placar_desc:"Confira o desempenho das participantes na edição anterior da MFP.",
+    placar_tag_2026:"4ª EDIÇÃO · RESULTADOS", placar_tag_2025:"3ª EDIÇÃO · RESULTADOS", placar_titulo:"Placar Individual", placar_desc_2026:"Confira as medalhistas da 4ª edição da MFP (2026).", placar_desc_2025:"Confira as medalhistas da 3ª edição da MFP (2025).", placar_year_label:"Edição", contests_titulo:"Provas das edições anteriores", contests_desc:"Quer treinar? Todas as provas das edições anteriores da MFP estão disponíveis no grupo do Codeforces.", contests_btn:"Ver provas no Codeforces",
     th_pos:"#", th_medal:"Medalha", th_nome:"Nome", th_inst:"Instituição", th_pais:"País",
     placar_note:"* Dados da 3ª edição. Substitua pelos dados reais.",
-    gal_tag:"GALERIA", gal_titulo:"Memórias da 3ª Edição", gal_desc:"Momentos que ficaram gravados na história da Maratona Feminina da Programação.",
+    gal_tag:"GALERIA", gal_titulo:"Memórias das Edições Anteriores", gal_desc:"Momentos que ficaram gravados na história da Maratona Feminina da Programação.",
     img_placeholder:"Adicione uma imagem aqui", img_ph_destaque:"Foto destaque (maior)", img_ph_2:"Foto 2", img_ph_3:"Foto 3", img_ph_4:"Foto 4", img_ph_5:"Foto 5 (panorâmica)",
     footer_desc:"Maratona Feminina da Programação · Instituto de Computação — UNICAMP",
     footer_copy:"© 2026 MFP — Todos os direitos reservados.",
@@ -2416,14 +2447,14 @@ const translations = {
     nav_primeira_fase: "Primera Fase",
     nav_segunda_fase: "Segunda Fase",
     nav_manual: "Manual",
-    nav_placar: "Edición Anterior",
+    nav_placar: "Ediciones Anteriores",
     hero_badge: "4ª Edición · América Latina",
     hero_title_pre: "Maratón",
     hero_title_accent: "Femenina de",
     hero_title_pos: "Programación",
     hero_sub: "Un espacio para que mujeres y niñas de América Latina resuelvan desafíos y aprendan juntas.",
     hero_cta1: "Ver primera fase",
-    hero_cta2: "Ver edición anterior",
+    hero_cta2: "Ver ediciones anteriores",
     hero_cta3: "Ver segunda fase",
     stat1: "Edición", stat2: "América Latina", stat3: "Categorías",
 
@@ -2504,10 +2535,10 @@ const translations = {
     btn_edital: "Ver Convocatoria Completa",
     url_edital: "es_edital.pdf", // O nome real do arquivo no servidor
 
-    placar_tag:"3ª EDICIÓN · RESULTADOS", placar_titulo:"Tabla de Posiciones", placar_desc:"Consulta el desempeño de las participantes en la edición anterior de la MFP.",
+    placar_tag_2026:"4ª EDICIÓN · RESULTADOS", placar_tag_2025:"3ª EDICIÓN · RESULTADOS", placar_titulo:"Tabla de Posiciones", placar_desc_2026:"Consulta las medallistas de la 4ª edición de la MFP (2026).", placar_desc_2025:"Consulta las medallistas de la 3ª edición de la MFP (2025).", placar_year_label:"Edición", contests_titulo:"Pruebas de ediciones anteriores", contests_desc:"¿Quieres entrenar? Todas las pruebas de las ediciones anteriores de la MFP están disponibles en el grupo de Codeforces.", contests_btn:"Ver pruebas en Codeforces",
     th_pos:"#", th_medal:"Medalla", th_nome:"Nombre", th_inst:"Institución", th_pais:"País",
     placar_note:"* Datos de la 3ª edición. Reemplaza con los datos reales.",
-    gal_tag:"GALERÍA", gal_titulo:"Memorias de la 3ª Edición", gal_desc:"Momentos que quedaron grabados en la historia de la Maratón Femenina de Programación.",
+    gal_tag:"GALERÍA", gal_titulo:"Memorias de las Ediciones Anteriores", gal_desc:"Momentos que quedaron grabados en la historia de la Maratón Femenina de Programación.",
     img_placeholder:"Añade una imagen aquí", img_ph_destaque:"Foto destacada (grande)", img_ph_2:"Foto 2", img_ph_3:"Foto 3", img_ph_4:"Foto 4", img_ph_5:"Foto 5 (panorámica)",
     footer_desc:"Maratón Femenina de Programación · Instituto de Computación — UNICAMP",
     footer_copy:"© 2026 MFP — Todos los derechos reservados.",
@@ -2542,14 +2573,14 @@ const translations = {
     nav_primeira_fase: "First Phase",
     nav_segunda_fase: "Second Phase",
     nav_manual: "Manual",
-    nav_placar: "Previous Edition",
+    nav_placar: "Previous Editions",
     hero_badge: "4th Edition · Latin America",
     hero_title_pre: "Women's",
     hero_title_accent: "Programming",
     hero_title_pos: "Marathon",
     hero_sub: "A space for women and girls from Latin America to solve challenges and learn together.",
     hero_cta1: "View first phase",
-    hero_cta2: "See previous edition",
+    hero_cta2: "See previous editions",
     hero_cta3: "View second phase",
     stat1: "Edition", stat2: "Latin America", stat3: "Categories",
 
@@ -2628,10 +2659,10 @@ const translations = {
     btn_edital: "See Full Rules",
     url_edital: "es_edital.pdf",
 
-    placar_tag:"3rd EDITION · RESULTS", placar_titulo:"Individual Standings", placar_desc:"Check participants' performance in the previous MFP edition.",
+    placar_tag_2026:"4th EDITION · RESULTS", placar_tag_2025:"3rd EDITION · RESULTS", placar_titulo:"Individual Standings", placar_desc_2026:"See the medalists of the 4th MFP edition (2026).", placar_desc_2025:"See the medalists of the 3rd MFP edition (2025).", placar_year_label:"Edition", contests_titulo:"Past edition contests", contests_desc:"Want to practice? All contests from previous MFP editions are available in the Codeforces group.", contests_btn:"See contests on Codeforces",
     th_pos:"#", th_medal:"Medal", th_nome:"Name", th_inst:"Institution", th_pais:"Country",
     placar_note:"* 3rd edition data. Replace with real data.",
-    gal_tag:"GALLERY", gal_titulo:"Memories from the 3rd Edition", gal_desc:"Moments that became part of the Women's Programming Marathon history.",
+    gal_tag:"GALLERY", gal_titulo:"Memories from Previous Editions", gal_desc:"Moments that became part of the Women's Programming Marathon history.",
     img_placeholder:"Add an image here", img_ph_destaque:"Featured photo (larger)", img_ph_2:"Photo 2", img_ph_3:"Photo 3", img_ph_4:"Photo 4", img_ph_5:"Photo 5 (panoramic)",
     footer_desc:"Women's Programming Marathon · Institute of Computing — UNICAMP",
     footer_copy:"© 2026 MFP — All rights reserved.",

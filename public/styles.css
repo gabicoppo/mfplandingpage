@@ -850,6 +850,35 @@ nav { display: none; }
   background: var(--branco);
 }
 .placar-wrapper { max-width: 900px; margin: 0 auto; }
+.sedes-inscricao-banner.placar-contests-banner {
+  margin: 2rem 0 0;
+}
+.placar-year-switch {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+.placar-year-btn {
+  min-width: 76px;
+  min-height: 38px;
+  padding: 0 1rem;
+  border: 2px solid var(--lilas);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--roxo);
+  font-family: var(--font-titulo);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.placar-year-btn.active,
+.placar-year-btn:hover {
+  background: var(--roxo);
+  border-color: var(--roxo);
+  color: white;
+}
 .placar-table-wrap {
   background: white;
   border-radius: var(--radius);

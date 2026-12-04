@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Arial:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20260804-gallery-banner" />
+  <link rel="stylesheet" href="styles.css?v=20261204-placar-2026" />
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;">
@@ -41,7 +41,7 @@
       <a href="#" onclick="showSection('home'); scrollToSection('primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a>
       <a href="/segunda-fase" onclick="event.preventDefault(); showSection('segunda-fase')" data-i18n="nav_segunda_fase">Segunda Fase</a>
       <a href="/manual-internacional" onclick="event.preventDefault(); showSection('manual')" data-i18n="nav_manual">Manual</a>
-      <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a>
+      <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edições Anteriores</a>
       <a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a>
     </nav>
     <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
@@ -62,7 +62,7 @@
     <a href="/segunda-fase" onclick="event.preventDefault(); navMobile('segunda-fase',null)" data-i18n="nav_segunda_fase">Segunda Fase</a>
     <a href="/manual-internacional" onclick="event.preventDefault(); navMobile('manual',null)" data-i18n="nav_manual">Manual</a>
     <a href="#" onclick="navMobile('sedes',null)"       data-i18n="nav_sedes">Sedes Locais</a>
-    <a href="#" onclick="navMobile('edicao',null)"      data-i18n="nav_placar">Edição Anterior</a>
+    <a href="#" onclick="navMobile('edicao',null)"      data-i18n="nav_placar">Edições Anteriores</a>
   </div>
 
   <!-- NAV (mantido no HTML mas oculto via CSS) -->
@@ -73,7 +73,7 @@
       <li><a href="#" onclick="showSection('home'); scrollToSection('primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a></li>
       <li><a href="/segunda-fase" onclick="event.preventDefault(); showSection('segunda-fase')" data-i18n="nav_segunda_fase">Segunda Fase</a></li>
       <li><a href="/manual-internacional" onclick="event.preventDefault(); showSection('manual')" data-i18n="nav_manual">Manual</a></li>
-      <li><a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a></li>
+      <li><a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edições Anteriores</a></li>
       <li><a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a></li>
     </ul>
   </nav>
@@ -82,20 +82,6 @@
   <!-- SEÇÃO: HOME                           -->
   <!-- ══════════════════════════════════════ -->
   <div id="section-home" class="page-section active">
-    <div class="sedes-inscricao-banner home-sedes-banner celebration-banner" id="celebration-banner">
-      <div class="celebration-confetti" id="celebration-confetti" aria-hidden="true"></div>
-      <div>
-        <h3 data-i18n="sedes_banner_titulo">As fotos da MFP 2026 já estão disponíveis!</h3>
-        <p class="sedes-banner-copy" data-i18n="sedes_banner_desc">
-          <span class="banner-line banner-celebration-kicker">Corre para dar uma olhada.</span>
-          <span class="banner-line banner-closing">E não se esqueça de marcar a gente 💜🦜</span>
-        </p>
-      </div>
-      <a class="btn-sedes-banner" href="https://drive.google.com/drive/folders/1i1Dk4wMs0-cjrAcgSd8KqeIN4aKOvjZK?hl=pt-br" target="_blank" rel="noopener" data-i18n="sedes_banner_btn">
-        Ver fotos
-      </a>
-    </div>
-
     <!-- HERO -->
     <section id="hero" class="gooey-section">
       <div class="gooey-layer" aria-hidden="true">
@@ -135,7 +121,7 @@
         <button class="btn-primary btn-outline-white" 
                 onclick="showSection('edicao')" 
                 data-i18n="hero_cta2">
-          Ver edição anterior
+          Ver edições anteriores
         </button>
       </div>
       <div class="hero-stats">
@@ -516,7 +502,7 @@
   </div><!-- /section-manual -->
 
   <!-- ══════════════════════════════════════ -->
-  <!-- SEÇÃO: EDIÇÃO ANTERIOR               -->
+  <!-- SEÇÃO: EDIÇÕES ANTERIORES           -->
   <!-- ══════════════════════════════════════ -->
   <div id="section-edicao" class="page-section">
 
@@ -524,9 +510,13 @@
     <section id="placar" style="padding-top: 5rem;">
       <div class="placar-wrapper">
         <div class="section-header">
-          <div class="section-tag" data-i18n="placar_tag">3ª EDIÇÃO · RESULTADOS</div>
+          <div class="section-tag" id="placar-tag">4ª EDIÇÃO · RESULTADOS</div>
           <h2 class="section-title" data-i18n="placar_titulo">Placar Individual</h2>
-          <p class="section-desc" data-i18n="placar_desc">Confira o desempenho das participantes na edição anterior da MFP.</p>
+          <p class="section-desc" id="placar-desc">Confira as medalhistas da 4ª edição da MFP (2026).</p>
+        </div>
+        <div class="placar-year-switch" role="group" aria-label="Edição">
+          <button type="button" class="placar-year-btn active" data-year="2026" aria-pressed="true" onclick="setPlacarYear(2026)">2026</button>
+          <button type="button" class="placar-year-btn" data-year="2025" aria-pressed="false" onclick="setPlacarYear(2025)">2025</button>
         </div>
         <div class="placar-table-wrap">
           <table class="placar-table">
@@ -544,15 +534,38 @@
             </tbody>
           </table>
         </div>
+        <div class="sedes-inscricao-banner placar-contests-banner">
+          <div>
+            <h3 data-i18n="contests_titulo">Provas das edições anteriores</h3>
+            <p data-i18n="contests_desc">Quer treinar? Todas as provas das edições anteriores da MFP estão disponíveis no grupo do Codeforces.</p>
+          </div>
+          <a class="btn-sedes-banner" href="https://codeforces.com/group/9CNwiex6Ir/contests" target="_blank" rel="noopener" data-i18n="contests_btn">
+            Ver provas no Codeforces
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- GALERIA -->
     <section id="galeria">
       <div class="galeria-wrapper">
+        <div class="sedes-inscricao-banner celebration-banner" id="celebration-banner">
+          <div class="celebration-confetti" id="celebration-confetti" aria-hidden="true"></div>
+          <div>
+            <h3 data-i18n="sedes_banner_titulo">As fotos da MFP 2026 já estão disponíveis!</h3>
+            <p class="sedes-banner-copy" data-i18n="sedes_banner_desc">
+              <span class="banner-line banner-celebration-kicker">Corre para dar uma olhada.</span>
+              <span class="banner-line banner-closing">E não se esqueça de marcar a gente 💜🦜</span>
+            </p>
+          </div>
+          <a class="btn-sedes-banner" href="https://drive.google.com/drive/folders/1i1Dk4wMs0-cjrAcgSd8KqeIN4aKOvjZK?hl=pt-br" target="_blank" rel="noopener" data-i18n="sedes_banner_btn">
+            Ver fotos
+          </a>
+        </div>
+
         <div class="section-header">
           <div class="section-tag" data-i18n="gal_tag">GALERIA</div>
-          <h2 class="section-title" data-i18n="gal_titulo">Memórias da 3ª Edição</h2>
+          <h2 class="section-title" data-i18n="gal_titulo">Memórias das Edições Anteriores</h2>
           <p class="section-desc" data-i18n="gal_desc">Momentos que ficaram gravados na história da Maratona Feminina de Programação.</p>
         </div>
         <div class="gallery-grid">
@@ -707,7 +720,7 @@
       <a href="#" onclick="showSection('home'); scrollToSection('primeira-fase')" data-i18n="nav_primeira_fase">Primeira Fase</a>
       <a href="/segunda-fase" onclick="event.preventDefault(); showSection('segunda-fase')" data-i18n="nav_segunda_fase">Segunda Fase</a>
       <a href="/manual-internacional" onclick="event.preventDefault(); showSection('manual')" data-i18n="nav_manual">Manual</a>
-      <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edição Anterior</a>
+      <a href="#" onclick="showSection('edicao')" data-i18n="nav_placar">Edições Anteriores</a>
       <a href="#" onclick="showSection('sedes')" data-i18n="nav_sedes">Sedes</a>
     </div>
     <div class="footer-links footer-social-links" aria-label="Redes sociais da MFP">
@@ -719,7 +732,7 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="/manual-content.js?v=20260804-gallery-banner"></script>
-  <script src="/main.js?v=20260804-gallery-banner"></script>
+  <script src="/manual-content.js?v=20261204-placar-2026"></script>
+  <script src="/main.js?v=20261204-placar-2026"></script>
 </body>
 </html>
